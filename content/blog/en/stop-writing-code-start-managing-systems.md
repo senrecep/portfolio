@@ -158,7 +158,7 @@ The context window is Claude's working memory. Every message, every file it read
 
 Most developers assume things will keep working fine until context hits 100%.
 
-In practice quality slips gradually, starting well before the bar looks full. You'll recognize the symptoms: Claude forgets earlier instructions, repeats mistakes it already made, edits the wrong files. I set my original rule on a 200k window: act around 40%, never wait for 60%. On a million-token window a percentage is the wrong unit, since 40% is already 400k tokens of history. What hurts the model is how much of the context is stale or off-topic, so that's what I watch now. When finished subtasks and old debug output take up a large share of it, I act, whatever the bar says.
+In practice quality does slip as a session grows, though newer models hold up far longer than the ones I started with. You'll recognize the symptoms: Claude forgets earlier instructions, repeats mistakes it already made, edits the wrong files. I set my original rule on a 200k window: act around 40%, never wait for 60%. On a million-token window a percentage is the wrong unit, since 40% is already 400k tokens of history, and current models often stay stable well past that. What hurts the model is the sheer amount of history and how much of it is stale or off-topic, so that's what I watch now. When finished subtasks and old debug output take up a large share of it, I act, whatever the bar says.
 
 Context also goes bad as it fills. People call this "context rot."
 
@@ -597,7 +597,7 @@ Performance work with AI has its own trap. The model will happily optimize whate
 ### Do
 
 1. **Write a good CLAUDE.md for every project.** Without this file, Claude doesn't know your project.
-2. **Actively manage context.** Watch what's in the context, not just the bar. Compact early, start clean with `/clear`.
+2. **Actively manage context.** Watch what's in the context, not just the bar. Compact once finished work piles up, start clean with `/clear`.
 3. **Make Plan Mode a habit.** See what will be done before big changes, then approve.
 4. **Provide verification criteria.** Instead of "write tests," say "write tests that cover edge cases and run them with `npm test`."
 5. **Weave a safety net with hooks.** Start with at least 3 essential hooks.

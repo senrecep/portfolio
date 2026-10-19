@@ -158,7 +158,7 @@ Context window, Claude'un çalışma belleği. Her mesaj, okuduğu her dosya, he
 
 Çoğu geliştirici, context %100'e gelene kadar her şeyin sorunsuz gideceğini varsayar.
 
-Oysa kalite yavaş yavaş, çubuk dolu görünmeden çok önce düşmeye başlıyor. Belirtileri tanırsınız: Claude önceki talimatları unutur, yaptığı hataları tekrarlar, yanlış dosyaları düzenler. İlk kuralımı pencere 200k iken koymuştum: %40 civarında harekete geç, %60'ı asla bekleme. Bir milyon token'lık pencerede yüzde yanlış ölçü, çünkü %40 zaten 400k token'lık geçmiş demek. Modeli asıl bozan şey context'te ne kadar bayat ya da konu dışı içerik biriktiği. Artık ona bakıyorum. Biten alt görevler ve eski debug çıktıları context'in büyük kısmını kaplamaya başladıysa, çubuk ne gösterirse göstersin harekete geçiyorum.
+Oturum uzadıkça kalite gerçekten düşüyor, ama yeni modeller benim başladığım modellerden çok daha uzun dayanıyor. Belirtileri tanırsınız: Claude önceki talimatları unutur, yaptığı hataları tekrarlar, yanlış dosyaları düzenler. İlk kuralımı pencere 200k iken koymuştum: %40 civarında harekete geç, %60'ı asla bekleme. Bir milyon token'lık pencerede yüzde yanlış ölçü, çünkü %40 zaten 400k token'lık geçmiş demek ve güncel modeller çoğu zaman bunun epey ötesinde de stabil kalıyor. Modeli asıl bozan şey geçmişin ham büyüklüğü ve içinde ne kadar bayat ya da konu dışı içerik biriktiği. Artık ona bakıyorum. Biten alt görevler ve eski debug çıktıları context'in büyük kısmını kaplamaya başladıysa, çubuk ne gösterirse göstersin harekete geçiyorum.
 
 Context doldukça bir de bozuluyor. Buna "context rot" deniyor.
 
@@ -597,7 +597,7 @@ AI ile performans çalışmasının kendine has bir tuzağı var. Model, göster
 ### Yapın
 
 1. **Her proje için iyi bir CLAUDE.md yazın.** Bu dosya olmadan Claude projenizi bilmez.
-2. **Context'i aktif olarak yönetin.** Sadece çubuğa değil, context'in içinde ne olduğuna bakın. Erken compact edin, `/clear` ile temiz başlayın.
+2. **Context'i aktif olarak yönetin.** Sadece çubuğa değil, context'in içinde ne olduğuna bakın. Biten iş birikince compact edin, `/clear` ile temiz başlayın.
 3. **Plan Mode'u alışkanlık haline getirin.** Büyük değişikliklerden önce ne yapılacağını görün, sonra onaylayın.
 4. **Doğrulama kriterleri belirleyin.** "Test yaz" yerine "edge case'leri kapsayan testler yaz ve `npm test` ile çalıştır" deyin.
 5. **Hook'larla güvenlik ağı örün.** En az 3 temel hook ile başlayın.
