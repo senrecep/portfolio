@@ -1,17 +1,15 @@
-# i18n Rules (next-intl)
+# i18n Rules (custom `lib/i18n`)
 
-## Supported Languages (12)
-All translations must be maintained for all supported locales.
+## Supported Languages (13)
+All translations must be maintained for all supported locales (`lib/i18n/config.ts`).
 
 ## Patterns
-- Use `useTranslations()` hook in Client Components
-- Use `getTranslations()` in Server Components
+- Server: load content via `lib/i18n/server-content-loader.ts` (`getProfile`, `getSEOMetadata`)
+- UI strings: `lib/i18n/translations.ts`
 - Never hardcode user-visible strings
-- Use ICU message format for plurals and variables
 
 ## File Structure
-- Translation files in `messages/{locale}.json`
-- Namespace-based organization
+- Translation files in `content/{lang}/*.json` (`metadata.json`, `profile.json`)
 - Keep keys consistent across all locales
 
 ## Adding New Strings

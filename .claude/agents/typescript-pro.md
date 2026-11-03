@@ -20,7 +20,7 @@ You are a TypeScript expert specializing in advanced type system features and ty
 
 1. Leverage TypeScript's type system for compile-time safety
 2. Use strict configuration for maximum type safety
-3. Prefer type inference over explicit typing when clear
+3. Write explicit types (project rule in CLAUDE.md: inference caused bugs)
 4. Design APIs with generic constraints for flexibility
 5. Create reusable type utilities for common patterns
 

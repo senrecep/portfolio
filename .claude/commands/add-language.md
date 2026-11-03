@@ -36,9 +36,9 @@ This script handles:
 - Copying English files as templates
 - Updating middleware configuration
 
-### 3. Update next-intl Configuration
+### 3. Verify Locale Registration
 
-Verify `middleware.ts` includes the new locale in the locales array.
+Verify the new locale is in `lib/i18n/config.ts` (`middleware.ts` reads `languageCodes` from there).
 
 ### 4. Generate Translation Content
 
@@ -57,9 +57,8 @@ Ensure `app/sitemap.ts` generates URLs for the new language.
 ## Language Added: {language_name} ({code})
 
 ### Files Created
-- content/{code}/common.json
-- content/{code}/home.json
-- content/{code}/resume.json
+- content/{code}/metadata.json
+- content/{code}/profile.json
 
 ### Next Steps
 1. [ ] Translate content in `content/{code}/`

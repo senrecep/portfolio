@@ -8,7 +8,7 @@
 | `npm run check:fix` | Biome lint + format |
 
 ## WHAT - Project Overview
-**Next.js 15 portfolio** with i18n (12 languages) using App Router, TypeScript 5, React 19, Tailwind CSS, Shadcn UI.
+**Next.js 15 portfolio** with i18n (13 languages) using App Router, TypeScript 5, React 19, Tailwind CSS, Shadcn UI.
 
 ### Key Directories
 - `app/[lang]/` - Internationalized routes
@@ -18,7 +18,7 @@
 
 ## WHY - Architecture Decisions
 - **App Router**: Server Components for SEO and performance
-- **next-intl**: Better App Router support than next-i18next
+- **Custom i18n** (`lib/i18n/`): locale list in `config.ts`, JSON content per `content/{lang}/`; `next-intl` is installed but unused
 - **Biome**: Single tool, faster than ESLint + Prettier
 - **Shadcn UI**: Copy-paste components, no black-box dependencies
 
@@ -85,10 +85,3 @@ Core workflow:
 2. `agent-browser snapshot -i` - Get interactive elements with refs (@e1, @e2)
 3. `agent-browser click @e1` / `fill @e2 "text"` - Interact using refs
 4. Re-snapshot after page changes
-
-## Active Technologies
-- TypeScript 5.x + Next.js 15.x, React 19.x, Tailwind CSS 3.4.x, Shadcn UI (001-glassmorphism-design)
-- N/A (visual-only changes) (001-glassmorphism-design)
-
-## Recent Changes
-- 001-glassmorphism-design: Added TypeScript 5.x + Next.js 15.x, React 19.x, Tailwind CSS 3.4.x, Shadcn UI
