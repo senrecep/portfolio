@@ -7,6 +7,9 @@ import {
 } from "@/lib/i18n/metadata-utils";
 import { getProfile, getSEOMetadata } from "@/lib/i18n/server-content-loader";
 
+// Unknown first segments (/api, /.well-known, scanner junk) must 404, not render with a bogus lang.
+export const dynamicParams = false;
+
 interface LayoutProps {
   children: React.ReactNode;
   params: Promise<{
