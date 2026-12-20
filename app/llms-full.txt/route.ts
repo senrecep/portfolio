@@ -34,7 +34,7 @@ export function GET() {
   const projectsSection = projects
     .map((p) => {
       const tags = p.tags ? `\n  Tags: ${p.tags.join(", ")}` : "";
-      return `### ${p.title} (${p.year})\n- URL: ${p.projectUrl}\n- Description: ${p.description}${tags}`;
+      return `### ${p.title} (${p.year})${p.projectUrl ? `\n- URL: ${p.projectUrl}` : ""}\n- Description: ${p.description}${tags}`;
     })
     .join("\n\n");
 
@@ -139,7 +139,6 @@ ${certificatesSection}
 ## Contact Information
 
 - Email: ${personalInfo.email}
-- Phone: ${personalInfo.phoneNumber}
 - Amateur Radio Callsign: ${personalInfo.callsign}
 ${socialSection}
 `;

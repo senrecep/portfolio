@@ -58,3 +58,20 @@
 - Unused `.claude/hooks/block-dangerous-git.sh` deleted (never wired). Not committed.
 - Review pass (same day): advisor routing (Sonnet + `/advisor opus` + Haiku Explore override), 40% rule → "stale context" (1M window), code-reviewer → Opus, Fable = pricier not stronger, HUD = OMC statusline, prompt caching note, new §9 "Measure It Instead of Guessing" (OTEL gist), closer links both gists (model-advisor 5e5c2c31…, OTEL f738db9f…). §10 "Why Does It Matter?" removed. EN/TR mirrored (70 headings each), build OK. Not committed.
 - Humanize pass (same day): section-by-section EN/TR rewrite removing "not X but Y", colon reveals, aphorism closers, "Few things..." templates; section subtitles renamed EN/TR (TR §13 meaning fix "Hatalar Katlanarak Birikir"). Cold Opus review applied (TR calques: orkestre, kendinizi kontrol, user'ın). Numbers/URLs/code/Section refs unchanged, 70 headings, build OK. Backups in session scratchpad. Not committed.
+
+- 2026-11-03: prompt-audit — .claude/CLAUDE.md talimat dosyalari guncellendi (uncommitted). Detay: /private/tmp/claude-501/-Users-recepsen-Documents-projects/01d2dc83-eb76-4272-bdea-e6b764f70258/scratchpad/apply/SUMMARY.md
+- 2026-12-20: blog — 3 yazi unlisted (frontmatter unlisted:true + profile.json kayitlari silindi; sitemapte kaliyor). Yeni amiral yazi after-code-got-cheap EN+TR (yontu/yontu-english gecisli), kapak Vertex gemini-2.5-flash-image, 13 profile.json girisi. Eski control-layer taslagi repodan cikarildi. Build gecti; uncommitted.
+- 2026-12-20: after-code-got-cheap EN+TR "Making Is Easy" bölümüne Elad Gil (AI 10X in 2027) atıflı 2 paragraf eklendi; build yeşil, commit yok.
+- 2026-12-20: site denetimi fix: JSON-LD telefon/SearchAction kaldırıldı, profile.json tarihleri 13 dilde ISO, formatDate yerel parse, profile preload kaldırıldı, Projects bloglardan önce, hero e-posta/LinkedIn/GitHub, FAQ CTO zamanı; build yeşil, commit yok.
+
+## 2026-12-20: after-code-got-cheap restructure
+- EN/TR rewritten to Milan-style hierarchy: 7 H2 / 10 H3, 6 SVG figures (public/images/after-code-got-cheap/*-{en,tr}.svg), 4 tables, In short block, 13-item checklist.
+- Body: EN ~4,700 words, TR ~3,750. yontu/yontu-english lint 0 error 0 warning. Build OK, anchors OK, 390px figures readable.
+- Generator: scratchpad blog2/figs/gen.mjs (temporary). Originals: scratchpad blog2/orig-{en,tr}.md. Not committed.
+
+## 2026-12-20 Gists
+- Gists bölümü: 11 gist (claude-code-setup, model-advisor, tailnet, mailu-self-hosted, uuidv7-go, rag, scraping, otel-aspire, ui-library-picker, pi-agent, veo-json). İkonlar public/images/gists/*.webp (256px).
+- GitHub'da 9 eski gist silindi (eski Mailu ccdb2e6a dahil); yedek ~/Documents/projects/recep/gist-backup-2026-12-20/.
+- Mailu runbook gist f23017f8 (secret): setup.sh değerleri sorar, AGENTS.md, IP yok.
+- middleware matcher icons/ hariç tutuyor (lottie 404 fix).
+- Commit edilmedi.

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import { Card, CardContent } from "@/components/ui/card";
 import { trackExternalLink } from "@/lib/analytics";
+import { formatDate } from "@/lib/i18n/config";
 import type { BlogPost } from "@/lib/i18n/content-loader";
 
 interface BlogPostCardProps {
@@ -85,7 +86,7 @@ export function BlogPostCard({
         </div>
         <div className="flex justify-between items-center mt-4 pt-4 border-t border-border/50">
           <span className="text-sm text-muted-foreground glass-subtle rounded-full px-3 py-1">
-            {post.date}
+            {formatDate(post.date, lang)}
           </span>
           {internalUrl ? (
             <Link

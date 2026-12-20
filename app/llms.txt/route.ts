@@ -8,7 +8,10 @@ export function GET() {
   const { personalInfo, projects, blogPosts, socialLinks } = profile;
 
   const projectLines = projects
-    .map((p) => `- [${p.title}](${p.projectUrl}): ${p.description}`)
+    .map(
+      (p) =>
+        `- ${p.projectUrl ? `[${p.title}](${p.projectUrl})` : p.title}: ${p.description}`,
+    )
     .join("\n");
 
   const localPosts = getAllBlogPosts("en");

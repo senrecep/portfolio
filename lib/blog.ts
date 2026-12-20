@@ -20,6 +20,7 @@ export interface BlogPost {
   faq?: { q: string; a: string }[];
   readingTime?: number;
   wordCount?: number;
+  unlisted?: boolean;
 }
 
 export interface BlogPostMeta {
@@ -37,6 +38,8 @@ export interface BlogPostMeta {
   faq?: { q: string; a: string }[];
   readingTime?: number;
   wordCount?: number;
+  // Reachable and in the sitemap, but left out of feeds and lists.
+  unlisted?: boolean;
 }
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
@@ -150,7 +153,7 @@ export function getAllBlogPosts(lang?: string): BlogPostMeta[] {
 
   const posts = slugs
     .map((slug) => getBlogPost(slug, effectiveLang))
-    .filter((post): post is BlogPost => post !== null)
+    .filter((post): post is BlogPost => post !== null && !post.unlisted)
     .map(({ content: _, ...meta }): BlogPostMeta => meta);
 
   return posts.sort(

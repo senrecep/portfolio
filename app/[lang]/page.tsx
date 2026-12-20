@@ -81,6 +81,26 @@ export default async function Home({ params }: PageProps) {
           language={lang}
         />
         <main className="container mx-auto px-4 py-8">
+          {hasProjects && profile.projects && (
+            <Projects
+              projects={profile.projects}
+              translations={{
+                title: t.sections.projects.title,
+                tags: t.sections.projects.tags,
+                viewProject: t.sections.projects.viewProject,
+              }}
+            />
+          )}
+          {profile.gists && profile.gists.length > 0 && (
+            <Projects
+              projects={profile.gists}
+              translations={{
+                title: t.sections.gists.title,
+                tags: t.sections.projects.tags,
+                viewProject: t.sections.gists.viewGist,
+              }}
+            />
+          )}
           {hasBlogPosts && (
             <Blog
               profile={profile}
@@ -89,16 +109,6 @@ export default async function Home({ params }: PageProps) {
                 title: t.sections.blog.title,
                 description: t.sections.blog.description || "",
                 readMore: t.sections.blog.readMore,
-              }}
-            />
-          )}
-          {hasProjects && profile.projects && (
-            <Projects
-              projects={profile.projects}
-              translations={{
-                title: t.sections.projects.title,
-                tags: t.sections.projects.tags,
-                viewProject: t.sections.projects.viewProject,
               }}
             />
           )}

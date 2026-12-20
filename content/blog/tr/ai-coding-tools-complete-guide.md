@@ -8,6 +8,7 @@ imageUrl: "/images/The-Complete-Guide-to-Claude-Code-OpenCode-Modern-Development
 keywords: ["Claude Code", "OpenCode", "AI kodlama araçları", "CLAUDE.md", "MCP", "context yönetimi", "AI destekli geliştirme", "kod üretimi"]
 author: "Recep ŞEN"
 modifiedDate: "2026-01-24"
+unlisted: true
 category: "AI"
 faq:
   - q: "Claude Code ile OpenCode arasındaki fark nedir?"
@@ -20,7 +21,7 @@ faq:
 
 ## Giriş: AI Kodlama Devrimi
 
-Hâlâ ChatGPT veya Claude.ai'dan kod kopyalayıp editörünüze yapıştırıyorsanız, yazılım geliştirmedeki temel bir dönüşümü kaçırıyorsunuz. Modern AI kodlama araçları yalnızca sorulara yanıt vermez — **doğrudan kod tabanınızla etkileşime girer**, dosyalarınızı okur, komut çalıştırır ve sizin için kod yazar.
+Hâlâ ChatGPT veya Claude.ai'dan kod kopyalayıp editörünüze yapıştırıyorsanız, yazılım geliştirmedeki temel bir dönüşümü kaçırıyorsunuz. Modern AI kodlama araçları yalnızca sorulara yanıt vermez, **doğrudan kod tabanınızla etkileşime girer**, dosyalarınızı okur, komut çalıştırır ve sizin için kod yazar.
 
 Bu rehber sizi tam bir başlangıç noktasından ileri düzey kullanıcı seviyesine taşıyacak:
 
@@ -65,7 +66,7 @@ Başlamadan önce mevcut AI kodlama araçlarının mükemmel yapamadıklarını 
 Çoğu araç, tüm görevler için tek bir genel amaçlı AI kullanır. Bir kişiden aynı anda doktor, avukat ve mimar olmasını istemek gibidir.
 
 **2. Halüsinasyon Riski**
-AI, makul görünen ancak yanlış kod üretebilir — var olmayan API'lar icat edebilir veya kullanılmayan kalıplar kullanabilir.
+AI, makul görünen ancak yanlış kod üretebilir. Var olmayan API'lar icat edebilir veya kullanılmayan kalıplar kullanabilir.
 
 **3. Bağlam Kaybı**
 Uzun konuşmalarda AI önceki kararları "unutur". Kendinizi mimari seçimleri tekrar tekrar açıklarken bulursunuz.
@@ -84,11 +85,11 @@ Proje kökünüzde AI'a bağlam sağlayan bir markdown dosyası. **Hem Claude Co
 
 ### Altın Kurallar
 
-1. **100 satırın altında tutun** — Uzun dosyalar dikkati dağıtır
-2. **WHAT / WHY / HOW yapısı** — Net organizasyon
-3. **NEDEN'i açıklayın** — AI bağlamla daha iyi kararlar alır
-4. **NOT TO DO ekleyin** — Bilinen AI eğilimlerini önleyin
-5. **Ayrıntılı dokümanlara bağlantı verin** — Kademeli açıklama
+1. **100 satırın altında tutun**: Uzun dosyalar dikkati dağıtır
+2. **WHAT / WHY / HOW yapısı**: Net organizasyon
+3. **NEDEN'i açıklayın**: AI bağlamla daha iyi kararlar alır
+4. **NOT TO DO ekleyin**: Bilinen AI eğilimlerini önleyin
+5. **Ayrıntılı dokümanlara bağlantı verin**: Kademeli açıklama
 
 ### Örnek CLAUDE.md
 
@@ -115,7 +116,7 @@ Paralel geliştirme gerektiğinden library-first yaklaşımı.
 - Asla: Secret'ları commit etme
 ```
 
-### Context Window — Kritik %20-40 Kuralı
+### Context Window: Kritik %20-40 Kuralı
 
 **Önemli içgörü**: Kalite %100 context'te değil, **%20-40'ta** düşmeye başlar.
 
@@ -182,7 +183,7 @@ AI araçlarını harici servislerle (veritabanları, API'lar, dokümantasyon) ba
 }
 ```
 
-### Skills — Yeniden Kullanılabilir Bilgi
+### Skills: Yeniden Kullanılabilir Bilgi
 
 Skills, AI yeteneklerini genişleten talimat setleridir. **Claude Code ve OpenCode arasında paylaşılırlar**.
 
@@ -195,7 +196,7 @@ Skills, AI yeteneklerini genişleten talimat setleridir. **Claude Code ve OpenCo
 | 3       | `~/.config/opencode/skills/` | Hayır                            |
 | 4       | `~/.claude/skills/`          | Evet                             |
 
-**Temel içgörü**: Bu **sağlayıcıdan bağımsızdır** — Claude, GPT, Gemini veya GLM kullanıyor olsanız da aynı şekilde çalışır.
+**Temel içgörü**: Bu **sağlayıcıdan bağımsızdır**: Claude, GPT, Gemini veya GLM kullanıyor olsanız da aynı şekilde çalışır.
 
 **Öneri**: Her iki araç arasında paylaşılan skills için `~/.claude/skills/` kullanın.
 
@@ -208,7 +209,7 @@ curl -fsSL https://claude.ai/install.sh | bash
 claude --version
 ```
 
-### Temel Plugin'ler
+### Temel Pluginler
 
 ```bash
 /plugin install commit-commands
@@ -313,7 +314,7 @@ opencode auth login
 # - Google (Gemini'niz varsa)
 ```
 
-### oh-my-opencode — Multi-Agent Sistemi
+### oh-my-opencode: Multi-Agent Sistemi
 
 oh-my-opencode, OpenCode'u multi-agent bir orkestrasyon sistemine dönüştürür.
 
@@ -344,7 +345,7 @@ Paralel ajan çalıştırmayı tetikleyin:
 ulw: implement authentication with tests and documentation
 ```
 
-**Uyarı**: "Token Fırını" — oturum başına $50-100 maliyet çıkarabilir.
+**Uyarı**: "Token Fırını" oturum başına $50-100 maliyet çıkarabilir.
 
 ## Bölüm 5: Doğrudan Karşılaştırma
 
@@ -399,7 +400,7 @@ Opus 4.5 ile topluluk benchmark'larına dayalı:
 
 ### Senaryoya Dayalı Öneriler
 
-**AI Kodlamaya Yeni Başlayan** — Öneri: OpenCode
+**AI Kodlamaya Yeni Başlayan** (Öneri: OpenCode)
 
 Neden:
 - Başlamak ücretsiz
@@ -407,7 +408,7 @@ Neden:
 - Mali taahhüt olmadan öğrenin
 - Yardım için büyük topluluk
 
-**Profesyonel Geliştirici** — Öneri: Claude Code
+**Profesyonel Geliştirici** (Öneri: Claude Code)
 
 Neden:
 - Resmi destek
@@ -415,14 +416,14 @@ Neden:
 - Daha hızlı çalıştırma
 - Kurumsal SLA'lar mevcut
 
-**Maliyet Bilinçli Ekip** — Öneri: OpenCode + ChatGPT Plus
+**Maliyet Bilinçli Ekip** (Öneri: OpenCode + ChatGPT Plus)
 
 Neden:
 - Geliştirici başına aylık $20
 - GPT-4.1 ile iyi kalite
 - Vendor lock-in yok
 
-**Kalite Kritik Proje** — Öneri: Claude Code
+**Kalite Kritik Proje** (Öneri: Claude Code)
 
 Neden:
 - En iyi kod kalitesi
@@ -493,9 +494,9 @@ Asla kullanmayın:
 - Paylaşılan geliştirme makineleri
 - Güvenilmeyen prompt'lar çalıştırırken
 
-### Hook'lar ve Sürekli Öğrenme
+### Hooklar ve Sürekli Öğrenme
 
-Claude Code, hook'lar aracılığıyla olay tabanlı otomasyonu destekler:
+Claude Code, hooklar aracılığıyla olay tabanlı otomasyonu destekler:
 
 | Hook               | Ne Zaman Çalışır              |
 | ------------------ | ----------------------------- |
@@ -534,7 +535,7 @@ Claude Code, hook'lar aracılığıyla olay tabanlı otomasyonu destekler:
 | Event hook'ları     | Evet (5 hook tipi)       | Hayır                      |
 | Sürekli öğrenme     | Evet (Claudeception)     | Yalnızca manuel            |
 | Otomatik lint       | Evet (PostToolUse)       | Harici araçlar             |
-| Oturum belleği      | Evet (Hook'lar + Skills) | Yalnızca Skills (durumsuz) |
+| Oturum belleği      | Evet (Hooklar + Skills) | Yalnızca Skills (durumsuz) |
 
 **OpenCode için geçici çözüm:** Harici otomasyon (shell script'ler, make hedefleri) kullanın veya topluluk plugin'lerini bekleyin.
 

@@ -7,7 +7,7 @@ mediumUrl: "https://senrecep.medium.com/stop-writing-code-start-managing-systems
 imageUrl: "/images/stop-writing-code-start-managing-systems.webp"
 keywords: ["AI-powered development", "Claude Code", "multi-agent workflows", "context window", "CLAUDE.md strategy", "software engineering mindset", "AI orchestration", "developer productivity", "AI verification", "parallel AI agents", "test oracle"]
 author: "Recep ŞEN"
-modifiedDate: "2026-10-19"
+modifiedDate: "2026-11-05"
 category: "AI"
 faq:
   - q: "What does 'stop writing code, start managing systems' mean in practice?"
@@ -359,6 +359,8 @@ People tend to put the effort into the persona, and on current models that buys 
 - **Tool limits**: a reviewer that only has Read and Grep can't "helpfully" fix what it finds
 - **A pinned model**: the agent runs on the tier you chose for that job, not on whatever the main session happens to use
 
+Tool limits have a gap, though: they don't stop Bash from reaching the network. An agent that reads untrusted input (logs, issues, web pages) should run in a sandbox that limits network and filesystem access. Give each agent only what it needs and keep irreversible steps with a person: an email agent can draft, but a human sends.
+
 The prompt still matters, just not as a role to play. A short checklist of what this project counts as a security problem does more than three paragraphs about what makes a good security reviewer. Write agent prompts the way you write CLAUDE.md: short, specific, about your project.
 
 ### Essential Agent Strategy
@@ -391,6 +393,8 @@ I keep the plan and the main work in the main session and send everything off-pl
 - A risky experiment goes to an agent in its own git worktree, which you can throw away whole.
 
 There's an easy way to tell how you're doing. The main session's context should be mostly about the task you opened it for. If half of it is a detour, that detour should have been delegated.
+
+For work too big for one context, such as a feature that spans several areas or a long migration, I take this one step further. The main session only coordinates and never edits. It sends explorer subagents to map the code, plans from their summaries, splits the work across writer agents by independent area (Section 14), and sends separate verifiers to check the result (Section 11). The writers return evidence such as changed files and test output, because a coordinator that only reads summaries is easy to fool. It costs more tokens, so I use it only when the task really won't fit in one session.
 
 ### Teams: Persistent Coordination
 
@@ -465,6 +469,10 @@ Using models from different vendors together has paid off more than I expected.
 
 **Google Gemini**: A third model family, handy as a second reader on large passes across many files. Claude has a million tokens too now, so what I pick Gemini for now is its different blind spots. A model can't flag its own blind spots, and a model from another family often trips over them right away. (Section 3's selection rules apply on both sides.)
 
+### How I Wire It
+
+Claude Code stays the orchestrator. When I want another family's opinion, it calls that vendor's CLI in non-interactive mode, such as `codex exec "..."` or `gemini -p "..."`, the same way it would start a subagent, and only a summary comes back. I use this for two things: a second reader that trips over Claude's blind spots, and capabilities Claude doesn't have, such as generating an image through Codex. I don't write the integration by hand. I ask Claude to check that the CLI is installed and logged in, run one trivial call, and once that works, turn what we just did into a skill (Section 12).
+
 ## Section 11: Verification Is the Bottleneck
 
 ### Generating Is Cheap, Checking Is Not
@@ -489,7 +497,7 @@ My most important verification habit is simple: never let the session that wrote
 
 Try it. Have Claude write something genuinely complex, a change that touches several areas at once. When it declares success, open a fresh session, point it at the same diff and say: "You are reviewing this change. Your job is to find problems." The model that just told you everything works will hand you a list of real issues.
 
-Companies separate developers from testers for the same reason. The author's context is full of the intent to finish, and a reviewer starting from a clean context has a single goal, finding what's wrong.
+Companies separate developers from testers for the same reason. The author's context is full of the intent to finish, and a reviewer starting from a clean context has a single goal, finding what's wrong. It also means findings from a second model don't prove it's the better model: the role and the clean context do most of the work, and only what a fresh review by the same model missed counts as a blind spot.
 
 Scale the rigor to the stakes:
 

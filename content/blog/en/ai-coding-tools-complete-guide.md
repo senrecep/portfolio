@@ -8,6 +8,7 @@ imageUrl: "/images/The-Complete-Guide-to-Claude-Code-OpenCode-Modern-Development
 keywords: ["Claude Code", "OpenCode", "AI coding tools", "CLAUDE.md", "MCP", "context management", "AI-assisted development", "code generation"]
 author: "Recep ŞEN"
 modifiedDate: "2026-01-24"
+unlisted: true
 category: "AI"
 faq:
   - q: "What is the difference between Claude Code and OpenCode?"

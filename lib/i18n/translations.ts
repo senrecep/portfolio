@@ -23,6 +23,10 @@ export type Translations = {
         viewProject: string;
         tags: string;
       };
+      gists: {
+        title: string;
+        viewGist: string;
+      };
       blog: {
         title: string;
         readMore: string;
@@ -81,6 +85,10 @@ export const translations: Translations = {
         viewProject: "View Project",
         tags: "Tags",
       },
+      gists: {
+        title: "Gists",
+        viewGist: "View Gist",
+      },
       blog: {
         title: "Posts",
         readMore: "Read Article",
@@ -135,6 +143,10 @@ export const translations: Translations = {
         title: "Projeler",
         viewProject: "Projeyi Görüntüle",
         tags: "Etiketler",
+      },
+      gists: {
+        title: "Gist'ler",
+        viewGist: "Gist'i Görüntüle",
       },
       blog: {
         title: "Yazılar",
@@ -191,6 +203,10 @@ export const translations: Translations = {
         viewProject: "Projekt ansehen",
         tags: "Tags",
       },
+      gists: {
+        title: "Gists",
+        viewGist: "Gist ansehen",
+      },
       blog: {
         title: "Beiträge",
         readMore: "Artikel lesen",
@@ -245,6 +261,10 @@ export const translations: Translations = {
         title: "Projets",
         viewProject: "Voir le projet",
         tags: "Tags",
+      },
+      gists: {
+        title: "Gists",
+        viewGist: "Voir le gist",
       },
       blog: {
         title: "Articles",
@@ -301,6 +321,10 @@ export const translations: Translations = {
         viewProject: "Ver proyecto",
         tags: "Etiquetas",
       },
+      gists: {
+        title: "Gists",
+        viewGist: "Ver gist",
+      },
       blog: {
         title: "Publicaciones",
         readMore: "Leer artículo",
@@ -355,6 +379,10 @@ export const translations: Translations = {
         title: "Projecten",
         viewProject: "Bekijk project",
         tags: "Tags",
+      },
+      gists: {
+        title: "Gists",
+        viewGist: "Bekijk gist",
       },
       blog: {
         title: "Artikelen",
@@ -411,6 +439,10 @@ export const translations: Translations = {
         viewProject: "Ver projeto",
         tags: "Tags",
       },
+      gists: {
+        title: "Gists",
+        viewGist: "Ver gist",
+      },
       blog: {
         title: "Publicações",
         readMore: "Ler artigo",
@@ -465,6 +497,10 @@ export const translations: Translations = {
         title: "Progetti",
         viewProject: "Vedi progetto",
         tags: "Tag",
+      },
+      gists: {
+        title: "Gist",
+        viewGist: "Vedi gist",
       },
       blog: {
         title: "Articoli",
@@ -521,6 +557,10 @@ export const translations: Translations = {
         viewProject: "Zobacz projekt",
         tags: "Tagi",
       },
+      gists: {
+        title: "Gisty",
+        viewGist: "Zobacz gist",
+      },
       blog: {
         title: "Wpisy",
         readMore: "Czytaj artykuł",
@@ -575,6 +615,10 @@ export const translations: Translations = {
         title: "プロジェクト",
         viewProject: "プロジェクトを見る",
         tags: "タグ",
+      },
+      gists: {
+        title: "Gist",
+        viewGist: "Gistを見る",
       },
       blog: {
         title: "記事",
@@ -631,6 +675,10 @@ export const translations: Translations = {
         viewProject: "프로젝트 보기",
         tags: "태그",
       },
+      gists: {
+        title: "Gist",
+        viewGist: "Gist 보기",
+      },
       blog: {
         title: "글",
         readMore: "글 읽기",
@@ -686,6 +734,10 @@ export const translations: Translations = {
         viewProject: "查看项目",
         tags: "标签",
       },
+      gists: {
+        title: "Gist",
+        viewGist: "查看 Gist",
+      },
       blog: {
         title: "文章",
         readMore: "阅读文章",
@@ -740,6 +792,10 @@ export const translations: Translations = {
         title: "Проекты",
         viewProject: "Посмотреть проект",
         tags: "Теги",
+      },
+      gists: {
+        title: "Гисты",
+        viewGist: "Открыть гист",
       },
       blog: {
         title: "Публикации",

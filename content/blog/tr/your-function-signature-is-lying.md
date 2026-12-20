@@ -45,7 +45,7 @@ function getUser(id: number): User {
 
 Bu imza size sadece `User` döndürdüğünü söylüyor. Ama fonksiyon aslında iki şey döndürebilir: ya bir `User`, ya da bir `Error`. İkinci durumu imzadan anlamanız imkânsız. Çağıran kod, `try/catch` kullanmadan bu fonksiyonu çağırabilir ve derleyici hiçbir uyarı vermez. Üretimde crash olana kadar sorunu fark etmezsiniz.
 
-Java'da `throws` anahtar kelimesi var. TypeScript'te yok. Fonksiyon imzanız eksik bilgi veriyor; yalan söylüyor.
+Java'da `throws` anahtar kelimesi var. TypeScript'te yok. Fonksiyon imzanız eksik bilgi veriyor, yani yalan söylüyor.
 
 ### İkincisi: `catch(error)` tipi `unknown`
 
@@ -73,7 +73,7 @@ async function fetchUser(id: number): Promise<User> {
 
 ### Ve dördüncüsü: Performans
 
-Exception fırlatmak ucuz değil. Stack trace oluşturmak, call stack'i geri sarmak, `catch` bloğunu bulmak — bunların hepsinin bir maliyeti var. TypeScript'te Result tipi kullanmak, exception fırlatmaya göre **yaklaşık 300 kat daha hızlı**. Bu ihmal edilecek bir fark değil; özellikle yüksek trafikli API'lerde ve validasyon yoğun iş mantığında doğrudan etkisi var.
+Exception fırlatmak ucuz değil. Stack trace oluşturmak, call stack'i geri sarmak, `catch` bloğunu bulmak: bunların hepsinin bir maliyeti var. TypeScript'te Result tipi kullanmak, exception fırlatmaya göre **yaklaşık 300 kat daha hızlı**. Bu ihmal edilecek bir fark değil. Özellikle yüksek trafikli API'lerde ve validasyon yoğun iş mantığında doğrudan etkisi var.
 
 Bu dört sorun bir araya geldiğinde, "hata yönetimi" kavramı aslında "hata umudu yönetimi" haline geliyor. *Umarım bu fonksiyon hata fırlatmaz. Umarım bu `catch` bloğu yeterli olur. Umarım async hataları unutmamışımdır.*
 
@@ -93,13 +93,13 @@ Kodunuzu bir demiryolu hattı olarak hayal edin:
   ─── Error Track ────────────────────────────────────────►
 ```
 
-İki paralel ray var: başarı rayı ve hata rayı. Her fonksiyon bir demiryolu makası gibi çalışıyor. Girdi başarılıysa, bir sonraki adıma iletiyor. Hata oluşursa, hata rayına geçiyor. Ve kritik nokta: **hata rayına bir kez girdiniz mi, sonraki fonksiyonlar otomatik olarak atlanıyor.** Zincir kırılmıyor, kontrol akışı bozulmuyor — veri sadece hata rayında ilerliyor.
+İki paralel ray var: başarı rayı ve hata rayı. Her fonksiyon bir demiryolu makası gibi çalışıyor. Girdi başarılıysa, bir sonraki adıma iletiyor. Hata oluşursa, hata rayına geçiyor. Ve kritik nokta: **hata rayına bir kez girdiniz mi, sonraki fonksiyonlar otomatik olarak atlanıyor.** Zincir kırılmıyor, kontrol akışı bozulmuyor, veri sadece hata rayında ilerliyor.
 
 Bu modelin üç temel mekanizması var:
 
 - **bind** (flatMap/andThen): Başarılı değeri alır, yeni bir sonuç üreten fonksiyona geçirir. Hata varsa dokunmaz.
 - **map**: Başarılı değeri dönüştürür, sonucu otomatik olarak tekrar sarar. Hata varsa dokunmaz.
-- **match**: Zincirin sonunda, başarı ve hata durumlarını ayrı ayrı işler. Kaçış yok — her iki durumu da ele almak zorundasınız.
+- **match**: Zincirin sonunda, başarı ve hata durumlarını ayrı ayrı işler. Kaçış yok, her iki durumu da ele almak zorundasınız.
 
 ### Monadic mi, Applicative mi?
 
@@ -121,7 +121,7 @@ Scott Wlaschin'in de vurguladığı gibi: "*Validasyon sıralı yapılıyor. Bu 
 
 Martin Fowler da aynı soruna farklı bir açıdan yaklaşır: "*Validasyonlarda exception fırlatmayı Notification pattern ile değiştirin.*" Yani hataları tek tek fırlatmak yerine, toplayın ve topluca bildirin.
 
-Bu iki yaklaşım — Railway Oriented Programming ve Notification Pattern — `tsentials`'in felsefi temelini oluşturuyor.
+Railway Oriented Programming ve Notification Pattern adlı bu iki yaklaşım `tsentials`'in felsefi temelini oluşturuyor.
 
 ### Peki her yerde kullanılmalı mı?
 
@@ -164,7 +164,7 @@ interface AppError {
 }
 ```
 
-`code` ile programatik karar verirsiniz. `description` ile kullanıcıya mesaj gösterirsiniz. `type` ile HTTP status kodu belirlersiniz. `metadata` ile bağlam bilgisi taşırsınız. Hatalar artık opak `Error` nesneleri değil; **yapılandırılmış, kategorize edilmiş ve programlanabilir değerler.**
+`code` ile programatik karar verirsiniz. `description` ile kullanıcıya mesaj gösterirsiniz. `type` ile HTTP status kodu belirlersiniz. `metadata` ile bağlam bilgisi taşırsınız. Hatalar artık opak `Error` nesneleri değil, **yapılandırılmış, kategorize edilmiş ve programlanabilir değerler.**
 
 ### Pipeline: tsentials'in asıl gücü
 
@@ -192,9 +192,9 @@ Kontrol akışı doğrusal, tahmin edilebilir ve tip güvenli.
 
 ### Üç stil, tek felsefe
 
-Aynı kütüphanede üç farklı kullanım stili var. Çünkü ekipler farklıdır; alışkanlıklar farklıdır.
+Aynı kütüphanede üç farklı kullanım stili var. Çünkü ekipler farklıdır, alışkanlıklar farklıdır.
 
-**Stil 1 — Pure fonksiyonlar** (fonksiyonel programlama sevenler için):
+**Stil 1: Pure fonksiyonlar** (fonksiyonel programlama sevenler için):
 
 ```typescript
 const result = Result.then(
@@ -207,7 +207,7 @@ const result = Result.then(
 );
 ```
 
-**Stil 2 — Fluent zincirleme** (OOP alışkanlığı olanlar için):
+**Stil 2: Fluent zincirleme** (OOP alışkanlığı olanlar için):
 
 ```typescript
 const result = chain(Result.success(user))
@@ -217,7 +217,7 @@ const result = chain(Result.success(user))
   .unwrap(); // Result<Profile> döner — ham değeri değil, zinciri bitirir
 ```
 
-**Stil 3 — Async builder** (modern async/await sevenler için):
+**Stil 3: Async builder** (modern async/await sevenler için):
 
 ```typescript
 const result = await fromAsync(fetchUser(id))
@@ -261,7 +261,7 @@ const registrationRules = RuleEngine.and(isAdult, hasValidEmail, hasAcceptedTerm
 
 `RuleEngine.and` tüm kuralları çalıştırır ve **tüm hataları toplar**. Kullanıcı 16 yaşında ve email'i yanlışsa, iki hatayı birden görür.
 
-`RuleEngine.linear` ise sıralı çalışır — ilk hatada durur. Bağımlı adımlar için idealdir: önce formatı kontrol et, sonra veritabanında ara.
+`RuleEngine.linear` ise sıralı çalışır ve ilk hatada durur. Bağımlı adımlar için idealdir: önce formatı kontrol et, sonra veritabanında ara.
 
 `RuleEngine.or` en az birinin geçmesini ister. `RuleEngine.if` koşullu dallanma sağlar.
 
@@ -271,7 +271,7 @@ Kurallar sadece fonksiyondur. Test edilebilir, birleştirilebilir, yeniden kulla
 
 tsentials sadece bir Result kütüphanesi değil. 19 modülden oluşan, tutarlı bir felsefe etrafında tasarlanmış bir araç seti:
 
-### Maybe<T> — "Billion dollar mistake"'in çözümü
+### Maybe<T>: "Billion dollar mistake" hatasının çözümü
 
 Tony Hoare, 2009'da null referansı icat ettiği için "*milyar dolarlık hatam*" demişti. TypeScript'te `T | undefined` çoğu durumu karşılar ama kompozisyon gücünden yoksundur. `Maybe<T>` bu boşluğu doldurur:
 
@@ -290,11 +290,11 @@ const userName = pipe(
 maybeToResult(Maybe.from(user), Err.notFound('User.Missing', 'User not found'));
 ```
 
-### These<E, A> — Kısmi başarı
+### These<E, A>: Kısmi başarı
 
-`Result` ya başarıdır ya da başarısızlık. Ama gerçek dünyada üçüncü bir durum var: **kısmi başarı**. Bir CSV dosyası parse ediyorsunuz; 1000 satırdan 997'si doğru, 3'ü hatalı. Tümünü reddetmek mi, hatalıları yutmak mı? `These<E, A>` üçüncü bir yol sunar: hem sonucu hem uyarıları birlikte taşımak. Bu tip, rakip kütüphanelerin hiçbirinde yok.
+`Result` ya başarıdır ya da başarısızlık. Ama gerçek dünyada üçüncü bir durum var: **kısmi başarı**. Bir CSV dosyası parse ediyorsunuz: 1000 satırdan 997'si doğru, 3'ü hatalı. Tümünü reddetmek mi, hatalıları yutmak mı? `These<E, A>` üçüncü bir yol sunar: hem sonucu hem uyarıları birlikte taşımak. Bu tip, rakip kütüphanelerin hiçbirinde yok.
 
-### pipe ve flow — Fonksiyonel kompozisyon
+### pipe ve flow: Fonksiyonel kompozisyon
 
 ```typescript
 const processUser = flow(
@@ -309,7 +309,7 @@ const result = processUser(user);
 
 `pipe` bir değerden başlar, fonksiyonları sırayla uygular. `flow` bir fonksiyon üretir. fp-ts'le aynı kavram, tsentials'te yerleşik.
 
-### NonEmptyArray<T> — İmkânsız durumları temsil edilemez kılmak
+### NonEmptyArray<T>: İmkânsız durumları temsil edilemez kılmak
 
 Scott Wlaschin'in ünlü prensibi: "*Making Illegal States Unrepresentable.*" Bir dizi varsa ve boş olmaması gerekiyorsa, bunu **tip sisteminde** ifade edin:
 
@@ -321,7 +321,7 @@ function head<T>(as: NonEmptyArray<T>): T {  // NOT T | undefined, directly T
 
 `head` fonksiyonu asla `undefined` döndürmez çünkü tipi boş diziyi dışlar. Hata olasılığını ortadan kaldırmanın en iyi yolu, hatayı mümkün kılmamaktır.
 
-### DDD desenleri — ORM'den bağımsız domain modeli
+### DDD desenleri: ORM'den bağımsız domain modeli
 
 ```typescript
 class Order {
@@ -337,11 +337,11 @@ class Order {
 }
 ```
 
-Kalıtım değil, **kompozisyon**. `createEntityBase()` domain event'leri ve audit trail'i sağlar. `createSoftDeletable()` soft delete ekler. Hangi ORM kullanırsanız kullanın — TypeORM, Prisma, Drizzle — domain modeliniz bağımsız kalır.
+Kalıtım değil, **kompozisyon**. `createEntityBase()` domain event'leri ve audit trail'i sağlar. `createSoftDeletable()` soft delete ekler. Hangi ORM kullanırsanız kullanın (TypeORM, Prisma, Drizzle), domain modeliniz bağımsız kalır.
 
 `DateTimeProvider` abstraction'ı zamanı test edilebilir kılar. Üretimde `SystemDateTimeProvider.utcNow()`, testlerde `createFakeDateTimeProvider(new Date('2024-06-01'))`. Zaman artık bir bağımlılık, sabit kodlanmış bir değer değil.
 
-### HTTP ve JSON — Asla fırlatmayan API'ler
+### HTTP ve JSON: Asla fırlatmayan API'ler
 
 ```typescript
 // Never throws. Network errors, 404, 500... all become Result<T>
@@ -354,7 +354,7 @@ const users = await RequestBuilder.get('/api/users')
   .send<User[]>();
 ```
 
-HTTP status kodları otomatik olarak `ErrorType`'a dönüşür: 400/422 → Validation, 401 → Unauthorized, 404 → NotFound, 500+ → Unexpected. Hata fırlatma ihtimali sıfır; her sonuç bir `Result<T>`.
+HTTP status kodları otomatik olarak `ErrorType`'a dönüşür: 400/422 → Validation, 401 → Unauthorized, 404 → NotFound, 500+ → Unexpected. Hata fırlatma ihtimali sıfır. Her sonuç bir `Result<T>`.
 
 JSON tarafında aynı felsefe:
 
@@ -363,9 +363,9 @@ const result = safeJsonParse('{"name": "Alice"}');  // Result<Json>
 const user = parseAndValidate<User>(raw, isUser);    // Result<User>
 ```
 
-Alexis King'in "Parse, Don't Validate" prensibinin doğrudan uygulaması. `JSON.parse` fırlatır; `safeJsonParse` fırlatmaz. `parseAndValidate` hem parse eder hem doğrular, sonucu tip güvenli olarak döndürür.
+Alexis King'in "Parse, Don't Validate" prensibinin doğrudan uygulaması. `JSON.parse` fırlatır, `safeJsonParse` fırlatmaz. `parseAndValidate` hem parse eder hem doğrular, sonucu tip güvenli olarak döndürür.
 
-### Eq, Ord, Predicate — Pragmatik type class'lar
+### Eq, Ord, Predicate: Pragmatik type class'lar
 
 ```typescript
 const eqUser = Eq.struct({ id: Eq.number, name: Eq.string });
@@ -376,7 +376,7 @@ const hasVerifiedEmail = Predicate.from((u: User) => u.emailVerified);
 const isEligible = Predicate.all(isAdult, isActive, hasVerifiedEmail);
 ```
 
-fp-ts'in kategori teorisi jargonunu almadan, aynı gücü sunar. Yapısal eşitlik, tip güvenli sıralama, birleştirilebilir boolean fonksiyonlar — hepsi yerleşik.
+fp-ts'in kategori teorisi jargonunu almadan, aynı gücü sunar. Yapısal eşitlik, tip güvenli sıralama, birleştirilebilir boolean fonksiyonlar: hepsi yerleşik.
 
 ## Tasarım kararları
 
@@ -404,9 +404,9 @@ Tek import, çift kullanım. TypeScript'in sunduğu bu özellik, API'yi son dere
 
 Piyasada alternatifler var. Her birinin yeri var:
 
-**neverthrow** tercih edin eğer: Tek ihtiyacınız basit bir `Result<T, E>` tipiyse, applicative validation gerekmiyorsa ve minimum API yüzey alanı istiyorsanız. Hafif, anlaşılır, hızlı başlangıç. Ancak son dönemde bakımsızlık sinyalleri var — PR'lar aylardır incelenmiyor.
+**neverthrow** tercih edin eğer: Tek ihtiyacınız basit bir `Result<T, E>` tipiyse, applicative validation gerekmiyorsa ve minimum API yüzey alanı istiyorsanız. Hafif, anlaşılır, hızlı başlangıç. Ancak son dönemde bakımsızlık sinyalleri var: PR'lar aylardır incelenmiyor.
 
-**Effect-TS** tercih edin eğer: Fiber tabanlı eşzamanlılık, yerleşik dependency injection, retry/circuit breaker gibi dayanıklılık desenleri gerekiyorsa. Tam teşekküllü bir efekt sistemi. Öğrenme eğrisi yüksek, bundle boyutu büyük, ama karmaşık sistemlerde karşılığını verir.
+**Effect-TS** tercih edin eğer: Fiber tabanlı eş zamanlılık, yerleşik dependency injection, retry/circuit breaker gibi dayanıklılık desenleri gerekiyorsa. Tam teşekküllü bir efekt sistemi. Öğrenme eğrisi yüksek, bundle boyutu büyük, ama karmaşık sistemlerde karşılığını verir.
 
 **tsentials** tercih edin eğer: Çoklu hata toplama, yapılandırılmış hatalar, iş kuralı kompozisyonu, DDD desteği ve pragmatik fonksiyonel programlama istiyorsanız. Kategori teorisi bilmenize gerek yok. Üç API stili ile ekibinizdeki herkes kendi tarzında kullanabilir. Bundle minimal, öğrenme eğrisi düşük, ama derinlik mevcut.
 
@@ -464,11 +464,11 @@ Yaş kontrolü başarısız ve şifre zayıfsa, kullanıcı **iki hatayı birden
 
 Hata yönetimi paradigmaları değişiyor. Go ve Rust'ın error-as-value yaklaşımı, TypeScript dünyasına da sıçradı. `try/catch`'in yerini, hataları fonksiyonun dönüş değeri olarak açıkça modellemek alıyor.
 
-tsentials'ı oluştururken motivasyonum tam olarak buydu: *pragmatik fonksiyonel programlama*. Kategori teorisinin derinliklerine dalmadan, railway-oriented programming'in pratik faydalarını TypeScript geliştiricilerine sunmak. Aynı felsefeyi önce C#'ta uyguladım; TypeScript'e taşırken dilin güçlü yanlarını — discriminated union'lar, tip daraltma, namespace merging — sonuna kadar kullandım.
+tsentials'ı oluştururken motivasyonum tam olarak buydu: *pragmatik fonksiyonel programlama*. Kategori teorisinin derinliklerine dalmadan, railway-oriented programming'in pratik faydalarını TypeScript geliştiricilerine sunmak. Aynı felsefeyi önce C#'ta uyguladım. TypeScript'e taşırken dilin güçlü yanlarını (discriminated union'lar, tip daraltma, namespace merging) sonuna kadar kullandım.
 
 Bu kütüphane 19 modül, 1079 test ve tutarlı bir tasarım felsefesi içeriyor. Büyük çaplı kurumsal projelerden küçük açık kaynak araçlara kadar her yerde kullanılabilir.
 
-Bir gerçeği de kabul edelim: artık kodun çoğunu geliştiriciler yazmıyor. AI ajanları yazıyor, geliştiriciler kontrol ediyor. Bu yeni paradigmada bir kütüphanenin kalitesi sadece API tasarımıyla değil, **AI tarafından ne kadar doğru kullanılabildiğiyle** de ölçülür. tsentials buna hazır: her modül için detaylı agent skill tanımları, API imzaları, kritik isimlendirme kuralları ve kullanım örnekleri yerleşik olarak dokümante edilmiş durumda. Claude Code, Cursor, Copilot — hangi AI aracını kullanırsanız kullanın, bu skill'leri besleyerek kütüphaneden tam verim alabilirsiniz. AI'ın `andThen` yerine `then` yazması, `Result.map`'i curried sanması gibi hatalar, doğru context verildiğinde ortadan kalkıyor. Kütüphane sadece insanlar için değil, ajanlar için de okunabilir.
+Bir gerçeği de kabul edelim: artık kodun çoğunu geliştiriciler yazmıyor. AI ajanları yazıyor, geliştiriciler kontrol ediyor. Bu yeni paradigmada bir kütüphanenin kalitesi sadece API tasarımıyla değil, **AI tarafından ne kadar doğru kullanılabildiğiyle** de ölçülür. tsentials buna hazır: her modül için detaylı agent skill tanımları, API imzaları, kritik isimlendirme kuralları ve kullanım örnekleri yerleşik olarak dokümante edilmiş durumda. Hangi AI aracını kullanırsanız kullanın (Claude Code, Cursor, Copilot), bu skill'leri besleyerek kütüphaneden tam verim alabilirsiniz. AI'ın `andThen` yerine `then` yazması, `Result.map`'i curried sanması gibi hatalar, doğru context verildiğinde ortadan kalkıyor. Kütüphane sadece insanlar için değil, ajanlar için de okunabilir.
 
 Kurulum tek komut:
 
@@ -478,7 +478,7 @@ npx skills add senrecep/tsentials
 
 `npm install` paketinizi kurar, `npx skills add` ise AI ajanınızın o paketi *doğru kullanmasını* sağlar.
 
-Eğer şu an `try/catch` bloklarıyla boğuşuyorsanız, validasyon hatalarını tek tek toplamakla uğraşıyorsanız, veya fonksiyonlarınızın ne zaman hata fırlatacağını tahmin etmeye çalışıyorsanız — belki de bakış açınızı değiştirme zamanınız gelmiştir.
+Eğer şu an `try/catch` bloklarıyla boğuşuyorsanız, validasyon hatalarını tek tek toplamakla uğraşıyorsanız veya fonksiyonlarınızın ne zaman hata fırlatacağını tahmin etmeye çalışıyorsanız, belki de bakış açınızı değiştirme zamanınız gelmiştir.
 
 ### Başlangıç
 
@@ -497,4 +497,4 @@ const result = Result.success(42);
 **GitHub:** [github.com/senrecep/tsentials](https://github.com/senrecep/tsentials)
 **Dokümantasyon:** [senrecep.github.io/tsentials](https://senrecep.github.io/tsentials/)
 
-Unutmayın: fonksiyon imzanız yalan söylüyorsa, en gelişmiş test suite'iniz bile sizi koruyamaz. Hataları görünür kılın.
+Fonksiyon imzanız yalan söylüyorsa, en gelişmiş test suite'iniz bile sizi koruyamaz. Hataları görünür kılın.

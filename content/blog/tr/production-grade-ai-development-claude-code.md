@@ -8,6 +8,7 @@ imageUrl: "/images/production-grade-ai-development-with-claude-code.webp"
 keywords: ["Claude Code", "AI geliştirme", "plugin'ler", "MCP server'lar", "özel agent'lar", "hook'lar", "oh-my-claudecode", "production AI"]
 author: "Recep ŞEN"
 modifiedDate: "2026-01-21"
+unlisted: true
 category: "AI"
 faq:
   - q: "Claude Code plugin'leri nedir ve işlevselliği nasıl genişletir?"
@@ -18,22 +19,22 @@ faq:
     a: "Hook'lar, belirli yaşam döngüsü noktalarında (araç kullanımından önce/sonra, oturum başlangıcında, prompt gönderildiğinde) deterministik shell komutları çalıştırır. Düzenleme sonrası kodu otomatik lint eden, secret tarayan, mimari kuralları uygulayan veya testleri koşturan bir güvenlik ağı gibi davranır; AI'ın bu adımları hatırlamasına güvenmeden tutarlı kalite sağlar."
 ---
 
-Claude Code ekosistemi: Plugin'ler, Skills, Hooks, MCP ve Prompt'larla güçlendirilmiş bir geliştirme ortamı
+Claude Code ekosistemi: Plugin'ler, Skills, Hooks, MCP ve prompt'larla güçlendirilmiş bir geliştirme ortamı
 
 ## **Giriş: "Soru Sormak" Yetmez**
 
-Anthropic'in terminal tabanlı AI asistanı Claude Code, yazılım geliştirme dünyasını dönüştürüyor. Oysa çoğu geliştirici Claude Code'u basit bir soru-cevap aracı olarak kullanıyor; gerçek potansiyelinin yüzeyini bile kazımıyor.
+Anthropic'in terminal tabanlı AI asistanı Claude Code, yazılım geliştirme dünyasını dönüştürüyor. Oysa çoğu geliştirici Claude Code'u basit bir soru-cevap aracı olarak kullanıyor, gerçek potansiyelinin yüzeyine bile dokunmuyor.
 
-Bu makalede, Claude Code'u iki production projesinde — bir .NET mikroservis ekosistemi ve NX monorepo tabanlı React Native mobil uygulaması — nasıl profesyonel seviye bir geliştirme ortamına dönüştürdüğümü paylaşacağım.
+Bu makalede, Claude Code'u iki production projesinde (bir .NET mikroservis ekosistemi ve NX monorepo tabanlı React Native mobil uygulaması) nasıl profesyonel seviye bir geliştirme ortamına dönüştürdüğümü paylaşacağım.
 
 ### **Claude Code'u güçlendiren araçlar:**
 
--   **Plugin'ler** — LSP desteğinden tarayıcı otomasyonuna
--   **Custom Agents** — Proje ve alana özgü AI asistanlar
--   **Skill'ler** — Yeniden kullanılabilir bilgi ve iş akışları
--   **MCP Server'lar** — Harici araç ve servis entegrasyonları
--   **Hook'lar** — Otomasyon ve sürekli öğrenme mekanizmaları
--   **Topluluk Kaynakları** — Şablonlar için [aitmpl.com](https://www.aitmpl.com/), skill'ler için [skills.sh](https://skills.sh/)
+-   **Plugin'ler**: LSP desteğinden tarayıcı otomasyonuna
+-   **Custom Agents**: Proje ve alana özgü AI asistanlar
+-   **Skill'ler**: Yeniden kullanılabilir bilgi ve iş akışları
+-   **MCP server'lar**: Harici araç ve servis entegrasyonları
+-   **Hook'lar**: Otomasyon ve sürekli öğrenme mekanizmaları
+-   **Topluluk Kaynakları**: Şablonlar için [aitmpl.com](https://www.aitmpl.com/), skill'ler için [skills.sh](https://skills.sh/)
 
 ### **Bu makalede öğrenecekleriniz:**
 
@@ -56,11 +57,11 @@ Read this gist and set up my project: https://gist.github.com/senrecep/98d358371
 
 Claude, projenize göre her şeyi otomatik yapılandıracak. Her parçanın _neden_ önemli olduğunu anlamak istediğinizde bu makaleye geri dönebilirsiniz.
 
-## Bölüm 1: CLAUDE.md — Projenizin Stratejik Beyni
+## Bölüm 1: CLAUDE.md, Projenizin Stratejik Beyni
 
 ### CLAUDE.md'nin Rolü
 
-`CLAUDE.md`, Claude Code'un her konuşma başlangıcında okuduğu proje talimatları dosyasıdır. Claude her oturumda sıfırdan başlar; bu dosya onun projenizi "tanımasına" yardımcı olur — mimari kararları, kod stilini ve kaçınılması gereken yaygın hataları anlamasını sağlar.
+`CLAUDE.md`, Claude Code'un her konuşma başlangıcında okuduğu proje talimatları dosyasıdır. Claude her oturumda sıfırdan başlar. Bu dosya onun projenizi "tanımasına" yardımcı olur: mimari kararları, kod stilini ve kaçınılması gereken yaygın hataları anlamasını sağlar.
 
 ### Yaygın Hatalar ve Çözümler
 
@@ -144,7 +145,7 @@ ve daha kolay testi mümkün kılar.
 
 Claude "neden"i bildiğinde, edge case'lerde bile daha iyi kararlar verir. "console.log kullanma" derseniz, debug sırasında bile kullanmaz. Ama "production'da performans sorunlarına yol açar" derseniz, geliştirme sırasında geçici kullanımın kabul edilebilir olduğunu anlar.
 
-### Global CLAUDE.md — Tüm Projelere Uygulanan Talimatlar
+### Global CLAUDE.md: Tüm Projelere Uygulanan Talimatlar
 
 `~/.claude/CLAUDE.md` dosyası, tüm projeler genelinde geçerli olan global talimatları içerir. Örneğin sık kullandığım CLI araçlarını burada tanımlıyorum:
 
@@ -171,7 +172,7 @@ Claude Code bazen bilgi görevleri için bile Sonnet veya Haiku subagent'lar ba�
 ## Subagent TercihleriBilgi yoğun görevler için her zaman opus subagent'ları başlat.
 ```
 
-Büyük projelerde **Orchestrator + Subagent'lar** kombinasyonu, vanilla Claude Code'dan çok daha etkili çalışır.
+Büyük projelerde **Orchestrator + subagent'lar** kombinasyonu, vanilla Claude Code'dan çok daha etkili çalışır.
 
 ### CLAUDE.md Altın Kuralları
 
@@ -206,14 +207,14 @@ Deneme yanılma yoluyla fark ettim ki iyi çalışan CLAUDE.md dosyaları ortak 
 - 🚫 **Asla:** Secret commit etme, lock dosyalarını düzenleme, testleri silme
 ```
 
-**Öğrendiğim en önemli şey:** Stilinizi _anlatan_ üç paragraf yazmak yerine, onu _gösteren_ bir kod parçacığı ekleyin. Claude örneklerden çok daha iyi öğrenir. Ayrıca komutları dosyanızın en üstüne koyun — Claude onlara sık sık başvurur.
+**Öğrendiğim en önemli şey:** Stilinizi _anlatan_ üç paragraf yazmak yerine, onu _gösteren_ bir kod parçacığı ekleyin. Claude örneklerden çok daha iyi öğrenir. Ayrıca komutları dosyanızın en üstüne koyun. Claude onlara sık sık başvurur.
 
-**Tüm bunları 100 satıra nasıl sığdırırız?** Her alanın _özetini_ CLAUDE.md'ye yazın — ayrıntılı pattern'ler, uzun kod örnekleri ve kapsamlı açıklamalar `docs/claude/` altındaki ayrı dosyalarda yaşasın. Örneğin:
+**Tüm bunları 100 satıra nasıl sığdırırız?** Her alanın _özetini_ CLAUDE.md'ye yazın. Ayrıntılı pattern'ler, uzun kod örnekleri ve kapsamlı açıklamalar `docs/claude/` altındaki ayrı dosyalarda yaşasın. Örneğin:
 
 -   CLAUDE.md: "Kod stili: Özel alanlar için `_camelCase`, public sınıflarda `sealed`"
 -   `docs/claude/code-style.md`: 20+ satır ayrıntılı örnek, edge case'ler, anti-pattern'ler
 
-## Bölüm 2: Context Window — En Kritik Konu
+## Bölüm 2: Context Window, En Kritik Konu
 
 ### %20–40 Kuralı
 
@@ -258,7 +259,7 @@ Context şiştiğinde:
 "Auth sistemi üzerinde çalışıyoruz.- LoginScreen tamamlandı- authSlice Redux store'da mevcut- Şimdi hata yönetimini yapacağızDevam edelim."
 ```
 
-### Uyarı İşaretleri — Ne Zaman Temizlemeli?
+### Uyarı İşaretleri: Ne Zaman Temizlemeli?
 
 | İşaret                              | Eylem                         |
 | ----------------------------------- | ----------------------------- |
@@ -271,7 +272,7 @@ Context şiştiğinde:
 
 Claude durumsuz bir sistemdir. Her konuşma sıfırdan başlar. Peki oturumlar arasında bilgiyi nasıl taşıyoruz?
 
-### SCRATCHPAD.md — Oturumlar Arası Bellek
+### SCRATCHPAD.md: Oturumlar Arası Bellek
 
 Proje kökünde bir `SCRATCHPAD.md` dosyası:
 
@@ -293,7 +294,7 @@ Proje kökünde bir `SCRATCHPAD.md` dosyası:
 3.  Oturum sonunda: Notlar ekle
 4.  `/clear` sonrası: "SCRATCHPAD.md oku"
 
-**Alternatif: progress.txt Pattern'i** — Otonom döngüler (Ralph gibi) için daha minimal bir yaklaşım:
+**Alternatif: progress.txt Pattern'i** Otonom döngüler (Ralph gibi) için daha minimal bir yaklaşım:
 
 ```text
 # progress.txt
@@ -308,7 +309,7 @@ Proje kökünde bir `SCRATCHPAD.md` dosyası:
 
 Bu pattern özellikle `git commit` ile birleştirildiğinde güçlüdür: progress.txt her iterasyonun sonunda güncellenerek commit edilir. Gelecekteki iterasyonlar, git geçmişi + progress.txt kombinasyonu sayesinde tam context'e sahip olur.
 
-### OpenContext — Projeler Arası Kalıcı Bellek
+### OpenContext: Projeler Arası Kalıcı Bellek
 
 OpenContext, birden fazla proje arasında bilgi paylaşmanızı sağlar.
 
@@ -331,25 +332,25 @@ Global MCP yapılandırmam (`~/.claude/mcp.json`):
 }
 ```
 
-### Claude Code Indexer — Kod Tabanınızı Anlayan Kalıcı Bellek
+### Claude Code Indexer: Kod Tabanınızı Anlayan Kalıcı Bellek
 
 Claude Code Indexer, **graph veritabanı** ile çalışan çok dilli bir kod indeksleme aracıdır. **Python, JavaScript, TypeScript, Java ve AutoIt**'i destekler.
 
 **Akıllı Dosya Yönetimi:**
 
 -   `node_modules/` ve `.git/` dizinlerini otomatik olarak yok sayar
--   `.gitignore` kurallarına uyar — gereksiz dosyaları indekslemez
+-   `.gitignore` kurallarına uyar, gereksiz dosyaları indekslemez
 -   Bu sayede büyük projelerde bile hızlı ve verimli çalışır
 
 **Temel Yetenekler:**
 
 -   **Çok Anahtar Kelimeli Arama**: Birden fazla anahtar kelimeyle arama
 -   **Semantik İndeksleme**: Graph yapısı aracılığıyla kod ilişkilerini anlar
--   **LLM Belleği**: Claude'un önceki analizlerini saklar — aynı dosyayı yeniden analiz etmeye gerek kalmaz
--   **Kodlama Pattern'leri ve En İyi Uygulamalar**: Proje için belirlediğiniz pattern'leri ve en iyi uygulamaları saklar
+-   **LLM Belleği**: Claude'un önceki analizlerini saklar, aynı dosyayı yeniden analiz etmeye gerek kalmaz
+-   **Kodlama pattern'leri ve en iyi uygulamalar**: Proje için belirlediğiniz pattern'leri ve en iyi uygulamaları saklar
 -   **Kritik Bileşenler**: Projedeki kritik bileşenleri tanımlar ve önceliklendirir
 
-**MCP Entegrasyonu:** Claude Desktop ile yerel MCP server olarak çalışır. Kurulum otomatiktir — manuel yapılandırma gerekmez.
+**MCP Entegrasyonu:** Claude Desktop ile yerel MCP server olarak çalışır. Kurulum otomatiktir, manuel yapılandırma gerekmez.
 
 **Neden kullanıyorum:** Claude'un her oturumda kod tabanını yeniden keşfetmesine gerek kalmıyor. Önceki oturumlardaki analizler, oluşturulan pattern'ler ve mimari içgörüler korunuyor. Bu, özellikle büyük projelerde önemli zaman tasarrufu sağlıyor.
 
@@ -360,24 +361,24 @@ mcp__claude-code-indexer__get_coding_patterns
 mcp__claude-code-indexer__store_llm_memory
 ```
 
-## Bölüm 4: Plugin Ekosistemi — Geliştirilmiş Geliştirme
+## Bölüm 4: Plugin Ekosistemi ile Güçlenen Geliştirme
 
 Claude Code'un gerçek gücü plugin'lerde yatıyor. Kullandığım plugin'lerin kategorilere göre dağılımı şöyle:
 
-### LSP Plugin'leri (Language Server Protocol)
+### LSP plugin'leri (Language Server Protocol)
 
 | Plugin           | Dil        | Neden Kritik                              |
 | ---------------- | ---------- | ----------------------------------------- |
 | `csharp-lsp`     | C#         | Backend'de tip hataları, IntelliSense     |
 | `typescript-lsp` | TypeScript | Mobilde tip farkında öneriler             |
-| `pyright-lsp`    | Python     | Script'ler ve otomasyon için             |
+| `pyright-lsp`    | Python     | script'ler ve otomasyon için             |
 | `gopls-lsp`      | Go         | CLI araç geliştirme                       |
 | `kotlin-lsp`     | Kotlin     | Android native geliştirme                |
 | `lua-lsp`        | Lua        | Neovim config, oyun scripting             |
 
-**LSP olmadan** Claude kodu yalnızca metin olarak görür. **LSP ile** tip hatalarını, eksik import'ları, kullanılmayan değişkenleri — her şeyi tespit eder.
+**LSP olmadan** Claude kodu yalnızca metin olarak görür. **LSP ile** tip hatalarını, eksik import'ları, kullanılmayan değişkenleri, her şeyi tespit eder.
 
-### Geliştirme İş Akışı Plugin'leri
+### Geliştirme İş Akışı plugin'leri
 
 | Plugin              | Açıklama                     | Kullanım Alanı                            |
 | ------------------- | ---------------------------- | ----------------------------------------- |
@@ -388,11 +389,11 @@ Claude Code'un gerçek gücü plugin'lerde yatıyor. Kullandığım plugin'lerin
 | `code-simplifier`   | Kod basitleştirme            | Refactoring                               |
 | `security-guidance` | Güvenlik en iyi uygulamaları | Açık tarama                               |
 
-### Entegrasyon Plugin'leri
+### Entegrasyon plugin'leri
 
 | Plugin      | Entegrasyon     | Kullanım                          |
 | ----------- | --------------- | --------------------------------- |
-| `github`    | GitHub          | Issue'lar, PR'lar, Actions        |
+| `github`    | GitHub          | issue'lar, PR'lar, Actions        |
 | `atlassian` | Jira/Confluence | Görev takibi, dokümantasyon       |
 | `Notion`    | Notion          | Bilgi tabanı                      |
 | `firebase`  | Firebase        | Auth, Firestore, hosting          |
@@ -425,9 +426,9 @@ Claude Code'un gerçek gücü plugin'lerde yatıyor. Kullandığım plugin'lerin
 | `design-and-refine`     | Yinelemeli tasarım iş akışı        |
 | `claude-stt`            | Konuşmadan metne girdi             |
 
-## Bölüm 5: Custom Agents — Proje ve Alana Özgü AI Asistanlar
+## Bölüm 5: Custom Agents, Proje ve Alana Özgü AI Asistanlar
 
-**Hazır Agent'lar Bulun:** Topluluk agent'larına [aitmpl.com/agents](https://www.aitmpl.com/agents) adresinden göz atın — kod incelemesi, hata ayıklama, mimari ve daha fazlası için önceden hazırlanmış agent'lar.
+**Hazır agent'lar bulun:** Topluluk agent'larına [aitmpl.com/agents](https://www.aitmpl.com/agents) adresinden göz atın: kod incelemesi, hata ayıklama, mimari ve daha fazlası için önceden hazırlanmış agent'lar.
 
 ### Agent Nedir?
 
@@ -447,40 +448,40 @@ Bir agent, belirli bir görev için uzmanlaşmış Claude örneğidir. Bir siste
 
 **Mimari ve Tasarım:**
 
--   `backend-architect` — API tasarımı, mikroservis sınırları, ölçeklenebilirlik
--   `database-architect` — Şema tasarımı, normalleştirme, indeksleme stratejileri
--   `cloud-architect` — Bulut altyapısı, deployment pattern'leri
+-   `backend-architect`: API tasarımı, mikroservis sınırları, ölçeklenebilirlik
+-   `database-architect`: Şema tasarımı, normalleştirme, indeksleme stratejileri
+-   `cloud-architect`: Bulut altyapısı, deployment pattern'leri
 
 **Kod Kalitesi:**
 
--   `c-sharp-pro` — Modern C# 12/13 özellikleri, async pattern'ler, LINQ
--   `security-auditor` — OWASP Top 10, açık tespiti
--   `code-reviewer` — Kalite, sürdürülebilirlik, en iyi uygulamalar
+-   `c-sharp-pro`: Modern C# 12/13 özellikleri, async pattern'ler, LINQ
+-   `security-auditor`: OWASP Top 10, açık tespiti
+-   `code-reviewer`: Kalite, sürdürülebilirlik, en iyi uygulamalar
 
 **Bakım:**
 
--   `dotnet-upgrade` — .NET sürüm migration'ı
--   `unused-code-cleaner` — Ölü kod kaldırma
--   `architecture-modernizer` — Legacy'den modern mimariye
+-   `dotnet-upgrade`: .NET sürüm migration'ı
+-   `unused-code-cleaner`: Ölü kod kaldırma
+-   `architecture-modernizer`: Legacy'den modern mimariye
 
 ### Mobil Projesindeki Agent Kategorileri
 
 **Geliştirme:**
 
--   `typescript-pro` — Modern TypeScript, generic'ler, utility type'lar
--   `mobile-developer` — Cross-platform mobil pattern'ler
--   `ios-developer` — iOS'a özgü geliştirme, Swift birlikte çalışabilirliği
+-   `typescript-pro`: Modern TypeScript, generic'ler, utility type'lar
+-   `mobile-developer`: Cross-platform mobil pattern'ler
+-   `ios-developer`: iOS'a özgü geliştirme, Swift birlikte çalışabilirliği
 
 **Performans ve Kalite:**
 
--   `react-performance-optimization` — React Native performansı, memoization
--   `debugger` — Kök neden analizi, stack trace yorumlama
--   `performance-engineer` — Uygulama performansı, bellek sızıntıları, başlatma süresi
+-   `react-performance-optimization`: React Native performansı, memoization
+-   `debugger`: Kök neden analizi, stack trace yorumlama
+-   `performance-engineer`: Uygulama performansı, bellek sızıntıları, başlatma süresi
 
 **Süreç:**
 
--   `git-flow-manager` — Branch stratejisi, merge çakışmaları
--   `context-manager` — Çok-agent koordinasyonu
+-   `git-flow-manager`: Branch stratejisi, merge çakışmaları
+-   `context-manager`: Çok-agent koordinasyonu
 
 ### Agent Dosya Yapısı
 
@@ -509,8 +510,8 @@ Bir agent, belirli bir görev için uzmanlaşmış Claude örneğidir. Bir siste
 Bu yaklaşımın avantajı:
 
 -   **"Her zaman yap"** agent'a güvenle hareket edebileceği yerleri gösterir
--   **"Önce sor"** gri alanları tanımlar — riskli ama bazen gerekli işlemler
--   **"Asla yapma"** sert çizgiler çizer — yıkıcı eylemler için kritik
+-   **"Önce sor"** gri alanları tanımlar: riskli ama bazen gerekli işlemler
+-   **"Asla yapma"** sert çizgiler çizer: yıkıcı eylemler için kritik
 
 Örneğin `test-agent` için sınırları şöyle tanımlıyorum:
 
@@ -547,9 +548,9 @@ Bu proje için uzman bir [rol] olarak çalışıyorsunuz.
 - 🚫 **Asla:** [yıkıcı eylemler]
 ```
 
-## Bölüm 6: Skill'ler — Yeniden Kullanılabilir Bilgi ve İş Akışları
+## Bölüm 6: Skill'ler, Yeniden Kullanılabilir Bilgi ve İş Akışları
 
-**Skill'leri Keşfedin:** Topluluk skill'lerine [skills.sh](https://skills.sh/) adresinden göz atın — `npx skills add <owner/repo>` ile kurulabilir 200'den fazla skill.
+**Skill'leri Keşfedin:** Topluluk skill'lerine [skills.sh](https://skills.sh/) adresinden göz atın: `npx skills add <owner/repo>` ile kurulabilir 200'den fazla skill.
 
 **Cross-Platform Yönetim:** [Context7 CLI](https://github.com/upstash/context7/tree/master/packages/cli) (ctx7), Claude Code, Cursor, Codex ve diğer AI editörlerinde skill'leri yönetir:
 
@@ -569,7 +570,7 @@ npx ctx7 skills install [skill]
 
 ### Neden Custom Skill Oluşturuyorum?
 
-**1. Sürekli Öğrenme**: Her oturumda edinilen bilginin kaybolmasını önlemek için. Claudeception skill'i tam bu amaç için var — saçma olmayan hata ayıklama çözümlerini ve projeye özgü pattern'leri otomatik olarak çıkarır.
+**1. Sürekli Öğrenme**: Her oturumda edinilen bilginin kaybolmasını önlemek için. Claudeception skill'i tam bu amaç için var: bariz olmayan hata ayıklama çözümlerini ve projeye özgü pattern'leri otomatik olarak çıkarır.
 
 **2. Projeler Arası Bilgi**: Bir projede öğrenilen React Native performans pattern'leri diğer projelere de uygulanabilir. Bir kez skill olarak kaydedilince global olarak kullanılabilir hale gelir.
 
@@ -581,33 +582,33 @@ npx ctx7 skills install [skill]
 
 **Öğrenme ve Bilgi Çıkarımı:**
 
--   `claudeception` — Konuşmalardan bilgiyi otomatik çıkarır. Saçma olmayan hata ayıklama çözümleri ve projeye özgü pattern'ler skill olarak kaydedilir.
+-   `claudeception`: Konuşmalardan bilgiyi otomatik çıkarır. Bariz olmayan hata ayıklama çözümleri ve projeye özgü pattern'ler skill olarak kaydedilir.
 
 **Tarayıcı Otomasyonu:**
 
--   `agent-browser` — Headless tarayıcı komutları için standartlaştırılmış iş akışları sağlar. Element seçimi, form doldurma ve ekran görüntüsü alma gibi işlemler için tutarlı bir arayüz sunar.
+-   `agent-browser`: Headless tarayıcı komutları için standartlaştırılmış iş akışları sağlar. Element seçimi, form doldurma ve ekran görüntüsü alma gibi işlemler için tutarlı bir arayüz sunar.
 
 **Geliştirme En İyi Uygulamaları:**
 
--   `vercel-react-best-practices` — React ve Next.js performans optimizasyon pattern'leri. Memoization, lazy loading ve bundle optimizasyonu konusunda rehberlik sağlar.
--   `react-native-best-practices` (Callstack) — React Native ve Expo için production'da test edilmiş optimizasyon skill'leri. Callstack ekibinin yılların deneyimi: başlatma süresi, yeniden render'lar, liste performansı, bellek yönetimi. Bu skill paketini neden kullanıyorum: Mobil performans sorunları genellikle aynı pattern'lere düşer — FlatList sanallaştırma, memoization stratejileri, Hermes optimizasyonları. Her seferinde aynı araştırmayı yapmak yerine kanıtlanmış çözümleri hızla uygulayabiliyorum.
+-   `vercel-react-best-practices`: React ve Next.js performans optimizasyon pattern'leri. Memoization, lazy loading ve bundle optimizasyonu konusunda rehberlik sağlar.
+-   `react-native-best-practices` (Callstack): React Native ve Expo için production'da test edilmiş optimizasyon skill'leri. Callstack ekibinin yılların deneyimi: başlatma süresi, yeniden render'lar, liste performansı, bellek yönetimi. Bu skill paketini neden kullanıyorum: Mobil performans sorunları genellikle aynı pattern'lere düşer: FlatList sanallaştırma, memoization stratejileri, Hermes optimizasyonları. Her seferinde aynı araştırmayı yapmak yerine kanıtlanmış çözümleri hızla uygulayabiliyorum.
 
 **UI/UX:**
 
--   `web-design-guidelines` — Erişilebilirlik, duyarlı tasarım, UX en iyi uygulamaları. UI kod incelemelerinde kullanılır.
+-   `web-design-guidelines`: Erişilebilirlik, duyarlı tasarım, UX en iyi uygulamaları. UI kod incelemelerinde kullanılır.
 
 **Harici Entegrasyon:**
 
--   `opencontext-*` — Projeler arası kalıcı bellek entegrasyonu. Context yükleme, arama ve yeni doküman oluşturma iş akışları.
+-   `opencontext-*`: Projeler arası kalıcı bellek entegrasyonu. Context yükleme, arama ve yeni doküman oluşturma iş akışları.
 
 ### Claudeception: Sürekli Öğrenme Sistemi
 
-Claudeception'ı kullanmamın ana nedeni: **Claude her oturumda sıfırdan başlar**. Bir oturumda keşfedilen saçma olmayan bir çözüm, bir sonrakinde unutulur.
+Claudeception'ı kullanmamın ana nedeni: **Claude her oturumda sıfırdan başlar**. Bir oturumda keşfedilen bariz olmayan bir çözüm, bir sonrakinde unutulur.
 
 **Ne zaman skill çıkarırım?**
 
-1.  **Saçma Olmayan Çözümler**: Dokümantasyonda bulunmayan hata ayıklama teknikleri
-2.  **Projeye Özgü Pattern'ler**: Projeye has kurallar
+1.  **Bariz Olmayan Çözümler**: Dokümantasyonda bulunmayan hata ayıklama teknikleri
+2.  **Projeye özgü pattern'ler**: Projeye has kurallar
 3.  **Hata Çözümleri**: Hata mesajları ve gerçek çözümleri
 4.  **İş Akışı Optimizasyonları**: Çok adımlı süreçler
 
@@ -618,11 +619,11 @@ Claudeception'ı kullanmamın ana nedeni: **Claude her oturumda sıfırdan başl
 -   Belirli tetikleyici koşullar tanımlanabilir mi?
 -   Çözüm gerçekten işe yaradı mı?
 
-## Bölüm 7: MCP Server'lar — Harici Araç Entegrasyonu
+## Bölüm 7: MCP server'lar, Harici Araç Entegrasyonu
 
 ### MCP Nedir?
 
-Model Context Protocol — Claude'a harici araçlar ekleyen bir protokol.
+Model Context Protocol, Claude'a harici araçlar ekleyen bir protokol.
 
 ### Projeye Yerel MCP
 
@@ -683,7 +684,7 @@ Model Context Protocol — Claude'a harici araçlar ekleyen bir protokol.
 | `nx-mcp`      | NX workspace analizi                             |
 | `opencontext` | Projeler arası bilgi tabanı                      |
 
-## Bölüm 8: Hook'lar — Otomasyon ve Sürekli Öğrenme
+## Bölüm 8: Hook'lar, Otomasyon ve Sürekli Öğrenme
 
 ### Hook Türleri
 
@@ -746,7 +747,7 @@ Her dosya düzenlemesinden sonra ESLint çalıştırma:
 }
 ```
 
-## Bölüm 9: Tarayıcı Otomasyonu — Test ve Doğrulama
+## Bölüm 9: Tarayıcı Otomasyonu, Test ve Doğrulama
 
 ### Dev-Browser Plugin'i
 
@@ -762,7 +763,7 @@ Claude'un tarayıcıyı kontrol etmesini sağlayan bir plugin:
 **Özellikler:**
 
 -   **Kalıcı Sayfalar**: Bir kez gezin, Claude birden fazla script çalıştırabilir
--   **LLM için Optimize Edilmiş DOM Snapshot'ları**: AI için optimize edilmiş sayfa incelemesi
+-   **LLM için optimize edilmiş DOM snapshot'ları**: AI için optimize edilmiş sayfa incelemesi
 -   **Durumlu Sunucu**: Oturum boyunca durum korunur
 
 ### Agent-Browser Skill'i
@@ -787,15 +788,15 @@ agent-browser close
 
 ### Güvenlik: Docker Sandbox
 
-AFK (Away From Keyboard) kodlarken — özellikle Ralph gibi otonom döngülerde — Claude'un sisteminize tam erişimi olması riskli olabilir. Docker sandbox ile izole çalışma:
+AFK (Away From Keyboard) kodlarken, özellikle Ralph gibi otonom döngülerde, Claude'un sisteminize tam erişimi olması riskli olabilir. Docker sandbox ile izole çalışma:
 
 ```bash
 docker sandbox run claude
 ```
 
-Bu komut Claude Code'u bir konteyner içinde çalıştırır — proje dosyalarınız bağlıdır ancak home dizini, SSH anahtarları ve sistem dosyalarına erişim engellenir. HITL (Human-in-the-loop) kodlama için isteğe bağlı, ancak gece boyunca çalışan otonom döngüler için kritik bir güvenlik katmanıdır.
+Bu komut Claude Code'u bir konteyner içinde çalıştırır. Proje dosyalarınız bağlıdır ancak home dizini, SSH anahtarları ve sistem dosyalarına erişim engellenir. HITL (Human-in-the-loop) kodlama için isteğe bağlı, ancak gece boyunca çalışan otonom döngüler için kritik bir güvenlik katmanıdır.
 
-## Bölüm 10: Speckit — Yapılandırılmış Özellik Geliştirme
+## Bölüm 10: Speckit, Yapılandırılmış Özellik Geliştirme
 
 Karmaşık özellikler için 5 adımlı iş akışı:
 
@@ -809,7 +810,7 @@ Karmaşık özellikler için 5 adımlı iş akışı:
 
 ### Constitution
 
-Proje ilkelerini tanımlayan bir dosya — pazarlık kabul etmez kurallar:
+Proje ilkelerini, yani pazarlık kabul etmez kuralları tanımlayan bir dosya:
 
 ```text
 # .specify/memory/constitution.md
@@ -847,7 +848,7 @@ Doğrulamadan geçmeden hiçbir kod değişikliği commit edilemez:
 
 Sık kullanılan iş akışlarını komut olarak tanımlayın.
 
-**/git-pr — Commit, Push, PR**
+**/git-pr: Commit, Push, PR**
 
 ```text
 # .claude/commands/git-pr.mdStaged değişiklikleri commit et, remote'a push et ve pull request oluştur.
@@ -861,7 +862,7 @@ Sık kullanılan iş akışlarını komut olarak tanımlayın.
 ## Commit Formatıtype(scope): açıklamaCo-Authored-By: Claude <noreply@anthropic.com>
 ```
 
-**/git-fix-issue — Issue Getir ve Düzelt**
+**/git-fix-issue: Issue Getir ve Düzelt**
 
 ```text
 # .claude/commands/git-fix-issue.md---args: issue_number---GitHub issue'yu getir ve düzeltmeyi implement et.
@@ -915,17 +916,17 @@ echo "Claude Code kurulumu tamamlandı!"
 
 Yeni bir geliştirici için:
 
-1.  **Repo'yu clone et** — projeye yerel config'ler de gelir
+1.  **Repo'yu clone et**: projeye yerel config'ler de gelir
 2.  **Setup script'i çalıştır**: `./scripts/setup-claude.sh`
-3.  **Claude'u yeniden başlat** — plugin'ler aktif hale gelir
+3.  **Claude'u yeniden başlat**: plugin'ler aktif hale gelir
 4.  **Onboarding dokümanı oku**: `docs/AI_SETUP.md`
 5.  **Context yükle**: `/opencontext-context` (varsa)
 
 ## Bölüm 13: Ekosistemi Genişleten İleri Düzey Araçlar
 
-Şimdiye kadar Claude Code'un temel yapılandırmasını ele aldık. Bu bölümde, ekosistemi bir üst seviyeye taşıyan topluluk araçlarını tanıtıyorum — otonom kodlama, kalıcı bellek ve görsel iş akışı tasarımı için:
+Şimdiye kadar Claude Code'un temel yapılandırmasını ele aldık. Bu bölümde, ekosistemi genişleten topluluk araçlarını tanıtıyorum, otonom kodlama, kalıcı bellek ve görsel iş akışı tasarımı için:
 
-### Auto-Claude — Otonom Çok-Agent Framework'ü
+### Auto-Claude: Otonom Çok-Agent Framework'ü
 
 [github.com/AndyMik90/Auto-Claude](https://github.com/AndyMik90/Auto-Claude)
 
@@ -933,14 +934,14 @@ Yeni bir geliştirici için:
 
 -   Otonom çok-agent kodlama framework'ü
 -   Planlama, implementasyon ve doğrulamayı otomatikleştirir
--   Eşzamanlı görev yürütme için **paralel agent terminalleri**
+-   Eş zamanlı görev yürütme için **paralel agent terminalleri**
 -   Git worktree'leriyle izole değişiklikler
 -   AI destekli merge çakışması çözümü
 -   Üç katmanlı güvenlik modeli (OS seviyesi izolasyon, dosya sistemi kısıtlamaları, komut allowlist'i)
 
 **Neden önemli:** Claude Code'u tek görevli bir araçtan production seviyesi otonom geliştirme sistemine dönüştürür. Proje yönetimini masaüstü uygulaması ve Kanban panosu görselleştirmesiyle sunar.
 
-### Claude OS — AI Bellek Sistemi
+### Claude OS: AI Bellek Sistemi
 
 [github.com/brobertsaz/claude-os](https://github.com/brobertsaz/claude-os)
 
@@ -950,13 +951,13 @@ Yeni bir geliştirici için:
 -   Mimari kararları, kodlama pattern'lerini, proje tercihlerini hatırlar
 -   Doğal dille bellek kaydetme ("bunu hatırla...")
 -   **Hibrit indeksleme**: tree-sitter + semantik embedding'ler
--   Faz 2 seçici semantik embedding — en önemli dosyaların en iyi %20'si
+-   Faz 2 seçici semantik embedding: en önemli dosyaların en iyi %20'si
 -   Topluluk skill'leriyle tek tıkla kurulum
 -   Proje başına 4 bilgi tabanı: memories, profile, index, docs
 
 **Neden önemli:** Her oturumda sıfırdan başlamak yerine, Claude kurumsal bilgi biriktirmeye başlar. Daha az embedding chunk'ıyla aynı arama kalitesini elde eder.
 
-### CC-WF-Studio — Görsel İş Akışı Editörü
+### CC-WF-Studio: Görsel İş Akışı Editörü
 
 [github.com/0xSojalSec/cc-wf-studio](https://github.com/0xSojalSec/cc-wf-studio)
 
@@ -972,7 +973,7 @@ Yeni bir geliştirici için:
 -   **Skill Nodes**: Mevcut skill'lerle entegrasyon
 -   **MCP Tools**: Harici servis bağlantıları
 -   **Control Flow**: IfElse, Switch, AskUserQuestion
--   **AI destekli iş akışı geliştirme** — doğal dille iş akışlarını iyileştirin
+-   **AI destekli iş akışı geliştirme**: doğal dille iş akışlarını iyileştirin
 -   `.claude/agents/` ve `.claude/commands/`'a tek tıkla dışa aktarma
 -   Çok dil desteği (EN, JP, KR, CN)
 
@@ -994,13 +995,13 @@ Yeni bir geliştirici için:
 -   LLM için optimize edilmiş DOM snapshot'ları
 -   Giriş yapılmış oturumlar için Chrome extension
 
-## Bölüm 14: Topluluk Ekosistemi — Her Şeyi Sıfırdan Yazmayın
+## Bölüm 14: Topluluk Ekosistemi, Her Şeyi Sıfırdan Yazmayın
 
 En büyük verimlilik kazanımlarından biri topluluk kaynaklarından yararlanmaktır. Claude Code kullanıcıları için iki platform vazgeçilmez hedef haline gelmiştir:
 
 ### AI Templates (aitmpl.com)
 
-[**aitmpl.com**](https://www.aitmpl.com/) — Eksiksiz Claude Code şablon pazaryeri.
+[**aitmpl.com**](https://www.aitmpl.com/): Eksiksiz Claude Code şablon pazaryeri.
 
 | Kategori      | Bulacaklarınız                                              |
 | ------------- | ----------------------------------------------------------- |
@@ -1012,7 +1013,7 @@ En büyük verimlilik kazanımlarından biri topluluk kaynaklarından yararlanma
 | **Skills**    | Yeniden kullanılabilir bilgi modülleri                     |
 | **Templates** | Eksiksiz proje kurulumları (React, Next.js, .NET, vb.)     |
 
-**Neden önemli:** Her agent ve komutu sıfırdan yazmak yerine, production'da test edilmiş şablonlarla başlayın. Platform 30'dan fazla şirket stack'ini (OpenAI, Stripe, AWS, GitHub) içeriyor — production'da kanıtlanmış yapılandırmalar.
+**Neden önemli:** Her agent ve komutu sıfırdan yazmak yerine, production'da test edilmiş şablonlarla başlayın. Platform 30'dan fazla şirket stack'ini (OpenAI, Stripe, AWS, GitHub) içeriyor, production'da kanıtlanmış yapılandırmalar.
 
 **Ek araçlar:**
 
@@ -1020,9 +1021,9 @@ En büyük verimlilik kazanımlarından biri topluluk kaynaklarından yararlanma
 -   Optimizasyon için sağlık kontrolü diagnostics
 -   Yanıt analizi için konuşma monitörü
 
-## Skills.sh — Agent Skill Dizini
+## Skills.sh: Agent Skill Dizini
 
-[**skills.sh**](https://skills.sh/) — AI agent'lar için 200'den fazla kurulabilir skill.
+[**skills.sh**](https://skills.sh/): AI agent'lar için 200'den fazla kurulabilir skill.
 
 ```bash
 npx skills add <owner/repo>
@@ -1031,7 +1032,7 @@ npx skills add <owner/repo>
 | Özellik                   | Detaylar                                                   |
 | ------------------------- | ---------------------------------------------------------- |
 | **Skill Sayısı**          | 200'den fazla ve büyümeye devam ediyor                     |
-| **Desteklenen Agent'lar** | 15'ten fazla (Claude Code, Cursor, Copilot, Gemini, vb.)   |
+| **Desteklenen agent'lar** | 15'ten fazla (Claude Code, Cursor, Copilot, Gemini, vb.)   |
 | **Katkıda Bulunanlar**    | Vercel, Anthropic, Expo, topluluk geliştiricileri          |
 | **Kurulum**               | npx ile tek komut                                          |
 
@@ -1084,13 +1085,13 @@ npx skills add <owner/repo>
 
 NEDEN ve NASIL'ı anladığınıza göre, her şeyi kurmanın en hızlı yolu: **Claude Code'un bunu sizin için yapmasına izin vermek**.
 
-Her ikisi de bilgi tabanı ve kurulum rehberi olarak hizmet eden kapsamlı bir gist hazırladım. Bunu Claude Code ile paylaşmanız yeterli; Claude şunları yapacak:
+Hem bilgi tabanı hem kurulum rehberi olarak işe yarayan kapsamlı bir gist hazırladım. Bunu Claude Code ile paylaşmanız yeterli. Claude şunları yapacak:
 
-1.  **Senaryonuzu tespit eder** — Yeni proje mi yoksa mevcut kod tabanı mı
-2.  **Kontrol listesi oluşturur** — Yapılması gerekenleri takip eder
-3.  **Her şeyi kurar** — CLAUDE.md, agent'lar, komutlar, dizin yapısı
-4.  **Cross-platform sorunları halleder** — macOS/Linux/Windows'a otomatik uyum sağlar
-5.  **Eksik araçları kurar** — `uv`, `gh`, `node` vb. tespit edip kurulum önerir
+1.  **Senaryonuzu tespit eder**: Yeni proje mi yoksa mevcut kod tabanı mı
+2.  **Kontrol listesi oluşturur**: Yapılması gerekenleri takip eder
+3.  **Her şeyi kurar**: CLAUDE.md, agent'lar, komutlar, dizin yapısı
+4.  **Cross-platform sorunları halleder**: macOS/Linux/Windows'a otomatik uyum sağlar
+5.  **Eksik araçları kurar**: `uv`, `gh`, `node` vb. tespit edip kurulum önerir
 
 ### Nasıl Kullanılır
 
@@ -1154,20 +1155,20 @@ Makale NEDEN'i açıklıyor. Gist, Claude'a NE YAPACAĞINI söylüyor. Birlikte,
 
 ## Sonuç
 
-Doğru yapılandırıldığında Claude Code, yazılım geliştirme sürecinizi kökten dönüştürebilir. Bu makalede paylaştığım yapılandırma — plugin'ler, custom agent'lar, hook'lar, MCP server'lar, skill'ler — aylarca süren iteratif bir gelişimin ürünü.
+Doğru yapılandırıldığında Claude Code, yazılım geliştirme sürecinizi kökten dönüştürebilir. Bu makalede paylaştığım yapılandırma (plugin'ler, custom agent'lar, hook'lar, MCP server'lar, skill'ler) aylarca süren iteratif bir gelişimin ürünü.
 
 **Temel çıkarımlar:**
 
-1.  **CLAUDE.md kısa ve öz olmalı** — WHY destekli
-2.  **Context yönetimi kritik** — %20–40'ta kalite bozulmaya başlar
-3.  **Harici bellek şart** — SCRATCHPAD ve OpenContext kullanın
-4.  **Plugin ekosistemi güçlü** — LSP + iş akışı + entegrasyon
-5.  **Custom agent'lar değerli** — alana özgü uzmanlık
-6.  **Hook'lar otomasyonu mümkün kılar** — sürekli öğrenme mümkün
-7.  **Test için tarayıcı otomasyonu gerekli** — Dev-browser, agent-browser
-8.  **Karmaşık özellikler için Speckit** — yapılandırılmış geliştirme
+1.  **CLAUDE.md kısa ve öz olmalı**: WHY destekli
+2.  **Context yönetimi kritik**: %20–40'ta kalite bozulmaya başlar
+3.  **Harici bellek şart**: SCRATCHPAD ve OpenContext kullanın
+4.  **Plugin ekosistemi güçlü**: LSP + iş akışı + entegrasyon
+5.  **Custom agent'lar değerli**: alana özgü uzmanlık
+6.  **Hook'lar otomasyonu mümkün kılar**: sürekli öğrenme mümkün
+7.  **Test için tarayıcı otomasyonu gerekli**: Dev-browser, agent-browser
+8.  **Karmaşık özellikler için Speckit**: yapılandırılmış geliştirme
 
-Bu yapılandırmayı kendi projelerinize uyarlayın. Her proje farklıdır — önemli olan pattern'leri anlamak ve ihtiyaçlarınıza göre özelleştirmektir.
+Bu yapılandırmayı kendi projelerinize uyarlayın. Her proje farklıdır. Önemli olan pattern'leri anlamak ve ihtiyaçlarınıza göre özelleştirmektir.
 
 _Son bir not: Yukarıdaki tüm araçlar dahil bu makalenin tamamı, taslak oluşturmadan araştırmaya, yazımdan iteratif düzenlemeye kadar tamamen Claude Code CLI kullanılarak yazılmıştır. Araçlarınızı test etmenin en iyi yolu onları her gün kullanmaktır._
 
@@ -1184,10 +1185,10 @@ _Son bir not: Yukarıdaki tüm araçlar dahil bu makalenin tamamı, taslak oluş
 
 ### Topluluk Kaynakları
 
--   [AI Templates (aitmpl.com/agents)](https://www.aitmpl.com/agents) — Claude Code şablonları için topluluk odaklı platform. Agent'lar, komutlar, ayarlar, hook'lar, MCP'ler, plugin'ler, skill'ler ve eksiksiz proje şablonları bulun. Topluluk katkılarıyla sürekli büyüyen bir ekosistem.
--   [Skills.sh](https://skills.sh/) — Açık Agent Skills Ekosistemi. Claude Code ve diğer AI agent'lar için 200'den fazla kurulabilir skill. `npx skills add <owner/repo>` ile kurun. Vercel, Anthropic, Expo ve topluluk katkıcılarının skill'lerini içerir.
--   [Context7 CLI (Upstash)](https://github.com/upstash/context7/tree/master/packages/cli) — Cross-platform skill kayıt defteri. `npx ctx7 skills install` ile Claude Code, Cursor, Codex, OpenCode ve diğer editörler genelinde AI kodlama skill'lerini yönetin.
--   [Awesome Claude Skills (VoltAgent)](https://github.com/VoltAgent/awesome-claude-skills) — Seçilmiş skill koleksiyonu. Resmi Anthropic skill'lerini, partner skill'lerini ve topluluk katkılarını içerir. Yeni skill ararken başlamak için harika bir kaynak.
+-   [AI Templates (aitmpl.com/agents)](https://www.aitmpl.com/agents): Claude Code şablonları için topluluk odaklı platform. Agent'lar, komutlar, ayarlar, hook'lar, MCP'ler, plugin'ler, skill'ler ve eksiksiz proje şablonları bulun. Topluluk katkılarıyla sürekli büyüyen bir ekosistem.
+-   [Skills.sh](https://skills.sh/): Açık Agent Skills Ekosistemi. Claude Code ve diğer AI agent'lar için 200'den fazla kurulabilir skill. `npx skills add <owner/repo>` ile kurun. Vercel, Anthropic, Expo ve topluluk katkıcılarının skill'lerini içerir.
+-   [Context7 CLI (Upstash)](https://github.com/upstash/context7/tree/master/packages/cli): Cross-platform skill kayıt defteri. `npx ctx7 skills install` ile Claude Code, Cursor, Codex, OpenCode ve diğer editörler genelinde AI kodlama skill'lerini yönetin.
+-   [Awesome Claude Skills (VoltAgent)](https://github.com/VoltAgent/awesome-claude-skills): Seçilmiş skill koleksiyonu. Resmi Anthropic skill'lerini, partner skill'lerini ve topluluk katkılarını içerir. Yeni skill ararken başlamak için harika bir kaynak.
 
 ### Araçlar ve Projeler
 

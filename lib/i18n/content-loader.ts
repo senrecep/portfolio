@@ -3,7 +3,7 @@ import { type Translations, translations } from "./translations";
 export interface Project {
   title: string;
   description: string;
-  projectUrl: string;
+  projectUrl?: string;
   tags: string[];
   imageUrl?: string;
   year?: string;
@@ -69,6 +69,7 @@ export interface Profile {
   skills?: string[] | SkillCategory[];
   certificates?: Certificate[];
   projects?: Project[];
+  gists?: Project[];
   blogPosts?: BlogPost[];
   socialLinks: Array<{
     name: string;

@@ -120,5 +120,9 @@ export function getLocaleByLanguage(lang: string): string {
 
 export function formatDate(date: string | Date, lang: string): string {
   const locale = getLocaleByLanguage(lang);
-  return new Date(date).toLocaleDateString(locale);
+  // "YYYY-MM-DD" alone parses as UTC midnight and shows the day before west of UTC.
+  const m =
+    typeof date === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(date) : null;
+  const d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(date);
+  return d.toLocaleDateString(locale);
 }

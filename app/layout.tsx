@@ -69,13 +69,6 @@ export default function RootLayout({
   return (
     <html lang={defaultLanguage} suppressHydrationWarning>
       <head>
-        {/* Preload critical LCP image */}
-        <link
-          rel="preload"
-          href="/images/profile.webp"
-          as="image"
-          type="image/webp"
-        />
         {/* Preconnect to external domains for faster resource loading */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

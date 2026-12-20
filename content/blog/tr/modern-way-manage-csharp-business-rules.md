@@ -18,27 +18,27 @@ faq:
     a: "Kütüphane; sıralı lineer kuralları (chain of responsibility), mantıksal AND/OR birleştiricileri ve tüm kural türleri için async varyantları destekler. Kurallar class, record, struct veya readonly record struct olarak tanımlanabilir, bu da performans ve değişmezlik gereksinimlerinize tam uyum sağlar."
 ---
 
-Uzun süredir C# ile iş uygulamaları geliştiriyorum. Finans, e-ticaret, sağlık — her alan kendi kurallarıyla birlikte geliyor. "Kullanıcı 18 yaşından büyük olmalı." "Sipariş toplamı minimum eşiği aşmalı." "Kredi başvurusunda bulunan kişi kara listede olmamalı." Bu kurallar basit başlıyor. Birkaç `if` ifadesi burada, bir doğrulama metodu şurada. Ama asla basit kalmıyorlar.
+Uzun süredir C# ile iş uygulamaları geliştiriyorum. Finans, e-ticaret, sağlık: her alan kendi kurallarıyla birlikte geliyor. "Kullanıcı 18 yaşından büyük olmalı." "Sipariş toplamı minimum eşiği aşmalı." "Kredi başvurusunda bulunan kişi kara listede olmamalı." Bu kurallar basit başlıyor. Birkaç `if` ifadesi burada, bir doğrulama metodu şurada. Ama asla basit kalmıyorlar.
 
 Bu sorunla ilk kez büyük ölçekte karşılaştığımda, düzinelerce servise dağılmış yüzlerce iş kuralının bulunduğu bir projede çalışıyordum. Aynı doğrulama mantığı üç farklı yerde tekrarlanmıştı ve her birinde biraz farklı hata mesajları vardı. Bir servis kullanıcının yaşını `>=18` ile kontrol ederken, diğeri `>17` kullanıyordu. Bir yerdeki hata düzeltiliyordu ama başka bir servisteki kopyası sessizce hata vermeye devam ediyordu. Test yazmak bir kabustu çünkü kurallar, altı seviye iç içe geçmiş kalın metot gövdelerinin içine gömülmüştü.
 
-Bu deneyim beni daha iyi bir yol aramaya itti. Vardığım nokta **Rule Engine Pattern** oldu — iş kurallarını dağınık koşullar yerine birinci sınıf, birleştirilebilir nesneler olarak ele alan bir pattern. **Result Pattern** ile birleştirildiğinde, C#'ta domain doğrulamasına bakış açımı tamamen dönüştürdü.
+Bu deneyim beni daha iyi bir yol aramaya itti. Vardığım nokta **Rule Engine Pattern** oldu. Bu pattern, iş kurallarını dağınık koşullar yerine birinci sınıf, birleştirilebilir nesneler olarak ele alıyor. **Result Pattern** ile birleştirildiğinde, C#'ta domain doğrulamasına bakış açımı tamamen dönüştürdü.
 
 ## Geleneksel yaklaşımların sorunu
 
 Karşılaştığım sorunlar bana özgü değildi. Belirli bir büyüklüğü aşan çoğu C# kod tabanı aynı belirtileri geliştiriyor.
 
-Teknik tarafta, doğrulama kodu dağılıyor ve tekrarlanıyor. Kurallar izole edilmesi zor iş mantığıyla iç içe geçtiği için test kapsamı düşüyor. Hata yönetimi tutarsızlaşıyor — bir metot `ArgumentException` fırlatırken, bir diğeri boolean döndürüyor, üçüncüsü log yazıp sessizce devam ediyor. Exception tabanlı kontrol akışı birikerek performans düşüşüne neden oluyor.
+Teknik tarafta, doğrulama kodu dağılıyor ve tekrarlanıyor. Kurallar izole edilmesi zor iş mantığıyla iç içe geçtiği için test kapsamı düşüyor. Hata yönetimi tutarsızlaşıyor: bir metot `ArgumentException` fırlatırken, bir diğeri boolean döndürüyor, üçüncüsü log yazıp sessizce devam ediyor. Exception tabanlı kontrol akışı birikerek performans düşüşüne neden oluyor.
 
 İş süreci tarafında ise belirli bir varlığı yöneten tüm kuralları tek bir yerden görebileceğiniz bir nokta yok. Düzenlemeler değiştiğinde, güncellenmesi gereken her noktayı bulabilmek umuduyla kod tabanında grep yapıyorsunuz. Kural bağımlılıkları örtük ve kırılgan hale geliyor. Yeni ekip üyeleri geri dönüp başvuracak bir dokümantasyon bulamıyor çünkü kurallar ancak tam bağlam ile anlam kazanan zorunlu kodun içine gömülmüş durumda.
 
-Rule Engine Pattern, her kurala tutarlı bir arayüze sahip, ayrılmış ve test edilebilir bir birim vererek tüm bu sorunları çözüyor. Kurallar merkezileşiyor, modüler hale geliyor ve bağımsız olarak doğrulanabilir oluyor. Result Pattern ise exception tabanlı hata yönetimini açık, tip güvenli dönüş değerleriyle değiştiriyor — performans cezası yok, görünmez hata modları yok, tutarsız mesajlar yok.
+Rule Engine Pattern, her kurala tutarlı bir arayüze sahip, ayrılmış ve test edilebilir bir birim vererek tüm bu sorunları çözüyor. Kurallar merkezileşiyor, modüler hale geliyor ve bağımsız olarak doğrulanabilir oluyor. Result Pattern ise exception tabanlı hata yönetimini açık, tip güvenli dönüş değerleriyle değiştiriyor: performans cezası yok, görünmez hata modları yok, tutarsız mesajlar yok.
 
 ## Rule Engine Pattern'in temel bileşenleri
 
 ### Result Pattern
 
-Rule Engine'in kalbinde Result Pattern yer alıyor. Beklenen iş hataları için exception fırlatmak yerine, her kural değerlendirmesi bir `Result` döndürüyor — ya başarı ya da yapılandırılmış hata detaylarıyla birlikte başarısızlık. Bunun üç nedenden dolayı önemli: exception unwinding'in performans maliyetini ortadan kaldırıyorsunuz, hata yollarını açık ve öngörülebilir hale getiriyorsunuz ve tüm uygulama genelinde tutarlı hata mesajları elde ediyorsunuz.
+Rule Engine'in kalbinde Result Pattern yer alıyor. Beklenen iş hataları için exception fırlatmak yerine, her kural değerlendirmesi bir `Result` döndürüyor: ya başarı ya da yapılandırılmış hata detaylarıyla birlikte başarısızlık. Bu, üç nedenden önemli: exception unwinding'in performans maliyetini ortadan kaldırıyorsunuz, hata yollarını açık ve öngörülebilir hale getiriyorsunuz ve tüm uygulama genelinde tutarlı hata mesajları elde ediyorsunuz.
 
 ### Kural türleri ve tanımlama yaklaşımları
 
@@ -51,13 +51,13 @@ public struct UserRule : IRule<User> { }
 public readonly record struct UserRule : IRule<User> { }
 ```
 
-Çoğu durum için `readonly record struct` kullanmanızı kesinlikle öneriyorum. Değer tipi olduğu için heap allocation yok. Değişmezlik sayesinde doğası gereği thread-safe. Record söz dizimi implementasyonu kısa tutuyor. `readonly` modifier'ı derleyiciye ek optimizasyon imkânı tanıyor. Ve bellek ayak izi minimum düzeyde. Benchmark'larımda değer tipi kurallar ile class tabanlı kurallar arasındaki fark önemli ölçüdeydi — parametre geçiş performans analizimde belgelediğim aynı pattern.
+Çoğu durum için `readonly record struct` kullanmanızı kesinlikle öneriyorum. Değer tipi olduğu için heap allocation yok. Değişmezlik sayesinde doğası gereği thread-safe. Record söz dizimi implementasyonu kısa tutuyor. `readonly` modifier'ı derleyiciye ek optimizasyon imkânı tanıyor. Ve bellek ayak izi minimum düzeyde. Benchmark'larımda değer tipi kurallar ile class tabanlı kurallar arasındaki fark önemli ölçüdeydi. Bu, parametre geçiş performans analizimde belgelediğim pattern'in aynısı.
 
 ### Kural arayüzleri
 
 Rule Engine, farklı doğrulama senaryoları için özelleşmiş arayüzler sunuyor ve doğru olanı seçmek önemli.
 
-**Basit kurallar** tek bir doğrulama gerçekleştirir. Yapı taşlarıdır — bir kural, bir kontrol, bir sonuç:
+**Basit kurallar** tek bir doğrulama gerçekleştirir. Yapı taşlarıdır: bir kural, bir kontrol, bir sonuç:
 
 ```csharp
 IRule<TContext>
@@ -74,7 +74,7 @@ internal readonly record struct AdultRule : IRule<User>{
 }
 ```
 
-**Lineer kurallar** her kuralın bir sonrakine işaret ettiği bir zincir oluşturur. Değerlendirme ilk başarısızlıkta durur. Bu, doğrulamaya uygulanan chain-of-responsibility pattern'idir — sonraki kuralların öncekilerinin geçmesine bağlı olduğu durumlar için kullanışlıdır:
+**Lineer kurallar** her kuralın bir sonrakine işaret ettiği bir zincir oluşturur. Değerlendirme ilk başarısızlıkta durur. Bu, doğrulamaya uygulanan chain-of-responsibility pattern'idir ve sonraki kuralların öncekilerinin geçmesine bağlı olduğu durumlar için kullanışlıdır:
 
 ```csharp
 ILinearRule<TContext>
@@ -92,7 +92,7 @@ internal readonly record struct EmailFormatRule : ILinearRule<string>{
 }
 ```
 
-**Mantıksal kurallar** birden fazla kuralı AND/OR semantiğiyle birleştirir. AND kuralları hepsinin geçmesini gerektirir; OR kuralları en az birinin geçmesini gerektirir. Birleştirme gücünün gerçekten parladığı yer burasıdır — basit, test edilebilir parçalardan karmaşık doğrulama ağaçları oluşturabilirsiniz:
+**Mantıksal kurallar** birden fazla kuralı AND/OR semantiğiyle birleştirir. AND kuralları hepsinin geçmesini gerektirir; OR kuralları en az birinin geçmesini gerektirir. Birleştirme gücünün gerçekten parladığı yer burasıdır: basit, test edilebilir parçalardan karmaşık doğrulama ağaçları oluşturabilirsiniz:
 
 ```csharp
 IAndRule<TContext>
@@ -232,13 +232,13 @@ public Result Evaluate(User context)
 
 Bu yaklaşım hata kodlarını ve mesajlarını merkezileştirir, tekrarı önler, mesajları tutarlı tutar, bakımı kolaylaştırır ve proje genelinde IntelliSense desteği sağlar.
 
-**Açıklayıcı hata kodları.** Hata kodlarını alan ve işleme göre gruplandırın — `USER.*`, `PAYMENT.*`, `ORDER.*`. `NOT_FOUND`, `INVALID_FORMAT`, `INSUFFICIENT_FUNDS` gibi anlamlı isimler kullanın. Tüm sistem genelinde tutarlı bir isimlendirme kuralına bağlı kalın.
+**Açıklayıcı hata kodları.** Hata kodlarını alan ve işleme göre gruplandırın: `USER.*`, `PAYMENT.*`, `ORDER.*`. `NOT_FOUND`, `INVALID_FORMAT`, `INSUFFICIENT_FUNDS` gibi anlamlı isimler kullanın. Tüm sistem genelinde tutarlı bir isimlendirme kuralına bağlı kalın.
 
 **Zengin metadata.** Sadece "yetersiz gelir" demeyin. Metadata'ya gereken minimum tutarı ve gerçek tutarı ekleyin. Bu, hata ayıklamayı, log'lamayı ve istemci tarafında hata gösterimini çok daha kolay hale getirir.
 
-**Test edilebilirlik.** Her kural tasarım gereği bağımsız olarak test edilebilir. Başarı, başarısızlık ve sınır koşulları için ayrı test senaryoları yazın. Metadata değerlerini assert etmeyi unutmayın — bunlar sözleşmenin bir parçası.
+**Test edilebilirlik.** Her kural tasarım gereği bağımsız olarak test edilebilir. Başarı, başarısızlık ve sınır koşulları için ayrı test senaryoları yazın. Metadata değerlerini assert etmeyi unutmayın, bunlar sözleşmenin bir parçası.
 
-**Performans.** Heap allocation'ı en aza indirmek için `record struct` kullanın. Nesne oluşturmayı azaltmak için statik hata tanımları kullanın. Hata mesajlarında string birleştirmeden kaçının — bunun yerine önceden oluşturulmuş hata nesneleri kullanın.
+**Performans.** Heap allocation'ı en aza indirmek için `record struct` kullanın. Nesne oluşturmayı azaltmak için statik hata tanımları kullanın. Hata mesajlarında string birleştirmeden kaçının, bunun yerine önceden oluşturulmuş hata nesneleri kullanın.
 
 **Kural tanımları.** Özel bir nedeniniz yoksa `readonly record struct` tercih edin. Kural durumunu değişmez olarak tasarlayın. Bağımlılıkları constructor injection ile yönetin. Her kuralı küçük ve odaklanmış tutun.
 
@@ -246,7 +246,7 @@ Bu yaklaşım hata kodlarını ve mesajlarını merkezileştirir, tekrarı önle
 
 Rule Engine ayrıca ayrı kural sınıfları tanımlamak istemediğiniz durumlar için fonksiyonel bir API de destekliyor. Bu özellikle anlık doğrulamalar veya kuralların tam bir sınıfın gereksiz olacağı kadar basit olduğu durumlar için kullanışlıdır.
 
-**AND kuralları** — hepsinin geçmesi gerekir:
+**AND kuralları** hepsinin geçmesini gerektirir:
 
 ```csharp
 Result result = RuleEngine.And(
@@ -266,7 +266,7 @@ Result result = RuleEngine.And(
 
 ```
 
-**OR kuralları** — en az birinin geçmesi gerekir:
+**OR kuralları** en az birinin geçmesini gerektirir:
 
 ```csharp
 Result result = RuleEngine.Or(
@@ -284,7 +284,7 @@ Result result = RuleEngine.Or(
 
 ```
 
-**Lineer kurallar** — ilk başarısızlıkta duran sıralı doğrulama:
+**Lineer kurallar** ilk başarısızlıkta duran sıralı doğrulamadır:
 
 ```csharp
 Result result = RuleEngine.Linear(
@@ -322,7 +322,7 @@ Result result2 = RuleEngine.Linear(
 
 ```
 
-**Koşullu kurallar** — değerlendirmeye göre dallanma:
+**Koşullu kurallar** değerlendirmeye göre dallanır:
 
 ```csharp
 Result result = RuleEngine.If(
@@ -405,9 +405,9 @@ Bu zengin tip sistemi, her senaryo için uygun kural türünü seçmenize, senkr
 
 ## Sonuç
 
-Rule Engine Pattern, C#'ta iş doğrulamasına yaklaşım biçimimi değiştirdi. Servis metotlarının içine gömülmüş dağınık `if` zincirleri, birleştirilebilir, test edilebilir ve kendini belgeleyen kural nesnelerine dönüştü. Result Pattern, hata yönetimindeki belirsizliği ortadan kaldırdı — artık bir metodun exception fırlatıp fırlatmadığını, null döndürüp döndürmediğini veya sessizce log yazıp yazamadığını merak etmek yok.
+Rule Engine Pattern, C#'ta iş doğrulamasına yaklaşım biçimimi değiştirdi. Servis metotlarının içine gömülmüş dağınık `if` zincirleri, birleştirilebilir, test edilebilir ve kendini belgeleyen kural nesnelerine dönüştü. Result Pattern, hata yönetimindeki belirsizliği ortadan kaldırdı. Artık bir metodun exception fırlatıp fırlatmadığını, null döndürüp döndürmediğini veya sessizce log yazıp yazmadığını merak etmek yok.
 
-Eğer kod tabanınızda iş kuralları birden fazla katmana yayılmışsa, doğrulama hata mesajlarınız tutarsızsa, domain mantığınızı test etmek tüm uygulama bağlamını kurmayı gerektiriyorsa — bu pattern'i benimsemeye değer. Tek bir domain varlığıyla başlayın, kurallarını birleştirilebilir nesnelere çıkarın ve nasıl hissettirdiğini görün. Deneyimlerime göre, pattern yerleştikten sonra yeni kurallar eklemek için en doğal yol haline geliyor.
+Eğer kod tabanınızda iş kuralları birden fazla katmana yayılmışsa, doğrulama hata mesajlarınız tutarsızsa, domain mantığınızı test etmek tüm uygulama bağlamını kurmayı gerektiriyorsa, bu pattern'i benimsemeye değer. Tek bir domain varlığıyla başlayın, kurallarını birleştirilebilir nesnelere çıkarın ve nasıl hissettirdiğini görün. Deneyimlerime göre, pattern yerleştikten sonra yeni kurallar eklemek için en doğal yol haline geliyor.
 
 Proje açık kaynak. Kaynak kodunu inceleyebilir, fork'layabilir ve katkıda bulunabilirsiniz.
 

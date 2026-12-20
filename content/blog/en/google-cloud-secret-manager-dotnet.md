@@ -8,6 +8,7 @@ imageUrl: "/images/dotnet-secret-manager.webp"
 keywords: ["Google Cloud Secret Manager", ".NET", "CSharpEssentials", "secrets management", "IConfiguration", "GCP", "microservices", "environment configuration"]
 author: "Recep ŞEN"
 modifiedDate: "2025-01-30"
+unlisted: true
 category: "Tutorial"
 faq:
   - q: "Why use Google Cloud Secret Manager instead of environment variables in .NET?"

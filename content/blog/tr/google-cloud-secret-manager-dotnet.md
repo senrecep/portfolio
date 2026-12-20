@@ -8,6 +8,7 @@ imageUrl: "/images/dotnet-secret-manager.webp"
 keywords: ["Google Cloud Secret Manager", ".NET", "CSharpEssentials", "secrets management", "IConfiguration", "GCP", "microservices", "environment configuration"]
 author: "Recep ŞEN"
 modifiedDate: "2025-01-30"
+unlisted: true
 category: "Tutorial"
 faq:
   - q: "Neden .NET'te ortam değişkenleri yerine Google Cloud Secret Manager kullanmalıyım?"
@@ -20,9 +21,9 @@ faq:
 
 Her .NET geliştiricisi eninde sonunda aynı duvara çarpar: API key'ler, veritabanı bağlantı string'leri ve parolalar `appsettings.json` dosyalarına, ortam değişkenlerine ve belki de itiraf etmek istemeyeceğiniz yerlere dağılmış hâldedir. Bunun sürdürülebilir olmadığını bilirsiniz. Güvenli olmadığını bilirsiniz. Ama düzgün bir secret yönetimi çözümü kurmak, olması gerekenden her zaman daha zor gelir.
 
-Ben bu duvara Google Cloud üzerinde çalışan bir microservice mimarisinde çarptım. Google'ın kendi Secret Manager istemci kütüphanesi tek başına gayet iyi çalışıyor, ancak .NET'in `IConfiguration` sistemiyle -- yani tüm uygulamanızın yapılandırma için zaten bağımlı olduğu şeyle -- uyumlu çalışmasını sağlamak istediğimden fazla sürtünme yaratıyordu. Özellikle bu sürtünmeyi birden fazla servis, birden fazla ortam ve birden fazla bölge ile çarptığınızda.
+Ben bu duvara Google Cloud üzerinde çalışan bir microservice mimarisinde çarptım. Google'ın kendi Secret Manager istemci kütüphanesi tek başına gayet iyi çalışıyor, ancak .NET'in `IConfiguration` sistemiyle, yani tüm uygulamanızın yapılandırma için zaten bağımlı olduğu şeyle, uyumlu çalışmasını sağlamak istediğimden fazla sürtünme yaratıyordu. Özellikle bu sürtünmeyi birden fazla servis, birden fazla ortam ve birden fazla bölge ile çarptığınızda.
 
-Bu yüzden bunu çözmek için bir kütüphane geliştirdim. CSharpEssentials.GcpSecretManager, Google Cloud Secret Manager ile .NET'in yapılandırma sistemini köprüleyerek secret'ların `appsettings.json`'dan gelen değerler gibi görünmesini sağlar. Özel erişim kalıpları yok, özel servis kayıtları yok -- sadece kodunuzun zaten kullandığı standart `IConfiguration` arayüzü.
+Bu yüzden bunu çözmek için bir kütüphane geliştirdim. CSharpEssentials.GcpSecretManager, Google Cloud Secret Manager ile .NET'in yapılandırma sistemini köprüleyerek secret'ların `appsettings.json`'dan gelen değerler gibi görünmesini sağlar. Özel erişim kalıpları yok, özel servis kayıtları yok, sadece kodunuzun zaten kullandığı standart `IConfiguration` arayüzü.
 
 ## Kütüphane Ne Sunuyor
 
@@ -112,7 +113,7 @@ Bir microservice yapısında, genellikle her servis için ayrı GCP projeleri ol
 }
 ```
 
-Uygulamanız birden fazla bölgede çalışıyorsa ve gecikme önemliyse, her deploy'u en yakın Secret Manager replikasına yönlendirebilirsiniz. Aynı proje, farklı bölgeler ve prefix filtrelerle birden fazla kez referans alınabilir; böylece AB deploy'unuz `europe-west1`'den `eu_*` secret'larını çekerken, ABD deploy'unuz `us-central1`'den `us_*` secret'larını çeker.
+Uygulamanız birden fazla bölgede çalışıyorsa ve gecikme önemliyse, her deploy'u en yakın Secret Manager replikasına yönlendirebilirsiniz. Aynı proje, farklı bölgeler ve prefix filtrelerle birden fazla kez referans alınabilir. Böylece AB deploy'unuz `europe-west1`'den `eu_*` secret'larını çekerken, ABD deploy'unuz `us-central1`'den `us_*` secret'larını çeker.
 
 ### Development/Staging/Production
 
@@ -171,11 +172,11 @@ Başlangıç sürelerini düşük tutmak için çevirebileceğiniz birkaç düğ
 
 ## Güvenlik İpuçları
 
-Güvenlik tarafında, minimum izinlere sahip service account'lar kullanın -- genellikle `secretmanager.secretAccessor` yeterlidir. Ortam başına ayrı service account'lar oluşturun ki ele geçirilmiş bir dev kimlik bilgisi production secret'larını okuyamasın. Secret isimlerinizi ortam tabanlı prefix'lerle (`prod_`, `staging_`, `dev_`) ve servis tabanlı prefix'lerle (`auth_`, `payment_`, `email_`) düzenleyin; secret sayınız arttıkça işleri yönetilebilir tutarsınız.
+Güvenlik tarafında, minimum izinlere sahip service account'lar kullanın, genellikle `secretmanager.secretAccessor` yeterlidir. Ortam başına ayrı service account'lar oluşturun ki ele geçirilmiş bir dev kimlik bilgisi production secret'larını okuyamasın. Secret isimlerinizi ortam tabanlı prefix'lerle (`prod_`, `staging_`, `dev_`) ve servis tabanlı prefix'lerle (`auth_`, `payment_`, `email_`) düzenleyin. Böylece secret sayınız arttıkça işleri yönetilebilir tutarsınız.
 
 ## Sonuç
 
-CSharpEssentials.GcpSecretManager, .NET uygulamalarında Google Cloud Secret Manager kullanmanın sürtünmesini ortadan kaldırır. İster tek bir web uygulaması çalıştırıyor olun ister bölgeler arası düzinelerce microservice'i orkestre ediyor olun, yapılandırma seçenekleri mimarinizle birlikte ölçeklenir. Kütüphane açık kaynaklıdır ve aktif olarak bakımı yapılmaktadır -- katkılar ve hata raporları memnuniyetle karşılanır.
+CSharpEssentials.GcpSecretManager, .NET uygulamalarında Google Cloud Secret Manager kullanmanın sürtünmesini ortadan kaldırır. İster tek bir web uygulaması çalıştırıyor olun ister bölgeler arası düzinelerce microservice'i orkestre ediyor olun, yapılandırma seçenekleri mimarinizle birlikte ölçeklenir. Kütüphane açık kaynaklıdır ve aktif olarak bakımı yapılıyor. Katkılar ve hata raporları memnuniyetle karşılanır.
 
 ## Bağlantılar
 

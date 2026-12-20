@@ -8,6 +8,7 @@ imageUrl: "/images/production-grade-ai-development-with-claude-code.webp"
 keywords: ["Claude Code", "AI development", "plugins", "MCP servers", "custom agents", "hooks", "oh-my-claudecode", "production AI"]
 author: "Recep ŞEN"
 modifiedDate: "2026-01-21"
+unlisted: true
 category: "AI"
 faq:
   - q: "What are Claude Code plugins and how do they extend functionality?"

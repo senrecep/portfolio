@@ -76,7 +76,6 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
     url: langUrl,
     image: imageUrl,
     email: personalInfo.email || undefined,
-    telephone: personalInfo.phoneNumber || undefined,
     sameAs: sameAs.length > 0 ? sameAs : undefined,
     knowsAbout: skillNames.length > 0 ? skillNames : undefined,
     hasCredential,
@@ -105,14 +104,6 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
     url: siteUrl,
     inLanguage: lang,
     author: { "@id": personId },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${siteUrl}/{search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 
   const faqSchema = {
@@ -132,7 +123,7 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
         name: "What is the scale of the Easyapp platform that Recep Şen built?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Recep Şen led the full architecture and development of Easyapp.ai from inception, a no-code mobile app builder that reached 250,000+ users. He designed the microservices platform that processes millions of app-building requests. The platform uses AI-driven cost optimization to run capital-efficiently using on-demand infrastructure, significantly reducing operating costs compared to always-on architectures. He served as CTO at Taptoweb, the company behind Easyapp, overseeing the full technology organization and system architecture.",
+          text: "Recep Şen led the full architecture and development of Easyapp.ai from inception, a no-code mobile app builder that reached 250,000+ users. He designed the microservices platform that processes millions of app-building requests. The platform uses AI-driven cost optimization to run capital-efficiently using on-demand infrastructure, significantly reducing operating costs compared to always-on architectures. He is CTO at Taptoweb, the company behind Easyapp, and oversees the full technology organization and system architecture.",
         },
       },
       {

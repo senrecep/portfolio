@@ -20,7 +20,7 @@ export function Header({
   translations,
   language,
 }: HeaderProps) {
-  const { name, position, about, company, cv, imageUrl, callsign } =
+  const { name, position, about, company, cv, imageUrl, callsign, email } =
     profileData.personalInfo;
 
   return (
@@ -63,15 +63,39 @@ export function Header({
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
               {about}
             </p>
-            {cv?.url && cv?.fileName && (
-              <CVDownloadButton
-                url={cv.url}
-                fileName={cv.fileName}
-                label={translations.downloadCV}
-                language={language}
-                className="mt-4"
-              />
-            )}
+            <div className="flex flex-wrap items-center gap-3 pt-4">
+              {cv?.url && cv?.fileName && (
+                <CVDownloadButton
+                  url={cv.url}
+                  fileName={cv.fileName}
+                  label={translations.downloadCV}
+                  language={language}
+                />
+              )}
+              {email && (
+                <a
+                  href={`mailto:${email}`}
+                  className="glass-subtle rounded-full px-4 py-2 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 transition-all duration-300"
+                >
+                  Email
+                </a>
+              )}
+              {profileData.socialLinks
+                .filter(
+                  (link) => link.name === "GitHub" || link.name === "LinkedIn",
+                )
+                .map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass-subtle rounded-full px-4 py-2 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 transition-all duration-300"
+                  >
+                    {link.name}
+                  </a>
+                ))}
+            </div>
           </div>
           <div className="flex justify-center">
             {/* Profile image with glass border */}

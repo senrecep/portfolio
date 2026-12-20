@@ -298,14 +298,229 @@
       "tags": ["Next.js", "React", "TypeScript", "i18n", "开源"],
       "imageUrl": "/images/project-portfolio.webp",
       "year": "2025"
+    },
+    {
+      "title": "yontu",
+      "description": "一款土耳其语人性化改写工具，同时也是依据 TDK 规则的拼写与标点检查器，以及面向 AI 智能体的风格指南。它能找出土耳其语文本中的 AI 腔和翻译腔，按 TDK 规则检查，并把措辞调整到 28 种文体之一。以智能体技能、无依赖的离线 Python CLI，以及通过 stdio 或 HTTP 运行的手写 MCP 服务器三种形式提供。忠实度闸门会拒绝任何新增数字、日期、人名或 URL 的改写。插件覆盖 Claude Code、Codex、Copilot 等，另有 yontu-english 变体处理英文文本。由人类与模型写作文本组成的语料库 yontu-derlem 用于校准检查器。",
+      "projectUrl": "https://github.com/senrecep/yontu",
+      "tags": ["Python", "MCP", "Linter", "Agent Skills", "NLP", "Turkish"],
+      "imageUrl": "/images/projects/yontu.svg",
+      "year": "2026"
+    },
+    {
+      "title": "drover",
+      "description": "面向 Herdr 的布局与一组独立模组，Herdr 是专为运行编码智能体而生的终端应用。它新增可折叠成图标栏的空间与智能体侧边栏、带运行按钮的标签栏，以及可切换的侧边面板，涵盖文件、评审、git、端口、拉取请求、数据和 Simulator 视图。每个模组都可单独安装，包括 Git 对话框、文件查看器与编辑器，以及带 TODO 看板的 SQLite 浏览器。模组以参数列表调用本地工具，并在任何破坏性操作前请求确认。",
+      "projectUrl": "https://github.com/senrecep/drover",
+      "tags": ["JavaScript", "Herdr", "Developer Tools", "Terminal"],
+      "imageUrl": "/images/projects/drover.webp",
+      "year": "2026"
+    },
+    {
+      "title": "Open Developer Wrapped",
+      "description": "一个可自行托管的开源开发者分析与年度回顾平台，思路类似各类 Wrapped 年终总结。支持 GitHub（含 Enterprise Server）、GitLab（含自托管实例）和 Bitbucket Cloud。每个实例使用自己的服务商凭据和数据库，集成均为只读，权限最小化，且不收集源代码。当服务商无法提供某个数字时，应用会如实说明，而不是估算。包含仪表盘、分享与导出、需主动开启的公开页面、管理员 CLI、支持备份与恢复的 Docker 部署，以及带独立隐私政策的托管实例。",
+      "projectUrl": "https://wrapped.senrecep.com",
+      "tags": [
+        "TypeScript",
+        "Docker",
+        "Self-hosted",
+        "GitHub",
+        "GitLab",
+        "Bitbucket"
+      ],
+      "imageUrl": "/images/projects/open-developer-wrapped.png",
+      "year": "2026"
+    },
+    {
+      "title": "ccpulse",
+      "description": "一款面向 Claude Code 的快速、可配置状态栏，用 Go 编写，是单个二进制文件，无需运行时，也不发起网络请求。它显示邮箱已打码的当前账号、模型、上下文窗口用量，以及 5 小时和每周额度，并带有预测额度何时用尽的速度指示。它会缩小以适应窄终端，在后台缓存 git 状态，布局、颜色和阈值都从一个带 schema 的 JSON 文件读取。可通过校验和验证的脚本或 go install 安装。",
+      "projectUrl": "https://github.com/senrecep/ccpulse",
+      "tags": ["Go", "CLI", "Claude Code", "Developer Tools"],
+      "imageUrl": "/images/projects/ccpulse.webp",
+      "year": "2026"
+    },
+    {
+      "title": "Geolyt",
+      "description": "一项生成式引擎优化（GEO）分析服务。它抓取提交的 URL，并从六个加权维度打分：AI 可引用性、品牌权威、内容质量、技术基础、结构化数据和平台优化。输出包括 0 到 100 的就绪度得分、按优先级排序的发现项和 PDF 报告。还提供定期复审、跨多个 AI 引擎的可见度监控、针对 AI 爬虫访问的服务器日志分析、告警和 OpenTelemetry 追踪。基于 Bun、Elysia、搭配 Drizzle 的 PostgreSQL、BullMQ 和 Next.js 16 构建，带有 SSRF 防护，并用 tsentials 处理错误。",
+      "tags": ["Bun", "Elysia", "PostgreSQL", "Next.js", "BullMQ", "GEO"],
+      "imageUrl": "/images/projects/geolyt.webp",
+      "year": "2026"
+    },
+    {
+      "title": "Pontri",
+      "description": "一个私有、自托管的多租户 AI 中枢，向 Claude、ChatGPT、Claude Code 和 Codex 等客户端提供单一受 OAuth 2.1 保护的远程 MCP 端点。设计涵盖带默认拒绝策略引擎和审计日志的 MCP 网关、不让令牌流向客户端的连接保险库、可搜索的技能目录、有作用域的记忆与知识、确定性工作流和后台任务。计划做成基于 Postgres 和 pg-boss 的 TypeScript monorepo，架构记录在编号的决策记录中。",
+      "tags": ["TypeScript", "MCP", "OAuth 2.1", "Postgres", "Architecture"],
+      "imageUrl": "/images/projects/pontri.svg",
+      "year": "2026"
+    },
+    {
+      "title": "Voice AI",
+      "description": "一个面向电话通话的语音助手平台，是一个包含服务器和 Next.js 客户端的 Bun 工作区。服务器包含带音频重采样的 AudioSocket 电话层、会话队列、Gemini 集成、基于知识库的检索、使用 Drizzle 的 PostgreSQL schema，以及定时后台任务。集成涵盖 Google Calendar、通过 Netgsm 发送短信、电子邮件和预约系统 API。客户端使用 React Flow 做可视化流程编辑，并包含管理员与客户管理视图。",
+      "tags": ["Bun", "Gemini", "Telephony", "RAG", "Next.js", "PostgreSQL"],
+      "imageUrl": "/images/projects/voiceai.webp",
+      "year": "2026"
+    },
+    {
+      "title": "单服务器自托管平台",
+      "description": "一台服务器运行多个应用和一个邮件服务器，且不向互联网开放任何 Web 端口。Web 流量通过服务器主动向外建立的 Cloudflare Tunnel 到达，管理面板放在邮件发送的一次性验证码之后，管理操作只能通过使用密钥的 Tailscale 进行。Coolify 在每次推送到 GitHub 时部署，并为每个项目分配独立的 Docker 网络。Restic 把加密的夜间备份发送到 R2，并在每周日恢复一份样本来验证备份。健康检查脚本向 Uptime Kuma 和外部监控报告，告警通过 ntfy 送达。",
+      "tags": ["Coolify", "Cloudflare Tunnel", "Tailscale", "restic", "DevOps"],
+      "imageUrl": "/images/projects/self-hosted-platform.webp",
+      "year": "2026",
+      "projectUrl": "/en/blog/after-code-got-cheap"
+    },
+    {
+      "title": "Kefken Ahşap",
+      "description": "一家木工与装饰公司的多语言作品集与报价请求网站，已上线五种语言，包括从右向左书写的阿拉伯语。基于 Next.js 16 和 Payload CMS 3 构建，具备翻译后的 URL、hreflang、分类照片图库，以及管理项目、指南和咨询的后台。访客可通过 WhatsApp 或支持上传照片的表单联系公司，AI 会为媒体草拟标签、替代文本和翻译。配套工具包括浏览器内的 DWG 与 DXF 图纸查看器、L 形凉棚的 3D 配置器，以及一条对约 16,000 张原始照片去重并分类的 Python 流水线。",
+      "projectUrl": "https://www.kefkenahsap.com",
+      "tags": [
+        "Next.js",
+        "Payload CMS",
+        "i18n",
+        "Three.js",
+        "Python",
+        "Client"
+      ],
+      "imageUrl": "/images/projects/kefken-ahsap.webp",
+      "year": "2025"
+    },
+    {
+      "title": "Sheprd（开源贡献）",
+      "description": "对 Sheprd 的贡献。Sheprd 是 Herdr 终端复用器在 macOS、Linux 和 Windows 上的 Rust 与 GPUI 原生客户端，用于显示终端会话、工作区、Git 工作树和智能体活动。2026 年 10 月到 11 月间合并了 21 个拉取请求。它们新增了 Equalize Splits 命令、可绑定快捷键的新命令、Devices 选择器中的会话列表、重启后仍保持已查看标记的评审文件、保持唤醒范围设置和 TestFlight 页面。修复内容包括用量报告（含不再未经询问读取其他应用的数据）、侧边栏控件的屏幕阅读器标签，以及 SSH 主机上 Windows 路径与换行符的处理。",
+      "projectUrl": "https://github.com/sheprd-labs/sheprd/pulls?q=author:senrecep",
+      "tags": ["Rust", "GPUI", "Open Source", "Terminal", "Accessibility"],
+      "imageUrl": "/images/projects/sheprd-contrib.png",
+      "year": "2026"
+    },
+    {
+      "title": "GeaStack geatsc（开源贡献）",
+      "description": "对 geatsc 的贡献。geatsc 是 GeaStack 的编译器，把 TypeScript 提前编译成 C++，输出中不含 JavaScript 引擎，目标平台包括 ESP32 和 RP2350 固件、桌面与移动应用以及服务器。已合并六个拉取请求，另有五个仍在审核中。已合并的工作大多是运行时性能优化：重复追加字符串时的几何级扩容、不拷贝地搜索稠密数组、从头部清空 Map 和 Set，以及把类型化视图的长度提到循环之外。未合并的拉取请求则关注语言正确性，例如 UTF-16 字符串比较、toJSON 处理，以及对不支持的装饰器给出明确错误。",
+      "projectUrl": "https://github.com/geastack/compiler/pulls?q=author:senrecep",
+      "tags": ["TypeScript", "C++", "Compiler", "Performance", "Open Source"],
+      "imageUrl": "/images/projects/geastack-compiler-contrib.png",
+      "year": "2026"
+    }
+  ],
+  "gists": [
+    {
+      "title": "Claude Code 配置：精简且贴合套餐",
+      "description": "一份 Claude Code 配置指南，让它保持精简，并适配你当前使用的套餐。内容包括路由 skill、工作规则、状态栏，以及带 git hooks 的按仓库 runbook。每个插件在安装前都会检查冲突，changelog 记录每个版本。",
+      "projectUrl": "https://gist.github.com/senrecep/35c9b646175631abaf664be39dcc5938",
+      "tags": ["Claude Code", "Agents", "Config", "Git hooks"],
+      "imageUrl": "/images/gists/claude-code-setup.webp",
+      "year": "2026"
+    },
+    {
+      "title": "claude-model-advisor skill",
+      "description": "一个帮助为子代理选择模型和 effort 级别的 Claude skill。gist 包含 skill 文件、consultant 代理、Explore 代理、路由规则文件和安装指南。changelog 展示了它在多个版本中的演变。",
+      "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
+      "tags": ["Claude", "Skill", "Subagents", "Routing"],
+      "imageUrl": "/images/gists/claude-model-advisor.webp",
+      "year": "2026"
+    },
+    {
+      "title": "三台机器，一个 tailnet",
+      "description": "一份指南，介绍如何用 Tailscale、基于 Sunshine 的主机和 Moonlight 让 Windows、macOS 和 Linux 机器互相访问。它展示如何区分直连与中继，并给出各自的典型延迟。还涵盖检查 Mac 和关闭暴露的端口。",
+      "projectUrl": "https://gist.github.com/senrecep/eea579fdb51233dc6e44ad6b5dd5e58b",
+      "tags": [
+        "Tailscale",
+        "Moonlight",
+        "Sunshine",
+        "Networking",
+        "Remote desktop"
+      ],
+      "imageUrl": "/images/gists/three-machines-one-tailnet.webp",
+      "year": "2026"
+    },
+    {
+      "title": "用 Mailu 自建邮件服务",
+      "description": "在单台服务器上用普通 Docker Compose 运行 Mailu 2024.06 的操作手册。内容包括 env 文件、Docker 防火墙规则、Let's Encrypt 续期、DNS 记录、每晚用 restic 备份到 R2，以及添加域名和用户的脚本。安装脚本会询问你服务器的具体值，代码里没有写死任何值。",
+      "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
+      "tags": [
+        "Mailu",
+        "Docker Compose",
+        "Email",
+        "Self-hosting",
+        "Cloudflare"
+      ],
+      "imageUrl": "/images/gists/mailu-self-hosted.webp",
+      "year": "2026"
+    },
+    {
+      "title": "Go 中的 UUIDv7，三种实现",
+      "description": "在一个可运行的文件中给出三种在 Go 里生成 UUIDv7 的方法。生成器分别是无状态、基于 mutex 的单调递增和无锁实现。gist 附带 race 测试和基准测试，并解释了为什么随机字节池化影响最大。",
+      "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
+      "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
+      "imageUrl": "/images/gists/uuidv7-go.webp",
+      "year": "2026"
+    },
+    {
+      "title": "把自己的数据接入聊天机器人",
+      "description": "一份土耳其语指南，讲解如何把自己的数据接入聊天机器人。内容包括 tool calling、RAG、全文搜索和 embeddings，以及哪些库和模型效果好。核心原则是租户或用户 ID 由后端添加，绝不由模型添加。",
+      "projectUrl": "https://gist.github.com/senrecep/7f91c63ae9069336c303d770a44c00b5",
+      "tags": ["LLM", "RAG", "Tool calling", "Postgres", "Embeddings"],
+      "imageUrl": "/images/gists/chatbot-rag-guide.webp",
+      "year": "2026"
+    },
+    {
+      "title": "网页抓取服务对比",
+      "description": "对 Cloudflare Browser Rendering、Firecrawl 和 Scrapling 三种网页抓取方案的并列对比。涵盖功能、价格、自托管成本、总拥有成本和决策矩阵。每项服务都附有代码示例，同一个 gist 中还有土耳其语版本。",
+      "projectUrl": "https://gist.github.com/senrecep/2aff258a6978347e962b843eff247155",
+      "tags": [
+        "Web Scraping",
+        "Cloudflare",
+        "Firecrawl",
+        "Scrapling",
+        "Comparison"
+      ],
+      "imageUrl": "/images/gists/web-scraping-comparison.webp",
+      "year": "2026"
+    },
+    {
+      "title": "在 Aspire Dashboard 中查看 Claude Code 遥测",
+      "description": "一条命令即可运行的脚本，通过 OpenTelemetry 把 Claude Code 遥测发送到本地 Aspire Dashboard。它会安装容器、合并设置，并能撤销这两项操作。README 列出了写入的每项设置和隐私选项。",
+      "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
+      "tags": ["OpenTelemetry", "Aspire", "Docker", "Claude Code", "Bash"],
+      "imageUrl": "/images/gists/claude-otel-aspire.webp",
+      "year": "2026"
+    },
+    {
+      "title": "ui-library-picker Claude Code skill",
+      "description": "一个 Claude Code skill，用成熟的 UI 库代替手写组件。它为网页 React、React Native 和纯 HTML 分别提供指南。每份指南都先读取项目，再推荐合适的工具。",
+      "projectUrl": "https://gist.github.com/senrecep/0f83c96aac1700f4bc861a0ddb7d9969",
+      "tags": ["Claude Code", "Skill", "React", "React Native", "UI"],
+      "imageUrl": "/images/gists/ui-library-picker.webp",
+      "year": "2026"
+    },
+    {
+      "title": "pi coding agent 配置",
+      "description": "一个 shell 脚本，用来安装一组 pi coding agent 扩展，这些扩展是从 Claude Code 配置迁移过来的。注释说明了每个包替代什么、为什么选它。未通过审查的三个包连同原因一并列出。",
+      "projectUrl": "https://gist.github.com/senrecep/87fa8452231b02f793adb364a8224006",
+      "tags": ["pi", "Coding agent", "npm", "Bash"],
+      "imageUrl": "/images/gists/pi-agent-setup.webp",
+      "year": "2026"
+    },
+    {
+      "title": "Veo JSON Architect",
+      "description": "一个系统提示词，把简短的视频创意转换成 Veo 片段蓝图的 JSON 数组。每个对象描述角色、全局风格和片段本身。它在每个片段中重复场景状态，使不同次生成之间保持连贯。gist 还包含 JSON 结构和一个 n8n 工作流。",
+      "projectUrl": "https://gist.github.com/senrecep/a38cc50b28b436f81a497b4d3c9d74fe",
+      "tags": ["Veo", "System Prompt", "JSON", "n8n", "Video AI"],
+      "imageUrl": "/images/gists/veo-json-architect.webp",
+      "year": "2025"
     }
   ],
   "blogPosts": [
     {
+      "title": "代码变便宜之后：系统、控制与被使用",
+      "description": "开发软件对每个人来说都变便宜了。依然稀缺的是：能稳定产出的系统、让人始终承担责任的控制层，以及让人们真正使用你做出的东西。从一台服务器到审批级别，我来讲讲如何构建每一项。",
+      "blogUrl": "",
+      "date": "2026-12-20",
+      "imageUrl": "/images/after-code-got-cheap.webp",
+      "slug": "after-code-got-cheap"
+    },
+    {
       "title": "你的函数签名在撒谎：在TypeScript中将错误作为值管理",
       "description": "了解TypeScript中try/catch为何不足、使用Railway Oriented Programming将错误作为值管理的优势，以及通过tsentials的Result<T>、Maybe<T>、RuleEngine等工具进行实用函数式编程。",
       "blogUrl": "",
-      "date": "2026/05/16",
+      "date": "2026-05-16",
       "imageUrl": "/images/your-function-signature-is-lying.webp",
       "slug": "your-function-signature-is-lying"
     },
@@ -313,31 +528,15 @@
       "title": "停止编写代码，开始管理系统：AI驱动开发的真正潜力",
       "description": "停止将AI视为自动补全工具，开始像CTO一样思考。这是一份全面的Claude Code指南，涵盖CLAUDE.md策略、上下文管理、钩子、自定义代理、多代理编排、模型路由和自学习系统。",
       "blogUrl": "https://senrecep.medium.com/stop-writing-code-start-managing-systems-the-real-potential-of-ai-powered-development-71fafeb144de",
-      "date": "02/28/2026",
+      "date": "2026-02-28",
       "imageUrl": "/images/stop-writing-code-start-managing-systems.webp",
       "slug": "stop-writing-code-start-managing-systems"
-    },
-    {
-      "title": "AI 编程工具：Claude Code、OpenCode 和现代开发的完整指南",
-      "description": "从零到生产：使用正确的工具掌握 AI 辅助开发。学习 Claude Code、OpenCode、oh-my-opencode、MCP、技能和专业开发的高级技术。",
-      "blogUrl": "https://senrecep.medium.com/ai-coding-tools-the-complete-guide-to-claude-code-opencode-modern-development-eb9da4477dc1",
-      "date": "2026/01/24",
-      "imageUrl": "/images/The-Complete-Guide-to-Claude-Code-OpenCode-Modern-Development.webp",
-      "slug": "ai-coding-tools-complete-guide"
-    },
-    {
-      "title": "使用 Claude Code 进行生产级 AI 开发：全面生态系统指南",
-      "description": "将 Claude Code 从简单的问答工具转变为具有插件、自定义代理、技能、MCP 服务器和钩子的专业开发环境。",
-      "blogUrl": "https://medium.com/@senrecep/production-grade-ai-development-with-claude-code-a-comprehensive-ecosystem-guide-56d7c4a3b744",
-      "date": "2026/01/21",
-      "imageUrl": "/images/production-grade-ai-development-with-claude-code.webp",
-      "slug": "production-grade-ai-development-claude-code"
     },
     {
       "title": "C# 参数传递方法的性能分析",
       "description": "深入分析 C# 参数传递：通过基准测试比较 struct、class、record 和 ref 类型。学习优化最佳实践。",
       "blogUrl": "https://senrecep.medium.com/performance-analysis-of-parameter-passing-methods-in-c-ceeffcefd624",
-      "date": "2025/02/20",
+      "date": "2025-02-20",
       "imageUrl": "/images/parameters.webp",
       "slug": "performance-analysis-parameter-passing-csharp"
     },
@@ -345,23 +544,15 @@
       "title": "The Modern Way to Manage C# Business Rules: Rule Engine Pattern",
       "description": "一种现代 C# 模式，用于管理业务规则，通过 Result Pattern 提供集中控制、高可测试性和最佳性能。",
       "blogUrl": "https://medium.com/@senrecep/the-modern-way-to-manage-c-business-rules-rule-engine-pattern-14bb1c72d700",
-      "date": "2025/02/04",
+      "date": "2025-02-04",
       "imageUrl": "/images/rule-engine.webp",
       "slug": "modern-way-manage-csharp-business-rules"
-    },
-    {
-      "title": "Google Cloud Secret Manager Integration for Your .NET Applications",
-      "description": "一个用于 Google Cloud Secret Manager 集成的 .NET 库，具有前缀过滤、区域特定配置和 JSON/raw 密钥支持等功能。",
-      "blogUrl": "https://senrecep.medium.com/google-cloud-secret-manager-integration-for-your-net-applications-84f2576f6027",
-      "date": "2025/01/30",
-      "imageUrl": "/images/dotnet-secret-manager.webp",
-      "slug": "google-cloud-secret-manager-dotnet"
     },
     {
       "title": "Blockchain Based E-Voting System",
       "description": "本研究提出使用区块链技术开发安全快速的在线投票系统。该系统提供低处理延迟、高安全级别，并简化数据完整性验证。",
       "blogUrl": "https://www.researchgate.net/publication/365993522_4_International_New_York_Academic_Research_Congress_Full-Text_Book",
-      "date": "2022/01/23",
+      "date": "2022-01-23",
       "imageUrl": "/images/blockchain-research.webp"
     }
   ],
