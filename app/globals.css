@@ -296,6 +296,25 @@
   .prose-system :where(blockquote p:last-of-type)::after {
     content: none;
   }
+
+  /* GFM checklists: the checkbox replaces the bullet. */
+  .prose-system :where(ul.contains-task-list):not(:where(.not-prose *)) {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+  .prose-system :where(li.task-list-item):not(:where(.not-prose *)) {
+    position: relative;
+    padding-inline-start: 1.65em;
+  }
+  .prose-system :where(li.task-list-item input[type="checkbox"]) {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.42em;
+    width: 0.95em;
+    height: 0.95em;
+    margin: 0;
+    accent-color: hsl(var(--accent));
+  }
 }
 
 @media (min-width: 768px) {
