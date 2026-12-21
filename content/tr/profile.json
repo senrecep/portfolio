@@ -175,7 +175,7 @@
   "projects": [
     {
       "title": "Easyapp",
-      "description": "Mobil mini uygulamalar oluşturmak ve para kazanmak için yapay zeka destekli bir kodsuz platform, link ile erişilebilir, indirme gerekmez. Kullanıcılar işletmelerini tanımlar ve yapay zeka bir dakikadan kısa sürede; anlık bildirimler, sadakat programları, uygulama içi ödeme, randevu rezervasyonu ve 20'den fazla yerleşik hizmet içeren üretime hazır bir uygulama oluşturur. 16 kategoride kendi uygulama mağazasına sahip. 250.000'den fazla kullanıcıya hizmet veren mikroservis altyapısının mimarisi ve geliştirilmesini yönettim.",
+      "description": "Mobil mini uygulamalar oluşturmak ve para kazanmak için yapay zekâ destekli bir kodsuz platform, link ile erişilebilir, indirme gerekmez. Kullanıcılar işletmelerini tanımlar ve yapay zekâ bir dakikadan kısa sürede anlık bildirimler, sadakat programları, uygulama içi ödeme, randevu rezervasyonu ve 20'den fazla yerleşik hizmet içeren üretime hazır bir uygulama oluşturur. 16 kategoride kendi uygulama mağazasına sahip. 250.000'den fazla kullanıcıya hizmet veren mikroservis altyapısının mimarisi ve geliştirilmesini yönettim.",
       "projectUrl": "https://easyapp.ai",
       "flagship": true,
       "tags": ["Yapay Zeka", "Mobil", "Kodsuz"],
@@ -186,7 +186,7 @@
     {
       "title": "aciktir.io",
       "year": "2026",
-      "description": "Restoran yönetimi ve QR tabanlı sipariş için yapay zeka destekli SaaS platformu. İşletmeler kanban board üzerinden sipariş, fiş ve analizlerini yönetir; katalog yönetiminde ürün, kategori, kupon, seçenek grubu, çapraz satış ve paket menüler oluşturabilir. Çoklu şube ve ekip yönetimi, masa gruplama, masa/tezgah/paket/teslimat sipariş tipleri desteklenir. Müşteriler QR web menüsü, yapay zeka sohbet botu veya WhatsApp AI botu üzerinden sipariş verebilir.",
+      "description": "Restoran yönetimi ve QR tabanlı sipariş için yapay zekâ destekli SaaS platformu. İşletmeler kanban board üzerinden sipariş, fiş ve analizlerini yönetir; katalog yönetiminde ürün, kategori, kupon, seçenek grubu, çapraz satış ve paket menüler oluşturabilir. Çoklu şube ve ekip yönetimi, masa gruplama, masa/tezgah/paket/teslimat sipariş tipleri desteklenir. Müşteriler QR web menüsü, yapay zekâ sohbet botu veya WhatsApp AI botu üzerinden sipariş verebilir.",
       "projectUrl": "https://aciktir.io/",
       "tags": [
         "SaaS",
@@ -217,7 +217,7 @@
     },
     {
       "title": "CSharpEssentials",
-      "description": "Result Pattern, Any Pattern ve Maybe Pattern gibi yaygın tasarım desenlerini uygulama çerçevesi dahil olmak üzere temel yapı taşları sağlayarak C# geliştirmeyi basitleştirir.",
+      "description": "Result Pattern, Any Pattern ve Maybe Pattern gibi yaygın tasarım desenlerini uygulama çerçevesi dâhil olmak üzere temel yapı taşları sağlayarak C# geliştirmeyi basitleştirir.",
       "projectUrl": "https://github.com/senrecep/CSharpEssentials",
       "tags": ["C#", ".NET", "Tasarım Desenleri", "Fonksiyonel Programlama"],
       "imageUrl": "https://raw.githubusercontent.com/senrecep/CSharpEssentials/refs/heads/main/icon.png",
@@ -413,7 +413,7 @@
   "gists": [
     {
       "title": "Claude Code setup: lean and plan-aware",
-      "description": "Claude Code agent'ınıza verdiğiniz bir runbook. Hangi planda olduğunuzu sorar, her değişikliği diff olarak gösterir ve yalnızca onayladıklarınızı kurar: claude-model-advisor yönlendirme skill'i (o da burada listeli), çalışma kuralları, LSP eklentileri, kendi ccpulse durum satırım ve repo bazında git hook'ları. Sandbox ve izin varsayılanlarını da ele alır; popüler eklentilerden hangilerinin neden dışarıda bırakıldığını da kaydeder.",
+      "description": "Claude Code agent'ınıza verdiğiniz bir runbook. Hangi planda olduğunuzu sorar, her değişikliği diff olarak gösterir ve yalnızca onayladıklarınızı kurar: claude-model-advisor yönlendirme skill'i (o da burada listeli), çalışma kuralları, LSP eklentileri, kendi ccpulse durum satırım ve repo bazında git hook'ları. Sandbox ve izin varsayılanlarını da ele alır. Popüler eklentilerden hangilerinin neden dışarıda bırakıldığını da kaydeder.",
       "projectUrl": "https://gist.github.com/senrecep/35c9b646175631abaf664be39dcc5938",
       "tags": [
         "Claude Code",
@@ -464,7 +464,7 @@
     },
     {
       "title": "UUIDv7 in Go, three ways",
-      "description": "Go'da RFC 9562 UUIDv7 üretmenin üç yolu, tek bir çalıştırılabilir dosyada: stateless, mutex ile monoton ve lock-free. Eşzamanlılık testleri race detector altında çalışır, benchmark'lar da dahildir. Sonuçlar, en büyük kazancın rastgele byte'ları havuzlamaktan geldiğini ve yoğun çekişmede lock-free sürümün mutex'ten yavaş kaldığını gösterir.",
+      "description": "Go'da RFC 9562 UUIDv7 üretmenin üç yolu, tek bir çalıştırılabilir dosyada: stateless, mutex ile monoton ve lock-free. Eş zamanlılık testleri race detector altında çalışır, benchmark'lar da dâhildir. Sonuçlar, en büyük kazancın rastgele byte'ları havuzlamaktan geldiğini ve yoğun çekişmede lock-free sürümün mutex'ten yavaş kaldığını gösterir.",
       "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
       "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
       "imageUrl": "/images/gists/uuidv7-go.webp",
@@ -472,7 +472,7 @@
     },
     {
       "title": "Connecting your own data to a chatbot",
-      "description": "İş verilerini ve dokümanları bir chatbot'a bağlamak için Türkçe bir rehber. Tool calling, text-to-SQL, RAG, tam metin arama, embedding ve model fallback konularını ele alır ve üç canlı projede kullanılan yaklaşımları karşılaştırır. Temel kural, tenant veya kullanıcı ID'sini modelin değil backend'in eklemesidir; rehber bunun üzerine audit log, eval ve maliyet takibini ekler.",
+      "description": "İş verilerini ve dokümanları bir chatbot'a bağlamak için Türkçe bir rehber. Tool calling, text-to-SQL, RAG, tam metin arama, embedding ve model fallback konularını ele alır ve üç canlı projede kullanılan yaklaşımları karşılaştırır. Temel kural, tenant veya kullanıcı ID'sini modelin değil backend'in eklemesidir. Rehber bunun üzerine audit log, eval ve maliyet takibini ekler.",
       "projectUrl": "https://gist.github.com/senrecep/7f91c63ae9069336c303d770a44c00b5",
       "tags": [
         "LLM",
@@ -515,7 +515,7 @@
     },
     {
       "title": "ui-library-picker Claude Code skill",
-      "description": "Gerçek davranışı olan arayüzler (toast'lar, drawer'lar, menüler, komut paletleri, uzun listeler) için elle yazılmış bir bileşen yerine kendini kanıtlamış bir kütüphane seçen, sonra onu projenin design token'larına göre yeniden stillendiren bir Claude Code skill'i. Önce zaten kurulu olanlara bakar; web React, React Native (Expo veya bare, native kod kontrolleriyle) ve sade HTML için ayrı rehberleri vardır.",
+      "description": "Gerçek davranışı olan arayüzler (toast'lar, drawer'lar, menüler, komut paletleri, uzun listeler) için elle yazılmış bir bileşen yerine kendini kanıtlamış bir kütüphane seçen, sonra onu projenin design token'larına göre yeniden stillendiren bir Claude Code skill'i. Önce zaten kurulu olanlara bakar. Web React, React Native (Expo veya bare, native kod kontrolleriyle) ve sade HTML için ayrı rehberleri vardır.",
       "projectUrl": "https://gist.github.com/senrecep/0f83c96aac1700f4bc861a0ddb7d9969",
       "tags": ["Claude Code", "Skill", "React", "React Native", "UI"],
       "imageUrl": "/images/gists/ui-library-picker.webp",
@@ -565,7 +565,7 @@
     },
     {
       "title": "Blok Zinciri Tabanlı E-Oylama Sistemi",
-      "description": "Bu araştırma, blok zinciri teknolojisi kullanarak güvenli ve hızlı bir çevrimiçi oylama sistemi geliştirilmesini önermektedir. Bu sistem, düşük işlem gecikmesi ve yüksek güvenlik seviyesi sunmanın yanı sıra, birden fazla seçim merkezi arasında veri bütünlüğünün doğrulanmasını da basitleştirmektedir.",
+      "description": "Bu araştırma, blok zinciri teknolojisi kullanarak güvenli ve hızlı bir çevrim içi oylama sistemi geliştirilmesini önermektedir. Bu sistem, düşük işlem gecikmesi ve yüksek güvenlik seviyesi sunmanın yanı sıra, birden fazla seçim merkezi arasında veri bütünlüğünün doğrulanmasını da basitleştirmektedir.",
       "blogUrl": "https://www.researchgate.net/publication/365993522_4_International_New_York_Academic_Research_Congress_Full-Text_Book",
       "date": "2022-01-23",
       "imageUrl": "/images/blockchain-research.webp"

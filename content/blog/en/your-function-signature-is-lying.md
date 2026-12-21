@@ -468,7 +468,7 @@ This was exactly my motivation in creating tsentials: *pragmatic functional prog
 
 This library contains 19 modules, 1079 tests, and a consistent design philosophy. It can be used everywhere, from large-scale enterprise projects to small open-source tools.
 
-Let's also acknowledge a reality: developers no longer write most of the code. AI agents write it; developers review it. In this new paradigm, a library's quality is measured not just by its API design, but by **how accurately AI can use it**. tsentials is ready for this: detailed agent skill definitions, API signatures, critical naming rules, and usage examples are documented as built-in for every module. Whether you use Claude Code, Cursor, or Copilot, you can feed these skills to get full value from the library. Mistakes like AI writing `then` instead of `andThen`, or assuming `Result.map` is curried, disappear when given the right context. The library is readable not just for humans, but for agents too.
+Let's also acknowledge a reality: developers no longer write most of the code. AI agents write it; developers review it. In this new paradigm, a library's quality is measured by its API design and also by **how accurately AI can use it**. tsentials is ready for this: detailed agent skill definitions, API signatures, critical naming rules, and usage examples are documented as built-in for every module. Whether you use Claude Code, Cursor, or Copilot, you can feed these skills to get full value from the library. Mistakes like AI writing `then` instead of `andThen`, or assuming `Result.map` is curried, disappear when given the right context. The library is readable for agents as well as for humans.
 
 Installation is a single command:
 

@@ -75,7 +75,7 @@ Bu yüzden aklıma geleni o anda modele iletebileceğim bir düzen kurdum. Konu�
 
 ### Nedir?
 
-CLAUDE.md, Claude Code'un her konuşmanın başında okuduğu talimat dosyası. Claude önceki oturumlardan hiçbir şey hatırlamaz; her seferinde sıfırdan başladığında projenizi bu dosya sayesinde "tanır".
+CLAUDE.md, Claude Code'un her konuşmanın başında okuduğu talimat dosyası. Claude önceki oturumlardan hiçbir şey hatırlamaz. Her seferinde sıfırdan başladığında projenizi bu dosya sayesinde "tanır".
 
 Claude Code'la günlük deneyiminizi hiçbir ayar bu dosya kadar belirlemiyor. İyi bir CLAUDE.md eksik mühendislik becerisini kapatmaz, ama kötüsü deneyimli bir geliştiriciyi bile canından bezdirir.
 
@@ -110,7 +110,7 @@ Claude'un bilinen eğilimleri var ve bunları yazmanın alışılmış yeri CLAU
 
 - Aşırı mühendislik eğilimi (ekstra soyutlamalar, gereksiz interface'ler)
 - Çok fazla dosya oluşturma eğilimi (tek dosyada çözülebilecek şeyleri böler)
-- İmkansız senaryolar için hata yönetimi ekleme eğilimi
+- İmkânsız senaryolar için hata yönetimi ekleme eğilimi
 - Docstring ve yorum ekleme eğilimi (istenmediğinde bile)
 - Stub dosya oluşturma eğilimi (dosya var ama `return null`, `return {}`, `TODO`, `console.log` yer tutucularıyla dolu; dosyanın var olması gerçek implementasyon anlamına gelmez)
 
@@ -162,7 +162,7 @@ Oturum uzadıkça kalite gerçekten düşüyor, ama yeni modeller benim başlad�
 
 Context doldukça bir de bozuluyor. Buna "context rot" deniyor.
 
-Eski tool çıktıları, çoktan düzeltilmiş bug'lardan kalan debug izleri, sonradan refactor ettiğiniz dosyaların eski halleri; hepsi context'te kalır ve model güncel olanla eskiyi ayırt edemez. Yani bayat bilgi yer kaplamakla kalmaz. Model onu güncel sanıp üzerine karar kurar: adı değişmiş değişkenlere referans verir, değişmiş pattern'leri izler.
+Eski tool çıktıları, çoktan düzeltilmiş bug'lardan kalan debug izleri, sonradan refactor ettiğiniz dosyaların eski halleri: hepsi context'te kalır ve model güncel olanla eskiyi ayırt edemez. Yani bayat bilgi yer kaplamakla kalmaz. Model onu güncel sanıp üzerine karar kurar: adı değişmiş değişkenlere referans verir, değişmiş pattern'leri izler.
 
 Pek çok multi-agent kurulumunun birkaç görevden sonra dağılmasının sebebi bu. Model kötüleşmedi. Kötüleşen onun context'i.
 
@@ -170,13 +170,13 @@ Haksızlık etmeyelim, bu tablo sürekli iyileşiyor. Her model sürümü uzun o
 
 ### Bir Konuşma = Bir Görev
 
-Pencere ne kadar büyük olursa olsun geçerli bir alışkanlık var: bir konuşma, bir görev. Auth sistemi, veritabanı şeması, UI bileşenleri, testler; hepsini tek konuşmada yapmaya çalışmayın. Her birine ayrı oturum açın.
+Pencere ne kadar büyük olursa olsun geçerli bir alışkanlık var: bir konuşma, bir görev. Auth sistemi, veritabanı şeması, UI bileşenleri, testler: hepsini tek konuşmada yapmaya çalışmayın. Her birine ayrı oturum açın.
 
 "Her şeyi az önce anlattım, yeni oturumda baştan mı anlatacağım?" diyebilirsiniz. Gerek yok. CLAUDE.md projenizi biliyor, oturum hafızası da mevcut durumu tutuyor (nasıl olduğu bir sonraki alt bölümde). Yeni oturum sıfırdan başlamıyor.
 
 ### Oturumlar Arası Hafıza
 
-Claude stateless'tır; her konuşma sıfırdan başlar. Claude Code bunun bir kısmını artık kendisi karşılıyor. Auto memory ile Claude, düzeltmelerinizden ve tercihlerinizden çıkardığı notları repository'ye özel bir hafıza klasörüne yazıyor ve her oturumun başında bu klasörün dizini yükleniyor. Daha yapılandırılmış proje bilgisi için OMC (oh-my-claudecode) plugin'inin project-memory özelliğini de kullanıyorum. Bu, teknoloji yığınını, mimari kararları, convention'ları, notları ve direktifleri JSON olarak tutan projeye özel bir depo; her oturum onu otomatik okuyor.
+Claude stateless'tır, her konuşma sıfırdan başlar. Claude Code bunun bir kısmını artık kendisi karşılıyor. Auto memory ile Claude, düzeltmelerinizden ve tercihlerinizden çıkardığı notları repository'ye özel bir hafıza klasörüne yazıyor ve her oturumun başında bu klasörün dizini yükleniyor. Daha yapılandırılmış proje bilgisi için OMC (oh-my-claudecode) plugin'inin project-memory özelliğini de kullanıyorum. Bu, teknoloji yığınını, mimari kararları, convention'ları, notları ve direktifleri JSON olarak tutan projeye özel bir depo; her oturum onu otomatik okuyor.
 
 Araçtan çok alışkanlık önemli: oturum biterken önemli olanı kaydedin, sonraki oturum başlarken okuyun.
 
@@ -538,7 +538,7 @@ Bütün bunun bir sınırı var: kurallar sizin kendi hatalarınızdan çıkmal�
 
 Bir agent'ın bir görevin her adımını %99,9 oranında doğru yaptığını varsayalım. Harika bir sayı gibi duruyor. Şimdi ona gece boyu sürecek türden uzun, otonom bir görev verin: bin adım okuma, düzenleme, çalıştırma ve kontrol.
 
-0,999'un 1000. kuvveti yaklaşık 0,37 ediyor; yani "mükemmel" agent'ınız temiz bir çalıştırmayı ancak %37 ihtimalle tamamlıyor.
+0,999'un 1000. kuvveti yaklaşık 0,37 ediyor, yani "mükemmel" agent'ınız temiz bir çalıştırmayı ancak %37 ihtimalle tamamlıyor.
 
 Adım başına %99,99 tutturan bir agent aynı bin adımda yaklaşık %90 temiz çalıştırma çıkarıyor. Yuvarlama hatası gibi görünen bu aralık, gece boyu başına bırakabileceğiniz agent'ı bırakamayacağınızdan ayırıyor.
 

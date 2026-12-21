@@ -18,7 +18,7 @@ faq:
     a: "BenchmarkDotNet her test senaryosunu birden fazla kez çalıştırır (bu çalışmada senaryolu başına ortalama 11 iterasyon) ve ortalama yürütme süresi, standart sapma, medyan ve heap allocation'ı (Gen0 collection sayısı ve ayrılan byte miktarı) raporlar. Bu istatistiksel yaklaşım gürültüyü filtreler ve farklı tür kombinasyonları arasında güvenilir performans karşılaştırmaları sunar."
 ---
 
-Bir süre önce saniyede yüz binlerce istek işleyen yüksek verimli bir servisi profillıyordum. CPU profilleri makul görünüyordu, bellek tahsisleri de gayet iyiydi, ta ki sıcak yoldaki birkaç metodun sürekli Gen0 garbage collection tetiklediğini fark edene kadar. Sorunun kaynağı, üzerine hiç düşünmediğim bir şeydi: parametreleri nasıl geçirdiğim.
+Bir süre önce saniyede yüz binlerce istek işleyen yüksek verimli bir servisi profilliyordum. CPU profilleri makul görünüyordu, bellek tahsisleri de gayet iyiydi, ta ki sıcak yoldaki birkaç metodun sürekli Gen0 garbage collection tetiklediğini fark edene kadar. Sorunun kaynağı, üzerine hiç düşünmediğim bir şeydi: parametreleri nasıl geçirdiğim.
 
 O deneyim beni derin bir araştırmaya sürükledi. Sezgiye ya da Stack Overflow cevaplarına değil, gerçek sayılara, yani C#'ın tüm önemli türleri için nanosaniye düzeyinde ölçülmüş verilere ihtiyacım vardı. Bu yüzden BenchmarkDotNet ile bir test altyapısı kurdum, 660 test senaryosu çalıştırdım ve bulduklarımı burada derliyorum.
 
@@ -137,9 +137,9 @@ Bu benchmark'ların öne çıkan sonucu, 5 ve üzeri parametre sayısında struc
 
 ## Referans Türler
 
-Referans türlerin hikayesi performans açısından daha sade ve daha az heyecan verici. Her class tabanlı varyant, parametre sayısından bağımsız olarak 3,4–4,2 ns bandında gezindi ve her çağrı heap'te 32–48 byte tahsis etti. Sıkı döngülerde önemli olan bu allocation maliyeti, çağrı başına 4 ns değil, biriken GC baskısı.
+Referans türlerin hikâyesi performans açısından daha sade ve daha az heyecan verici. Her class tabanlı varyant, parametre sayısından bağımsız olarak 3,4–4,2 ns bandında gezindi ve her çağrı heap'te 32–48 byte tahsis etti. Sıkı döngülerde önemli olan bu allocation maliyeti, çağrı başına 4 ns değil, biriken GC baskısı.
 
-**`class` ve `sealed class`** özünde aynı hikayeyi anlatıyor. `sealed class` yüzde 1–3 daha hızlı. Bu, bir class'ı sealed yapmak JIT'in belirli çağrı desenlerini devirtualize etmesine olanak tanıdığından beklenen bir sonuç. Pratikte yalnızca bu kazanım için `sealed` tercih etmezsiniz, ama tavanı bilmek faydalı.
+**`class` ve `sealed class`** özünde aynı hikâyeyi anlatıyor. `sealed class` yüzde 1–3 daha hızlı. Bu, bir class'ı sealed yapmak JIT'in belirli çağrı desenlerini devirtualize etmesine olanak tanıdığından beklenen bir sonuç. Pratikte yalnızca bu kazanım için `sealed` tercih etmezsiniz, ama tavanı bilmek faydalı.
 
 **`record` ve `sealed record`**, class performansıyla neredeyse birebir örtüşüyor. Değer tabanlı eşitlik ve güzel bir positional syntax getiriyorlar, ancak temel allocation modelini değiştirmiyorlar. Parametreleri kolaylık için bir `record` türüne sararsanız heap maliyetini ödemeye devam edersiniz.
 
@@ -163,6 +163,6 @@ Yukarıdaki sayılar, artık benim de uyguladığım birkaç somut kurala dönü
 
 C#'ta struct tabanlı ve referans türü parametre geçirme arasındaki uçurum, çoğu geliştiricinin beklediğinden çok daha büyük: 5 ve üzeri parametrede yürütme süresinde yaklaşık 200 kat, allocation yükünde ise yüzde 100'lük bir fark var. Bu fark tipik uygulama kodunda çoğunlukla görünmez, ama yüksek frekanslı yollarda çabucak yüzeye çıkıyor: parser'lar, serializer'lar, hesaplama yoğun döngüler ya da saniyede milyonlarca kez çağrılan her metot.
 
-İyi haber şu ki modern C# tür sistemi bunu yönetmek için tam anlamıyla hassas araçlar sunuyor. `readonly record struct`, vakaların büyük çoğunluğunda performans, değişmezlik ve geliştirici ergonomisinin buluşma noktası. Her varyanta ne zaman uzanacağınızı içselleştirdiğinizde, allocation-free sıcak yollar yazmak bir fedakarlık gibi değil, doğal varsayılan gibi hissettirecek.
+İyi haber şu ki modern C# tür sistemi bunu yönetmek için tam anlamıyla hassas araçlar sunuyor. `readonly record struct`, vakaların büyük çoğunluğunda performans, değişmezlik ve geliştirici ergonomisinin buluşma noktası. Her varyanta ne zaman uzanacağınızı içselleştirdiğinizde, allocation-free sıcak yollar yazmak bir fedakârlık gibi değil, doğal varsayılan gibi hissettirecek.
 
 Benchmark kaynak kodunun tamamına [.NET Fiddle](https://dotnetfiddle.net/cyCLlv) üzerinden ulaşabilirsiniz.

@@ -23,7 +23,7 @@ faq:
 
 Hâlâ ChatGPT veya Claude.ai'dan kod kopyalayıp editörünüze yapıştırıyorsanız, yazılım geliştirmedeki temel bir dönüşümü kaçırıyorsunuz. Modern AI kodlama araçları yalnızca sorulara yanıt vermez, **doğrudan kod tabanınızla etkileşime girer**, dosyalarınızı okur, komut çalıştırır ve sizin için kod yazar.
 
-Bu rehber sizi tam bir başlangıç noktasından ileri düzey kullanıcı seviyesine taşıyacak:
+Bu rehber sizi sıfırdan ileri düzey kullanıcı seviyesine taşıyacak:
 
 - AI kodlama araçlarının ne olduğu ve neden önemli oldukları
 - Her geliştiricinin bilmesi gereken temel kavramlar

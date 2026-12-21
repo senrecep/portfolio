@@ -23,11 +23,11 @@ Her .NET geliştiricisi eninde sonunda aynı duvara çarpar: API key'ler, verita
 
 Ben bu duvara Google Cloud üzerinde çalışan bir microservice mimarisinde çarptım. Google'ın kendi Secret Manager istemci kütüphanesi tek başına gayet iyi çalışıyor, ancak .NET'in `IConfiguration` sistemiyle, yani tüm uygulamanızın yapılandırma için zaten bağımlı olduğu şeyle, uyumlu çalışmasını sağlamak istediğimden fazla sürtünme yaratıyordu. Özellikle bu sürtünmeyi birden fazla servis, birden fazla ortam ve birden fazla bölge ile çarptığınızda.
 
-Bu yüzden bunu çözmek için bir kütüphane geliştirdim. CSharpEssentials.GcpSecretManager, Google Cloud Secret Manager ile .NET'in yapılandırma sistemini köprüleyerek secret'ların `appsettings.json`'dan gelen değerler gibi görünmesini sağlar. Özel erişim kalıpları yok, özel servis kayıtları yok, sadece kodunuzun zaten kullandığı standart `IConfiguration` arayüzü.
+Bu yüzden bunu çözmek için bir kütüphane geliştirdim. CSharpEssentials.GcpSecretManager, Google Cloud Secret Manager ile .NET'in yapılandırma sistemini köprüleyerek secret'ların `appsettings.json` dosyasından gelen değerler gibi görünmesini sağlar. Özel erişim kalıpları yok, özel servis kayıtları yok, sadece kodunuzun zaten kullandığı standart `IConfiguration` arayüzü.
 
 ## Kütüphane Ne Sunuyor
 
-Kütüphane, üretimde gerçekten karşılaşılan sorunlara odaklanır. .NET'in `IConfiguration`'ı ile sorunsuz Google Cloud Secret Manager entegrasyonu, her servisin yalnızca kendi secret'larını yüklemesi için prefix tabanlı filtreleme, yüzlerce secret'ınız olduğunda performans için toplu işleme, gecikme duyarlı deploy'lar için bölgeye özel yapılandırma ve hem JSON olarak ayrıştırılmış hem de ham secret değerleri desteği sağlar.
+Kütüphane, üretimde gerçekten karşılaşılan sorunlara odaklanır. .NET'in `IConfiguration` sistemiyle sorunsuz Google Cloud Secret Manager entegrasyonu, her servisin yalnızca kendi secret'larını yüklemesi için prefix tabanlı filtreleme, yüzlerce secret'ınız olduğunda performans için toplu işleme, gecikme duyarlı deploy'lar için bölgeye özel yapılandırma ve hem JSON olarak ayrıştırılmış hem de ham secret değerleri desteği sağlar.
 
 ## Başlarken
 
@@ -59,7 +59,7 @@ builder.Configuration.AddGcpSecretManager();
 }
 ```
 
-Bu en hızlı yoldur. Proje ID'sini `appsettings.json`'da tanımlarsınız, `AddGcpSecretManager()` çağrısını yaparsınız ve o projedeki her secret `IConfiguration` üzerinden erişilebilir hâle gelir. Tek bir uygulamanız ve tek bir GCP projeniz varsa ve secret'larınızı herhangi bir tören olmadan merkezileştirmek istiyorsanız gayet iyi çalışır.
+Bu en hızlı yoldur. Proje ID'sini `appsettings.json` dosyasında tanımlarsınız, `AddGcpSecretManager()` çağrısını yaparsınız ve o projedeki her secret `IConfiguration` üzerinden erişilebilir hâle gelir. Tek bir uygulamanız ve tek bir GCP projeniz varsa ve secret'larınızı herhangi bir tören olmadan merkezileştirmek istiyorsanız gayet iyi çalışır.
 
 ### Microservice Mimarisi
 
@@ -113,7 +113,7 @@ Bir microservice yapısında, genellikle her servis için ayrı GCP projeleri ol
 }
 ```
 
-Uygulamanız birden fazla bölgede çalışıyorsa ve gecikme önemliyse, her deploy'u en yakın Secret Manager replikasına yönlendirebilirsiniz. Aynı proje, farklı bölgeler ve prefix filtrelerle birden fazla kez referans alınabilir. Böylece AB deploy'unuz `europe-west1`'den `eu_*` secret'larını çekerken, ABD deploy'unuz `us-central1`'den `us_*` secret'larını çeker.
+Uygulamanız birden fazla bölgede çalışıyorsa ve gecikme önemliyse, her deploy'u en yakın Secret Manager replikasına yönlendirebilirsiniz. Aynı proje, farklı bölgeler ve prefix filtrelerle birden fazla kez referans alınabilir. Böylece AB deploy'unuz `europe-west1` bölgesinden `eu_*` secret'larını çekerken, ABD deploy'unuz `us-central1` bölgesinden `us_*` secret'larını çeker.
 
 ### Development/Staging/Production
 
@@ -130,7 +130,7 @@ builder.Configuration.AddGcpSecretManager(options =>
 });
 ```
 
-Bu yaklaşım yapılandırma üzerinde programatik kontrol sağlar. Proje ID'sini ve prefix'i mevcut ortama göre dinamik olarak ayarlayabilir ve `BatchSize` ile `PageSize` gibi performans parametrelerini kendi iş yükünüze göre ince ayar yapabilirsiniz. Ortam adının her şeyi yönlendirdiği CI/CD pipeline'larına doğal olarak uyum sağlar.
+Bu yaklaşım yapılandırma üzerinde programatik kontrol sağlar. Proje ID'sini ve prefix'i mevcut ortama göre dinamik olarak ayarlayabilir ve `BatchSize` ile `PageSize` gibi performans parametrelerine kendi iş yükünüze göre ince ayar yapabilirsiniz. Ortam adının her şeyi yönlendirdiği CI/CD pipeline'larına doğal olarak uyum sağlar.
 
 ### JSON ve Ham Secret'lar
 
@@ -164,11 +164,11 @@ Bu yaklaşım yapılandırma üzerinde programatik kontrol sağlar. Proje ID'sin
 
 Varsayılan olarak kütüphane, secret değerlerini JSON olarak ayrıştırıp yapılandırma anahtarlarına düzleştirmeye çalışır. Ancak her şey JSON değildir. Service account kimlik bilgileri dosyaları, SSL/TLS sertifikaları, SSH özel anahtarları ve PEM dosyaları ham metin olarak saklanır. Bunları `RawSecretIds` veya `RawSecretPrefixes` ile işaretlemek, kütüphaneye JSON ayrıştırmasını atlayıp değeri olduğu gibi saklamasını söyler.
 
-Dikkat edilmesi gereken bir nokta: `RawSecretIds` ve `RawSecretPrefixes`'de listelenen secret'lar aynı zamanda `SecretIds` veya `PrefixFilters`'da da bulunmalıdır. Ham bayrakları bir secret'ın nasıl ayrıştırılacağını kontrol eder, yüklenip yüklenmeyeceğini değil.
+Dikkat edilmesi gereken bir nokta: `RawSecretIds` ve `RawSecretPrefixes` içinde listelenen secret'lar aynı zamanda `SecretIds` veya `PrefixFilters` içinde de bulunmalıdır. Ham bayraklar bir secret'ın nasıl ayrıştırılacağını kontrol eder, yüklenip yüklenmeyeceğini değil.
 
 ## Performans İpuçları
 
-Başlangıç sürelerini düşük tutmak için çevirebileceğiniz birkaç düğme var. Çok sayıda secret'ınız olduğunda `BatchSize`'ı artırın (20'yi deneyin), büyük projeler için `PageSize`'ı artırın (500'ü deneyin). Gereksiz bölgeler arası çağrıları önlemek için her zaman `Region` belirtin. Yalnızca ihtiyacınız olanı yüklediğinizden emin olmak için `PrefixFilters`'ı agresif kullanın. Ve bilinen belirli secret'lar için `SecretIds`, listeleme adımını tamamen atlayıp doğrudan getirmenizi sağlar.
+Başlangıç sürelerini düşük tutmak için çevirebileceğiniz birkaç düğme var. Çok sayıda secret'ınız olduğunda `BatchSize` değerini artırın (20'yi deneyin), büyük projeler için `PageSize` değerini artırın (500'ü deneyin). Gereksiz bölgeler arası çağrıları önlemek için her zaman `Region` belirtin. Yalnızca ihtiyacınız olanı yüklediğinizden emin olmak için `PrefixFilters` seçeneğini agresif kullanın. Ve bilinen belirli secret'lar için `SecretIds`, listeleme adımını tamamen atlayıp doğrudan getirmenizi sağlar.
 
 ## Güvenlik İpuçları
 

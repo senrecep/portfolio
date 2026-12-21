@@ -134,19 +134,14 @@ export function SystemMap({
               )}
               style={{ animationDelay: `${0.35 + groupIndex * 0.08}s` }}
             >
-              <h3 className="label-mono mb-1.5 flex justify-between gap-3 text-muted-foreground md:mb-3">
+              <h3 className="label-mono mb-2.5 flex justify-between gap-3 text-muted-foreground md:mb-3">
                 {ui.layers[group.layer]}
                 <span className="tabular-nums text-dim">
                   {group.projects.length}
                 </span>
               </h3>
-              <a
-                href={`#work-${group.layer}`}
-                className="block truncate text-[13px] font-medium md:hidden"
-              >
-                {group.projects.map((p) => p.title).join(" · ")}
-              </a>
-              <ul className="hidden flex-wrap gap-1.5 md:flex">
+              {/* Phones: one swipeable row of nodes per layer; md+: wrapped cluster. */}
+              <ul className="-mr-3.5 flex gap-1.5 overflow-x-auto pr-3.5 [mask-image:linear-gradient(90deg,#000_80%,transparent)] [scrollbar-width:none] md:mr-0 md:flex-wrap md:overflow-visible md:pr-0 md:[mask-image:none]">
                 {group.projects.map((project) => {
                   const i = nodeIndex++;
                   const isNew = project.year === newest;
@@ -157,7 +152,7 @@ export function SystemMap({
                   return (
                     <li
                       key={project.title}
-                      className="relative animate-pop focus-within:z-20 hover:z-20"
+                      className="relative shrink-0 animate-pop focus-within:z-20 hover:z-20"
                       style={style}
                     >
                       <a
@@ -171,7 +166,7 @@ export function SystemMap({
                           className={
                             project.flagship
                               ? "font-mono text-[10.5px] font-normal text-primary"
-                              : "font-mono text-[10.5px] font-normal text-dim"
+                              : "hidden font-mono text-[10.5px] font-normal text-dim md:inline"
                           }
                         >
                           {[

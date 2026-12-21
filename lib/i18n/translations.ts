@@ -296,7 +296,7 @@ export const translations: Translations = {
         frontend: "Frontend",
         backend: "Backend",
         databases: "Veritabanları",
-        tools: "Araçlar & Teknolojiler",
+        tools: "Araçlar ve Teknolojiler",
       },
       projects: {
         title: "Projeler",
@@ -320,7 +320,7 @@ export const translations: Translations = {
         minRead: "dakika okuma",
       },
       certificates: {
-        title: "Sertifikalar & Lisanslar",
+        title: "Sertifikalar ve Lisanslar",
         viewCredential: "Sertifikayı Görüntüle",
       },
     },
@@ -329,7 +329,7 @@ export const translations: Translations = {
       downloadPDF: "PDF İndir",
     },
     contact: {
-      sendEmail: "Email gönder",
+      sendEmail: "E-posta gönder",
       sendWhatsApp: "WhatsApp ile mesaj gönder",
       openMenu: "İletişim menüsünü aç",
       closeMenu: "Menüyü kapat",
@@ -392,7 +392,7 @@ export const translations: Translations = {
         positioningBefore: "",
         positioningAccent: "Canlıya çıkan",
         positioningAfter:
-          " sistemler tasarlıyorum: dağıtık sistemler ve yapay zeka ajanları.",
+          " sistemler tasarlıyorum: dağıtık sistemler ve yapay zekâ ajanları.",
         explore: "Sistemi keşfet",
       },
       summary: {

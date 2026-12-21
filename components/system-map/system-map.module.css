@@ -167,6 +167,13 @@
     transform 0.15s;
 }
 
+/* The swipeable phone row clips overflow, so tag tips start at md. */
+@media (max-width: 767px) {
+  .tip {
+    display: none;
+  }
+}
+
 .node:hover .tip,
 .node:focus-visible .tip {
   opacity: 1;

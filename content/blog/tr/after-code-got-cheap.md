@@ -35,7 +35,7 @@ Aynı dönemde indirmeler yaklaşık %2 artarak 17,6 milyara çıktı. İki kat 
 Bir şeyi herkes yapabildiğinde onu yapmak avantaj olmaktan çıkar. Kıt kalan üç şey var:
 
 1. **Güvenilir üreten bir sistem.** Dışarıya kapalı tek bir sunucu ve talepten release'e uzanan tek bir pipeline. Yaklaşık 42 aracın her birinin tanımlı bir işi var, böylece çıktı tek bir oturuma bağlı kalmıyor.
-2. **Sorumluluğu bir insanda tutan bir kontrol katmanı.** İlk boşluğa cevabım bu: iş kartları, bir okuma sırası, K0'dan K3'e onay seviyeleri sistemden çıkan her şey için tek bir kapı ve bunun bir ekibin unvanlarına etkisi.
+2. **Sorumluluğu bir insanda tutan bir kontrol katmanı.** İlk boşluğa cevabım bu: iş kartları, bir okuma sırası, K0'dan K3'e onay seviyeleri, sistemden çıkan her şey için tek bir kapı ve bunun bir ekibin unvanlarına etkisi.
 3. **Kullanılmak.** Yapmak, yayınlamak, kullandırmak, geri getirmek. Agent'lar ilk ikisini ucuzlattı. Son ikisi hâlâ haftalık deneyler ve güven kuran insanlar istiyor.
 
 Bu bir devam yazısı. Nasıl yapılır kısmı öncekinde anlatıldıysa tekrar etmek yerine ilgili bölüme link veriyorum.

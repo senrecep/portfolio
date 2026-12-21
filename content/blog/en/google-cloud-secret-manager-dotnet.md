@@ -27,7 +27,7 @@ So I built a library to fix it. CSharpEssentials.GcpSecretManager bridges Google
 
 ## What the Library Offers
 
-The library focuses on the problems that actually come up in production. It provides seamless Google Cloud Secret Manager integration with .NET's `IConfiguration`, prefix-based filtering so each service only loads its own secrets, batch processing for performance when you have hundreds of secrets, region-specific configuration for latency-sensitive deployments, and support for both JSON-parsed and raw secret values.
+The library focuses on the problems that actually come up in production. It provides Google Cloud Secret Manager integration with .NET's `IConfiguration`, prefix-based filtering so each service only loads its own secrets, batch processing for performance when you have hundreds of secrets, region-specific configuration for latency-sensitive deployments, and support for both JSON-parsed and raw secret values.
 
 ## Getting Started
 

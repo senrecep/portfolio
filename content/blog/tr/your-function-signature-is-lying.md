@@ -81,9 +81,9 @@ swyx'in güzel ifadesiyle: "İronik bir terslik var — aslında *istisnai* olan
 
 ## Çözüm yaklaşımı: Railway Oriented Programming
 
-Bu sorunlara çözüm, fonksiyonel programlama dünyasında yıllardır bilinen bir kavramda gizli: **Railway Oriented Programming**. Scott Wlaschin'in F# for Fun and Profit sitesinde tanıttığı bu yaklaşım, basit ama güçlü bir metafora dayanıyor.
+Bu sorunların çözümü, fonksiyonel programlama dünyasında yıllardır bilinen bir kavram: **Railway Oriented Programming**. Scott Wlaschin'in F# for Fun and Profit sitesinde tanıttığı bu yaklaşım, basit ama güçlü bir metafora dayanıyor.
 
-Kodunuzu bir demiryolu hattı olarak hayal edin:
+Kodunuzu bir demir yolu hattı olarak hayal edin:
 
 ```text
   ─── Success Track ─────────────────────────────────────►
@@ -93,7 +93,7 @@ Kodunuzu bir demiryolu hattı olarak hayal edin:
   ─── Error Track ────────────────────────────────────────►
 ```
 
-İki paralel ray var: başarı rayı ve hata rayı. Her fonksiyon bir demiryolu makası gibi çalışıyor. Girdi başarılıysa, bir sonraki adıma iletiyor. Hata oluşursa, hata rayına geçiyor. Ve kritik nokta: **hata rayına bir kez girdiniz mi, sonraki fonksiyonlar otomatik olarak atlanıyor.** Zincir kırılmıyor, kontrol akışı bozulmuyor, veri sadece hata rayında ilerliyor.
+İki paralel ray var: başarı rayı ve hata rayı. Her fonksiyon bir demir yolu makası gibi çalışıyor. Girdi başarılıysa, bir sonraki adıma iletiyor. Hata oluşursa, hata rayına geçiyor. **Hata rayına bir kez girdiniz mi, sonraki fonksiyonlar otomatik olarak atlanıyor.** Zincir kırılmıyor, kontrol akışı bozulmuyor, veri sadece hata rayında ilerliyor.
 
 Bu modelin üç temel mekanizması var:
 
@@ -103,7 +103,7 @@ Bu modelin üç temel mekanizması var:
 
 ### Monadic mi, Applicative mi?
 
-Burada kritik bir ayrım var. Geleneksel monadic zincirleme (bind/chain) **ilk hatada durur**:
+Geleneksel monadic zincirleme (bind/chain) **ilk hatada durur**:
 
 ```text
 User data → [email check ❌] → STOP
@@ -151,7 +151,7 @@ type Result<T> =
 
 İki durum, discriminated union ile temsil ediliyor. `ok: true` ise `value` var, `ok: false` ise `errors` var. TypeScript'in tip daraltma özelliği sayesinde, `if (result.ok)` kontrolünden sonra derleyici doğru dalı otomatik olarak anlıyor.
 
-Burada kritik bir tasarım kararı var: **hatalar tek bir `Error` nesnesi değil, `AppError[]` dizisi olarak tutuluyor.** Yani bir fonksiyon birden fazla hatayı aynı anda döndürebilir. Bu, applicative validation'ı birinci sınıf vatandaş yapıyor.
+Tasarımın merkezinde şu karar var: **hatalar tek bir `Error` nesnesi değil, `AppError[]` dizisi olarak tutuluyor.** Yani bir fonksiyon birden fazla hatayı aynı anda döndürebilir. Bu, applicative validation'ı birinci sınıf vatandaş yapıyor.
 
 Her `AppError` yapılandırılmış:
 
@@ -226,7 +226,7 @@ const result = await fromAsync(fetchUser(id))
   .match(p => p, () => null);
 ```
 
-Hangisi size doğal geliyorsa onu kullanırsınız. Farklı ekip üyeleri farklı stiller tercih edebilir; kütüphane buna izin verir, kısıtlamaz.
+Hangisi size doğal geliyorsa onu kullanırsınız. Farklı ekip üyeleri farklı stiller tercih edebilir. Kütüphane buna izin verir, kısıtlamaz.
 
 ### Exception dünyasından geçiş: Result.try
 
@@ -394,11 +394,11 @@ function getUser(id: number): Result<User> {     // Tip olarak
 }
 ```
 
-Tek import, çift kullanım. TypeScript'in sunduğu bu özellik, API'yi son derece temiz tutar.
+Tek import, çift kullanım. TypeScript'in sunduğu bu özellik, API'yi temiz tutar.
 
 **Sıfır bağımlılık, tam tree-shaking.** `package.json`'da `"sideEffects": false`. Sadece kullandığınız modüller bundle'a girer. ESM-only, Node ≥18, TypeScript ≥5.0.
 
-**`description`, `message` değil.** `AppError`'da bilinçli olarak `.description` kullanılıyor, `.message` değil. Native `Error` sınıfıyla karışmaması için. Tutarlılık detaylardadır.
+**`description`, `message` değil.** `AppError`'da bilinçli olarak `.description` kullanılıyor, `.message` değil. Native `Error` sınıfıyla karışmaması için.
 
 ## Ne zaman hangisi?
 
@@ -468,7 +468,7 @@ tsentials'ı oluştururken motivasyonum tam olarak buydu: *pragmatik fonksiyonel
 
 Bu kütüphane 19 modül, 1079 test ve tutarlı bir tasarım felsefesi içeriyor. Büyük çaplı kurumsal projelerden küçük açık kaynak araçlara kadar her yerde kullanılabilir.
 
-Bir gerçeği de kabul edelim: artık kodun çoğunu geliştiriciler yazmıyor. AI ajanları yazıyor, geliştiriciler kontrol ediyor. Bu yeni paradigmada bir kütüphanenin kalitesi sadece API tasarımıyla değil, **AI tarafından ne kadar doğru kullanılabildiğiyle** de ölçülür. tsentials buna hazır: her modül için detaylı agent skill tanımları, API imzaları, kritik isimlendirme kuralları ve kullanım örnekleri yerleşik olarak dokümante edilmiş durumda. Hangi AI aracını kullanırsanız kullanın (Claude Code, Cursor, Copilot), bu skill'leri besleyerek kütüphaneden tam verim alabilirsiniz. AI'ın `andThen` yerine `then` yazması, `Result.map`'i curried sanması gibi hatalar, doğru context verildiğinde ortadan kalkıyor. Kütüphane sadece insanlar için değil, ajanlar için de okunabilir.
+Artık kodun çoğunu geliştiriciler yazmıyor. AI ajanları yazıyor, geliştiriciler kontrol ediyor. Bu yeni paradigmada bir kütüphanenin kalitesi sadece API tasarımıyla değil, **AI tarafından ne kadar doğru kullanılabildiğiyle** de ölçülür. tsentials buna hazır: her modül için detaylı agent skill tanımları, API imzaları, kritik isimlendirme kuralları ve kullanım örnekleri yerleşik olarak dokümante edilmiş durumda. Hangi AI aracını kullanırsanız kullanın (Claude Code, Cursor, Copilot), bu skill'leri besleyerek kütüphaneden tam verim alabilirsiniz. AI'ın `andThen` yerine `then` yazması, `Result.map`'i curried sanması gibi hatalar, doğru context verildiğinde ortadan kalkıyor. Kütüphane sadece insanlar için değil, ajanlar için de okunabilir.
 
 Kurulum tek komut:
 

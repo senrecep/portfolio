@@ -20,7 +20,7 @@ faq:
 
 Uzun süredir C# ile iş uygulamaları geliştiriyorum. Finans, e-ticaret, sağlık: her alan kendi kurallarıyla birlikte geliyor. "Kullanıcı 18 yaşından büyük olmalı." "Sipariş toplamı minimum eşiği aşmalı." "Kredi başvurusunda bulunan kişi kara listede olmamalı." Bu kurallar basit başlıyor. Birkaç `if` ifadesi burada, bir doğrulama metodu şurada. Ama asla basit kalmıyorlar.
 
-Bu sorunla ilk kez büyük ölçekte karşılaştığımda, düzinelerce servise dağılmış yüzlerce iş kuralının bulunduğu bir projede çalışıyordum. Aynı doğrulama mantığı üç farklı yerde tekrarlanmıştı ve her birinde biraz farklı hata mesajları vardı. Bir servis kullanıcının yaşını `>=18` ile kontrol ederken, diğeri `>17` kullanıyordu. Bir yerdeki hata düzeltiliyordu ama başka bir servisteki kopyası sessizce hata vermeye devam ediyordu. Test yazmak bir kabustu çünkü kurallar, altı seviye iç içe geçmiş kalın metot gövdelerinin içine gömülmüştü.
+Bu sorunla ilk kez büyük ölçekte karşılaştığımda, düzinelerce servise dağılmış yüzlerce iş kuralının bulunduğu bir projede çalışıyordum. Aynı doğrulama mantığı üç farklı yerde tekrarlanmıştı ve her birinde biraz farklı hata mesajları vardı. Bir servis kullanıcının yaşını `>=18` ile kontrol ederken, diğeri `>17` kullanıyordu. Bir yerdeki hata düzeltiliyordu ama başka bir servisteki kopyası sessizce hata vermeye devam ediyordu. Test yazmak bir kâbustu çünkü kurallar, altı seviye iç içe geçmiş kalın metot gövdelerinin içine gömülmüştü.
 
 Bu deneyim beni daha iyi bir yol aramaya itti. Vardığım nokta **Rule Engine Pattern** oldu. Bu pattern, iş kurallarını dağınık koşullar yerine birinci sınıf, birleştirilebilir nesneler olarak ele alıyor. **Result Pattern** ile birleştirildiğinde, C#'ta domain doğrulamasına bakış açımı tamamen dönüştürdü.
 
@@ -244,7 +244,7 @@ Bu yaklaşım hata kodlarını ve mesajlarını merkezileştirir, tekrarı önle
 
 ## Fonksiyonel stil kullanımı
 
-Rule Engine ayrıca ayrı kural sınıfları tanımlamak istemediğiniz durumlar için fonksiyonel bir API de destekliyor. Bu özellikle anlık doğrulamalar veya kuralların tam bir sınıfın gereksiz olacağı kadar basit olduğu durumlar için kullanışlıdır.
+Rule Engine ayrıca ayrı kural sınıfları tanımlamak istemediğiniz durumlar için fonksiyonel bir API de destekliyor. Bu API özellikle anlık doğrulamalarda veya tam bir sınıfı gereksiz kılacak kadar basit kurallarda işe yarar.
 
 **AND kuralları** hepsinin geçmesini gerektirir:
 

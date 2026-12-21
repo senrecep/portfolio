@@ -185,11 +185,11 @@ Büyük projelerde **Orchestrator + subagent'lar** kombinasyonu, vanilla Claude 
 
 ### **Her Etkili CLAUDE.md'nin Kapsadığı Altı Alan**
 
-WHAT/WHY/HOW yapısı bilgilerin _nasıl_ sunulacağını tanımlarken, aşağıdaki altı alan _ne tür_ bilgilerin dahil edilmesi gerektiğini tanımlar. Her ikisini birlikte kullanmak en etkili sonucu verir.
+WHAT/WHY/HOW yapısı bilgilerin _nasıl_ sunulacağını tanımlarken, aşağıdaki altı alan _ne tür_ bilgilerin dâhil edilmesi gerektiğini tanımlar. Her ikisini birlikte kullanmak en etkili sonucu verir.
 
-Deneme yanılma yoluyla fark ettim ki iyi çalışan CLAUDE.md dosyaları ortak bir yapıyı paylaşıyor. Her biri şu altı alanı kapsıyor:
+Deneme yanılmayla şunu fark ettim: iyi çalışan CLAUDE.md dosyaları ortak bir yapı paylaşıyor. Her biri şu altı alanı kapsıyor:
 
-| Alan                     | Dahil Edilecekler                                             |
+| Alan                     | Dâhil Edilecekler                                             |
 | ------------------------ | ------------------------------------------------------------- |
 | **Komutlar**             | Bayraklı çalıştırılabilir komutlar (`npm test --coverage`)    |
 | **Test**                 | Test framework'ü, pattern'ler, kapsam beklentileri            |
@@ -924,7 +924,7 @@ Yeni bir geliştirici için:
 
 ## Bölüm 13: Ekosistemi Genişleten İleri Düzey Araçlar
 
-Şimdiye kadar Claude Code'un temel yapılandırmasını ele aldık. Bu bölümde, ekosistemi genişleten topluluk araçlarını tanıtıyorum, otonom kodlama, kalıcı bellek ve görsel iş akışı tasarımı için:
+Bu bölümdeki topluluk araçları, Claude Code ekosistemini otonom kodlama, kalıcı bellek ve görsel iş akışı tasarımı yönünde genişletiyor:
 
 ### Auto-Claude: Otonom Çok-Agent Framework'ü
 
@@ -974,7 +974,7 @@ Yeni bir geliştirici için:
 -   **MCP Tools**: Harici servis bağlantıları
 -   **Control Flow**: IfElse, Switch, AskUserQuestion
 -   **AI destekli iş akışı geliştirme**: doğal dille iş akışlarını iyileştirin
--   `.claude/agents/` ve `.claude/commands/`'a tek tıkla dışa aktarma
+-   `.claude/agents/` ve `.claude/commands/` dizinlerine tek tıkla dışa aktarma
 -   Çok dil desteği (EN, JP, KR, CN)
 
 **Neden önemli:** Kod yazmadan karmaşık agent iş akışlarını görsel olarak tasarlayabilirsiniz.
@@ -1001,7 +1001,7 @@ En büyük verimlilik kazanımlarından biri topluluk kaynaklarından yararlanma
 
 ### AI Templates (aitmpl.com)
 
-[**aitmpl.com**](https://www.aitmpl.com/): Eksiksiz Claude Code şablon pazaryeri.
+[**aitmpl.com**](https://www.aitmpl.com/): Eksiksiz Claude Code şablon pazar yeri.
 
 | Kategori      | Bulacaklarınız                                              |
 | ------------- | ----------------------------------------------------------- |
@@ -1170,7 +1170,7 @@ Doğru yapılandırıldığında Claude Code, yazılım geliştirme sürecinizi 
 
 Bu yapılandırmayı kendi projelerinize uyarlayın. Her proje farklıdır. Önemli olan pattern'leri anlamak ve ihtiyaçlarınıza göre özelleştirmektir.
 
-_Son bir not: Yukarıdaki tüm araçlar dahil bu makalenin tamamı, taslak oluşturmadan araştırmaya, yazımdan iteratif düzenlemeye kadar tamamen Claude Code CLI kullanılarak yazılmıştır. Araçlarınızı test etmenin en iyi yolu onları her gün kullanmaktır._
+_Son bir not: Yukarıdaki tüm araçlar dâhil bu makalenin tamamı, taslak oluşturmadan araştırmaya, yazımdan iteratif düzenlemeye kadar tamamen Claude Code CLI kullanılarak yazılmıştır. Araçlarınızı test etmenin en iyi yolu onları her gün kullanmaktır._
 
 ## Kaynaklar
 
