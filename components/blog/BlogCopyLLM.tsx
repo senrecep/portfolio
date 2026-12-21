@@ -47,7 +47,7 @@ export function BlogCopyLLM({
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 hover:border-zinc-300 dark:hover:border-zinc-600 text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 text-xs transition-all"
+      className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-muted-foreground transition-colors hover:border-line-strong hover:bg-panel-2 hover:text-foreground"
       title={blogT.copyForLLM}
     >
       {copied ? (

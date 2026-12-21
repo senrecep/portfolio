@@ -209,8 +209,10 @@
       "year": "2022",
       "description": "An AI-powered no-code platform for creating and monetizing mobile mini apps, accessible via link, no download required. Users describe their business and AI generates a production-ready app in under a minute, complete with push notifications, loyalty programs, in-app payments, appointment booking, and 20+ more built-in services. Features its own app store across 16 categories. Led the architecture and development of the microservices infrastructure serving 250,000+ users.",
       "projectUrl": "https://easyapp.ai",
+      "flagship": true,
       "tags": ["AI", "Mobile", "No-Code"],
-      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/c3/c4/a2c3c4dc-9089-8d16-0579-06850a46c631/AppIconProduction-0-0-1x_U007emarketing-0-6-0-85-220.png/230x0w.webp"
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/c3/c4/a2c3c4dc-9089-8d16-0579-06850a46c631/AppIconProduction-0-0-1x_U007emarketing-0-6-0-85-220.png/230x0w.webp",
+      "layer": "ai"
     },
     {
       "title": "aciktir.io",
@@ -225,7 +227,8 @@
         "PostgreSQL",
         "Multi-tenant"
       ],
-      "imageUrl": "/images/project-aciktirio.png"
+      "imageUrl": "/images/project-aciktirio.png",
+      "layer": "ai"
     },
     {
       "title": "QMS - Quality Management System",
@@ -240,7 +243,8 @@
         "BullMQ",
         "Docker"
       ],
-      "imageUrl": "/images/project-qms.svg"
+      "imageUrl": "/images/project-qms.svg",
+      "layer": "products"
     },
     {
       "title": "Portfolio Template",
@@ -249,7 +253,8 @@
       "projectUrl": "https://github.com/senrecep/portfolio",
       "featured": true,
       "tags": ["Next.js", "React", "TypeScript", "i18n", "Open Source"],
-      "imageUrl": "/images/project-portfolio.webp"
+      "imageUrl": "/images/project-portfolio.webp",
+      "layer": "products"
     },
     {
       "title": "CSharpEssentials",
@@ -257,7 +262,8 @@
       "description": "Simplifies C# development by providing essential building blocks, including a framework for implementing common design patterns such as the Result Pattern, Any Pattern, and Maybe Pattern.",
       "projectUrl": "https://github.com/senrecep/CSharpEssentials",
       "tags": ["C#", ".NET", "Design Patterns", "Functional Programming"],
-      "imageUrl": "https://raw.githubusercontent.com/senrecep/CSharpEssentials/refs/heads/main/icon.png"
+      "imageUrl": "https://raw.githubusercontent.com/senrecep/CSharpEssentials/refs/heads/main/icon.png",
+      "layer": "oss"
     },
     {
       "title": "tsentials",
@@ -271,7 +277,8 @@
         "DDD",
         "Open Source"
       ],
-      "imageUrl": "https://raw.githubusercontent.com/senrecep/tsentials/refs/heads/main/assets/logo-128.png"
+      "imageUrl": "https://raw.githubusercontent.com/senrecep/tsentials/refs/heads/main/assets/logo-128.png",
+      "layer": "oss"
     },
     {
       "title": "Aspire Microservice Starter Template",
@@ -279,7 +286,8 @@
       "description": "A production-ready starter template for .NET microservices built with the Aspire Framework. Provides service defaults, health checks, distributed tracing, and container orchestration out of the box, a structured foundation for building observable, cloud-native services.",
       "projectUrl": "https://github.com/senrecep/Aspire",
       "tags": [".NET", "Aspire", "Microservices"],
-      "imageUrl": "https://raw.githubusercontent.com/senrecep/Aspire/refs/heads/main/icon.png"
+      "imageUrl": "https://raw.githubusercontent.com/senrecep/Aspire/refs/heads/main/icon.png",
+      "layer": "platform"
     },
     {
       "title": "Pixfete",
@@ -294,7 +302,8 @@
         "Self-Hosted",
         "Open Source"
       ],
-      "imageUrl": "https://raw.githubusercontent.com/senrecep/pixfete/main/assets/logo.webp"
+      "imageUrl": "https://raw.githubusercontent.com/senrecep/pixfete/main/assets/logo.webp",
+      "layer": "products"
     },
     {
       "title": "Invitra",
@@ -309,7 +318,8 @@
         "Real-time",
         "Open Source"
       ],
-      "imageUrl": "https://raw.githubusercontent.com/senrecep/invitra/main/public/icons/icon-512.png"
+      "imageUrl": "https://raw.githubusercontent.com/senrecep/invitra/main/public/icons/icon-512.png",
+      "layer": "products"
     },
     {
       "title": "Career & Salary Comparison Simulator",
@@ -317,7 +327,8 @@
       "description": "Turkey's most comprehensive salary comparison tool for calculating and comparing net income between SGK employees (4/a) and Bağ-Kur self-employed (4/b). Covers gross/net salary, taxes, premiums, and employer costs with 2026 TES Reform simulation, Young Entrepreneur and Service Export exemptions, and TRY/USD currency support.",
       "projectUrl": "https://salary-sim.senrecep.com/",
       "tags": ["JavaScript", "Finance", "Tax", "SGK", "Bağ-Kur"],
-      "imageUrl": "https://salary-sim.senrecep.com/icon.png"
+      "imageUrl": "https://salary-sim.senrecep.com/icon.png",
+      "layer": "products"
     },
     {
       "title": "yontu",
@@ -325,7 +336,8 @@
       "description": "A Turkish humanizer, TDK spelling and punctuation linter, and style guide for AI agents. It flags AI and translation patterns in Turkish text, checks it against TDK rules, and fits the wording to one of 28 genres. Ships as an agent skill, an offline Python CLI with no dependencies, and a hand-written MCP server over stdio or HTTP. A fidelity gate rejects any rewrite that adds a number, date, name or URL. Plugins cover Claude Code, Codex, Copilot and others, and a yontu-english variant handles English prose. A companion corpus of human and model-written texts, yontu-derlem, calibrates the linter.",
       "projectUrl": "https://github.com/senrecep/yontu",
       "tags": ["Python", "MCP", "Linter", "Agent Skills", "NLP", "Turkish"],
-      "imageUrl": "/images/projects/yontu.svg"
+      "imageUrl": "/images/projects/yontu.svg",
+      "layer": "ai"
     },
     {
       "title": "drover",
@@ -333,7 +345,8 @@
       "description": "A layout and a set of standalone mods for Herdr, the terminal app built for running coding agents. It adds a spaces and agents sidebar that folds into an icon rail, a tab bar with a run button, and switchable side panels for files, review, git, ports, pull requests, data and a Simulator view. Each mod installs on its own, including a Git dialog, a file viewer and editor, and a SQLite browser with a TODO board. Mods call local tools with argument lists and ask for confirmation before any destructive action.",
       "projectUrl": "https://github.com/senrecep/drover",
       "tags": ["JavaScript", "Herdr", "Developer Tools", "Terminal"],
-      "imageUrl": "/images/projects/drover.webp"
+      "imageUrl": "/images/projects/drover.webp",
+      "layer": "oss"
     },
     {
       "title": "Open Developer Wrapped",
@@ -348,7 +361,8 @@
         "GitLab",
         "Bitbucket"
       ],
-      "imageUrl": "/images/projects/open-developer-wrapped.png"
+      "imageUrl": "/images/projects/open-developer-wrapped.png",
+      "layer": "platform"
     },
     {
       "title": "ccpulse",
@@ -356,28 +370,32 @@
       "description": "A fast, configurable status line for Claude Code, written in Go as a single binary with no runtime and no network calls. It shows the active account with a masked email, the model, context window usage, and the 5-hour and weekly limits with a pace indicator that projects when a limit will be reached. It shrinks to fit narrow terminals, caches git status in the background, and reads layout, colors and thresholds from a single JSON file with a schema. Installs through a checksum-verified script or go install.",
       "projectUrl": "https://github.com/senrecep/ccpulse",
       "tags": ["Go", "CLI", "Claude Code", "Developer Tools"],
-      "imageUrl": "/images/projects/ccpulse.webp"
+      "imageUrl": "/images/projects/ccpulse.webp",
+      "layer": "ai"
     },
     {
       "title": "Geolyt",
       "year": "2026",
       "description": "A generative engine optimization (GEO) analysis service. It fetches a submitted URL and scores it across six weighted dimensions: AI citability, brand authority, content quality, technical foundation, structured data and platform optimization. The output is a readiness score from 0 to 100, prioritized findings and a PDF report. It also offers scheduled re-audits, visibility monitoring across several AI engines, server log analysis of AI crawler visits, alerts and OpenTelemetry tracing. Built with Bun, Elysia, PostgreSQL with Drizzle, BullMQ and Next.js 16, with SSRF protection and tsentials for error handling.",
       "tags": ["Bun", "Elysia", "PostgreSQL", "Next.js", "BullMQ", "GEO"],
-      "imageUrl": "/images/projects/geolyt.webp"
+      "imageUrl": "/images/projects/geolyt.webp",
+      "layer": "platform"
     },
     {
       "title": "Pontri",
       "year": "2026",
       "description": "A private, self-hosted, multi-tenant AI hub that exposes a single OAuth 2.1 protected remote MCP endpoint to clients such as Claude, ChatGPT, Claude Code and Codex. The design covers an MCP gateway with a default-deny policy engine and audit log, a connection vault that keeps tokens away from clients, a searchable skills catalog, scoped memory and knowledge, deterministic workflows and background jobs. Planned as a TypeScript monorepo on Postgres with pg-boss, with the architecture recorded in numbered decision records.",
       "tags": ["TypeScript", "MCP", "OAuth 2.1", "Postgres", "Architecture"],
-      "imageUrl": "/images/projects/pontri.svg"
+      "imageUrl": "/images/projects/pontri.svg",
+      "layer": "ai"
     },
     {
       "title": "Voice AI",
       "year": "2026",
       "description": "A voice assistant platform for phone calls, built as a Bun workspace with a server and a Next.js client. The server includes an AudioSocket telephony layer with audio resampling, a session queue, Gemini integration, retrieval over a knowledge base, a PostgreSQL schema with Drizzle, and scheduled background jobs. Integrations cover Google Calendar, SMS through Netgsm, email and an appointment system API. The client uses React Flow for visual flow editing and includes admin and customer management views.",
       "tags": ["Bun", "Gemini", "Telephony", "RAG", "Next.js", "PostgreSQL"],
-      "imageUrl": "/images/projects/voiceai.webp"
+      "imageUrl": "/images/projects/voiceai.webp",
+      "layer": "ai"
     },
     {
       "title": "Single-Server Self-Hosted Platform",
@@ -385,7 +403,8 @@
       "description": "A single server that runs several apps and a mail server with no web port open to the internet. Web traffic arrives through a Cloudflare Tunnel that the server opens outward, admin panels sit behind a one-time code sent by email, and management happens only over Tailscale with keys. Coolify deploys on every push to GitHub and gives each project its own Docker network. Restic sends encrypted nightly backups to R2 and restores a sample every Sunday to verify them. A health script reports to Uptime Kuma and to an external monitor, with alerts delivered through ntfy.",
       "tags": ["Coolify", "Cloudflare Tunnel", "Tailscale", "restic", "DevOps"],
       "imageUrl": "/images/projects/self-hosted-platform.webp",
-      "projectUrl": "/en/blog/after-code-got-cheap"
+      "projectUrl": "/en/blog/after-code-got-cheap",
+      "layer": "platform"
     },
     {
       "title": "Kefken Ahşap",
@@ -400,7 +419,8 @@
         "Python",
         "Client"
       ],
-      "imageUrl": "/images/projects/kefken-ahsap.webp"
+      "imageUrl": "/images/projects/kefken-ahsap.webp",
+      "layer": "products"
     },
     {
       "title": "Sheprd (open source contributions)",
@@ -408,7 +428,8 @@
       "description": "Contributions to Sheprd, a native Rust and GPUI client for the Herdr terminal multiplexer on macOS, Linux and Windows that shows terminal sessions, workspaces, Git worktrees and agent activity. 21 pull requests merged between October and November 2026. They add an Equalize Splits command, new bindable commands, a session list in the Devices picker, review files that stay marked as viewed across restarts, a keep-awake scope setting and a TestFlight page. Fixes cover usage reporting, including no longer reading other apps' data without asking, screen reader labels for sidebar controls, and Windows path and line ending handling for SSH hosts.",
       "projectUrl": "https://github.com/sheprd-labs/sheprd/pulls?q=author:senrecep",
       "tags": ["Rust", "GPUI", "Open Source", "Terminal", "Accessibility"],
-      "imageUrl": "/images/projects/sheprd-contrib.png"
+      "imageUrl": "/images/projects/sheprd-contrib.png",
+      "layer": "oss"
     },
     {
       "title": "GeaStack geatsc (open source contributions)",
@@ -416,57 +437,65 @@
       "description": "Contributions to geatsc, the GeaStack compiler that compiles TypeScript ahead of time to C++ with no JavaScript engine in the output, targeting ESP32 and RP2350 firmware, desktop and mobile apps, and servers. Six pull requests are merged and five more are open. The merged work is mostly runtime performance: geometric growth for repeated string appends, searching dense arrays without copying, draining Maps and Sets from the front, and hoisting typed view lengths out of loops. Open pull requests cover language correctness, such as UTF-16 string comparison, toJSON handling and clear errors for unsupported decorators.",
       "projectUrl": "https://github.com/geastack/compiler/pulls?q=author:senrecep",
       "tags": ["TypeScript", "C++", "Compiler", "Performance", "Open Source"],
-      "imageUrl": "/images/projects/geastack-compiler-contrib.png"
+      "imageUrl": "/images/projects/geastack-compiler-contrib.png",
+      "layer": "oss"
     }
   ],
   "gists": [
     {
       "title": "Claude Code setup: lean and plan-aware",
-      "description": "A setup guide for Claude Code that keeps things lean and fits the plan you are on. It covers a routing skill, working rules, a status line and a per-repo runbook with git hooks. Each add-on is checked for conflicts before you install it, and the changelog tracks every version.",
+      "description": "A runbook you hand to your Claude Code agent. It asks which plan you are on, shows each change as a diff and installs only what you approve: the claude-model-advisor routing skill (also listed here), working rules, LSP plugins, my ccpulse status line and per-repo git hooks. It also covers sandbox and permission defaults, and it records which popular add-ons were left out and why.",
       "projectUrl": "https://gist.github.com/senrecep/35c9b646175631abaf664be39dcc5938",
-      "tags": ["Claude Code", "Agents", "Config", "Git hooks"],
+      "tags": [
+        "Claude Code",
+        "Agents",
+        "Developer tooling",
+        "Git hooks",
+        "Security"
+      ],
       "imageUrl": "/images/gists/claude-code-setup.webp",
       "year": "2026"
     },
     {
       "title": "claude-model-advisor skill",
-      "description": "A Claude skill that helps choose the model and effort level for subagents. The gist includes the skill file, a consultant agent, an Explore agent, a routing rules file and an install guide. The changelog shows how it changed over several versions.",
+      "description": "A Claude Code skill that picks the cheapest model and effort level that can finish each subagent task, counting cost per completed task rather than per call. It adapts to the plan: on Pro opus is the ceiling, and on Max or API a fable consultant agent gives second opinions. The gist includes the skill, the consultant and Explore agents, a routing rules file, an install guide and a versioned changelog. The Claude Code setup gist installs it as its routing skill.",
       "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
-      "tags": ["Claude", "Skill", "Subagents", "Routing"],
+      "tags": ["Claude Code", "Skill", "Subagents", "Model routing"],
       "imageUrl": "/images/gists/claude-model-advisor.webp",
       "year": "2026"
     },
     {
       "title": "Three machines, one tailnet",
-      "description": "A guide to reaching Windows, macOS and Linux machines from each other with Tailscale, Sunshine-based hosts and Moonlight. It shows how to tell a direct connection from a relay, with typical latency for each. It also covers checking the Mac and closing exposed ports.",
+      "description": "A guide to low-latency remote desktop between Windows, macOS and Linux over one Tailscale network, with Apollo, Sunshine and Lumen as hosts and Moonlight as the client. It shows how to tell a direct path from a relay, which GPU encoders can deliver 4:4:4 chroma for sharp text, and which settings suit LAN gaming, remote gaming and coding. It also covers locking down exposed ports and when SSH is the better tool than streaming.",
       "projectUrl": "https://gist.github.com/senrecep/eea579fdb51233dc6e44ad6b5dd5e58b",
       "tags": [
         "Tailscale",
-        "Moonlight",
         "Sunshine",
-        "Networking",
-        "Remote desktop"
+        "Moonlight",
+        "Remote desktop",
+        "Networking"
       ],
       "imageUrl": "/images/gists/three-machines-one-tailnet.webp",
       "year": "2026"
     },
     {
       "title": "Self-hosted mail with Mailu",
-      "description": "A runbook for running Mailu 2024.06 with plain Docker Compose on one server. It covers the env file, firewall rules for Docker, Let's Encrypt renewal, DNS records, nightly restic backups to R2 and scripts for adding domains and users. A setup script asks for your server's values, so nothing is hard-coded.",
+      "description": "A runbook for Mailu 2024.06 on one server with plain Docker Compose. Mail ports are open to the internet, and the web UI sits behind a Cloudflare Tunnel with Access. It covers DOCKER-USER firewall rules, closing an open relay through the Docker gateway, a DNSSEC resolver fix, Let's Encrypt DNS-01 renewal with a deploy hook, DNS records, nightly restic backups to R2 and scripts for adding domains and users. A setup script asks for every server-specific value.",
       "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
       "tags": [
         "Mailu",
         "Docker Compose",
         "Email",
         "Self-hosting",
-        "Cloudflare"
+        "Cloudflare Tunnel",
+        "Security"
       ],
       "imageUrl": "/images/gists/mailu-self-hosted.webp",
       "year": "2026"
     },
     {
       "title": "UUIDv7 in Go, three ways",
-      "description": "Three ways to make a UUIDv7 in Go in one runnable file. The generators are stateless, mutex-monotonic and lock-free. The gist adds race tests and benchmarks, and explains why pooling random bytes mattered most.",
+      "description": "Three ways to make an RFC 9562 UUIDv7 in Go in one runnable file: stateless, mutex-monotonic and lock-free. Concurrency tests run under the race detector and benchmarks come with it. They show that pooling random bytes was the biggest win and that the lock-free version is slower than the mutex under contention.",
       "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
       "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
       "imageUrl": "/images/gists/uuidv7-go.webp",
@@ -474,57 +503,54 @@
     },
     {
       "title": "Connecting your own data to a chatbot",
-      "description": "A Turkish guide to connecting your own data to a chatbot. It explains tool calling, RAG, full-text search and embeddings, and which libraries and models work well. The main rule is that the backend adds the tenant or user ID, never the model.",
+      "description": "A Turkish guide to connecting business data and documents to a chatbot. It covers tool calling, text-to-SQL, RAG, full-text search, embeddings and model fallback, and compares the approaches used in three production projects. The main rule is that the backend adds the tenant or user ID, never the model, and the guide adds audit logging, evals and cost tracking on top of that.",
       "projectUrl": "https://gist.github.com/senrecep/7f91c63ae9069336c303d770a44c00b5",
-      "tags": ["LLM", "RAG", "Tool calling", "Postgres", "Embeddings"],
+      "tags": [
+        "LLM",
+        "Tool calling",
+        "RAG",
+        "Postgres",
+        "Multi-tenant security"
+      ],
       "imageUrl": "/images/gists/chatbot-rag-guide.webp",
       "year": "2026"
     },
     {
       "title": "Web Scraping Services Comparison",
-      "description": "A side by side comparison of Cloudflare Browser Rendering, Firecrawl and Scrapling for web scraping. It covers features, pricing, self-hosting cost, total cost of ownership and a decision matrix. Code examples for each service are included, and a Turkish version sits in the same gist.",
+      "description": "A side by side comparison of Cloudflare Browser Run (formerly Browser Rendering), Firecrawl and Scrapling for crawling and scraping. It covers features, pricing, self-hosting cost on Google Cloud, total cost at three volumes and a decision matrix. Code examples for each service are included, and a Turkish version sits in the same gist.",
       "projectUrl": "https://gist.github.com/senrecep/2aff258a6978347e962b843eff247155",
       "tags": [
         "Web Scraping",
         "Cloudflare",
         "Firecrawl",
         "Scrapling",
-        "Comparison"
+        "Cost Analysis"
       ],
       "imageUrl": "/images/gists/web-scraping-comparison.webp",
       "year": "2026"
     },
     {
       "title": "Claude Code telemetry in Aspire Dashboard",
-      "description": "A one-command script that sends Claude Code telemetry to a local Aspire Dashboard through OpenTelemetry. It installs a container, merges the settings and can undo both. The README lists every setting it writes and the privacy options.",
+      "description": "A script that sends Claude Code's OpenTelemetry logs, metrics and traces to a local Aspire Dashboard, so you can see per-message latency, time to first token, token counts and cost for each session. It starts one localhost-only container, merges the settings into the user settings file and can undo both. You can also give the gist link to Claude Code and it will run the setup itself.",
       "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
-      "tags": ["OpenTelemetry", "Aspire", "Docker", "Claude Code", "Bash"],
+      "tags": [
+        "OpenTelemetry",
+        "Observability",
+        "Aspire",
+        "Docker",
+        "Claude Code",
+        "Bash"
+      ],
       "imageUrl": "/images/gists/claude-otel-aspire.webp",
       "year": "2026"
     },
     {
       "title": "ui-library-picker Claude Code skill",
-      "description": "A Claude Code skill that picks proven UI libraries instead of hand-rolled components. It has separate guides for web React, React Native and plain HTML. Each one starts by reading the project and then suggests tools that fit.",
+      "description": "A Claude Code skill that chooses a proven library for UI with real behaviour (toasts, drawers, menus, command palettes, long lists) instead of a hand-rolled component, then restyles it to the project's design tokens. It checks what is already installed first and has separate guides for web React, React Native (Expo or bare, with native-code checks) and plain HTML.",
       "projectUrl": "https://gist.github.com/senrecep/0f83c96aac1700f4bc861a0ddb7d9969",
       "tags": ["Claude Code", "Skill", "React", "React Native", "UI"],
       "imageUrl": "/images/gists/ui-library-picker.webp",
       "year": "2026"
-    },
-    {
-      "title": "pi coding agent setup",
-      "description": "A shell script that installs a set of pi coding agent extensions, moved over from a Claude Code setup. The comments say what each package replaces and why it was picked. Three packages that failed the vetting are listed with reasons.",
-      "projectUrl": "https://gist.github.com/senrecep/87fa8452231b02f793adb364a8224006",
-      "tags": ["pi", "Coding agent", "npm", "Bash"],
-      "imageUrl": "/images/gists/pi-agent-setup.webp",
-      "year": "2026"
-    },
-    {
-      "title": "Veo JSON Architect",
-      "description": "A system prompt that turns a short video idea into a JSON array of Veo clip blueprints. Each object describes characters, global style and the clip itself. It repeats the scene state in every clip so continuity holds across separate generations. The gist also has the JSON structure and an n8n workflow.",
-      "projectUrl": "https://gist.github.com/senrecep/a38cc50b28b436f81a497b4d3c9d74fe",
-      "tags": ["Veo", "System Prompt", "JSON", "n8n", "Video AI"],
-      "imageUrl": "/images/gists/veo-json-architect.webp",
-      "year": "2025"
     }
   ],
   "blogPosts": [

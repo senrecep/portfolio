@@ -10,12 +10,23 @@ type ConsentValue = "accepted" | "declined";
 interface CookieBannerProps {
   gtmId?: string;
   clarityId?: string;
+  lang: string;
+  labels: {
+    message: string;
+    accept: string;
+    decline: string;
+    privacyPolicy: string;
+  };
 }
 
-export function CookieBanner({ gtmId, clarityId }: CookieBannerProps) {
+export function CookieBanner({
+  gtmId,
+  clarityId,
+  lang,
+  labels,
+}: CookieBannerProps) {
   const [consent, setConsent] = useState<ConsentValue | null>(null);
   const [show, setShow] = useState(false);
-  const [lang, setLang] = useState("en");
 
   useEffect(() => {
     const stored = localStorage.getItem(CONSENT_KEY) as ConsentValue | null;
@@ -24,10 +35,6 @@ export function CookieBanner({ gtmId, clarityId }: CookieBannerProps) {
     } else {
       setShow(true);
     }
-    const pathLang = window.location.pathname.split("/")[1];
-    if (pathLang && pathLang.length === 2) {
-      setLang(pathLang);
-    }
   }, []);
 
   // Initialize GTM dataLayer before the script loads
@@ -35,7 +42,7 @@ export function CookieBanner({ gtmId, clarityId }: CookieBannerProps) {
     if (consent === "accepted" && gtmId) {
       const w = window as typeof window & { dataLayer: unknown[] };
       w.dataLayer = w.dataLayer || [];
-      w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     }
   }, [consent, gtmId]);
 
@@ -71,36 +78,38 @@ export function CookieBanner({ gtmId, clarityId }: CookieBannerProps) {
       )}
 
       {show && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 p-4 pb-6">
-          <div className="glass-bold border border-white/10 dark:border-white/5 rounded-2xl max-w-2xl mx-auto px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-lg">
-            <p className="text-sm text-foreground/80 flex-1">
-              This site uses cookies for analytics (Google Analytics, Microsoft
-              Clarity).{" "}
+        <section
+          aria-label={labels.privacyPolicy}
+          className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4"
+        >
+          <div className="mx-auto flex max-w-2xl flex-col items-start gap-3 rounded-lg border border-line-strong bg-panel px-4 py-3 shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)] sm:flex-row sm:items-center sm:gap-4">
+            <p className="flex-1 text-sm text-muted-foreground">
+              {labels.message}{" "}
               <Link
                 href={`/${lang}/privacy`}
-                className="text-primary hover:underline whitespace-nowrap"
+                className="whitespace-nowrap text-foreground underline hover:text-primary"
               >
-                Privacy Policy
+                {labels.privacyPolicy}
               </Link>
             </p>
-            <div className="flex gap-2 shrink-0">
+            <div className="flex shrink-0 gap-2">
               <button
                 type="button"
                 onClick={decline}
-                className="text-sm px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground transition-colors"
+                className="h-8 rounded-md border border-line-strong px-3 text-[13px] text-foreground transition-colors hover:bg-panel-2"
               >
-                Decline
+                {labels.decline}
               </button>
               <button
                 type="button"
                 onClick={accept}
-                className="text-sm px-4 py-1.5 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-medium"
+                className="h-8 rounded-md bg-accent px-4 text-[13px] font-semibold text-accent-foreground transition-colors hover:bg-accent/90"
               >
-                Accept
+                {labels.accept}
               </button>
             </div>
           </div>
-        </div>
+        </section>
       )}
     </>
   );

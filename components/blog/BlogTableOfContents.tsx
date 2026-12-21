@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { TocItem } from "@/lib/toc";
+import { cn } from "@/lib/utils";
 
 interface BlogTableOfContentsProps {
   items: TocItem[];
@@ -24,7 +25,7 @@ export function BlogTableOfContents({
         if (visible) setActiveId(visible.target.id);
       },
       {
-        rootMargin: "-80px 0px -70% 0px",
+        rootMargin: "-112px 0px -70% 0px",
         threshold: 0,
       },
     );
@@ -36,32 +37,36 @@ export function BlogTableOfContents({
   if (items.length < 3) return null;
 
   return (
-    <nav
-      aria-label="Table of contents"
-      className="mb-10 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 p-5"
-    >
-      <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-3">
-        {title}
-      </p>
+    <nav aria-label={title} className="text-sm">
+      <p className="label-mono mb-3">{title}</p>
       {/* biome-ignore lint/a11y/noRedundantRoles: role="list" needed for VoiceOver/Safari when list-style:none is applied */}
-      {/* biome-ignore lint/a11y/useSemanticElements: same reason - restores list semantics stripped by list-none */}
-      <ol role="list" className="space-y-1.5 list-none m-0 p-0">
-        {items.map((item) => (
-          <li key={item.id} className="m-0">
-            <a
-              href={`#${item.id}`}
-              aria-current={activeId === item.id ? "true" : undefined}
-              className={`text-sm transition-colors no-underline flex items-start gap-2 ${
-                activeId === item.id
-                  ? "text-primary"
-                  : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white"
-              }`}
-            >
-              <span className="shrink-0 w-1 h-1 rounded-full bg-zinc-300 dark:bg-zinc-600 mt-2" />
-              {item.text}
-            </a>
-          </li>
-        ))}
+      <ol role="list" className="m-0 list-none space-y-0.5 p-0">
+        {items.map((item) => {
+          const active = activeId === item.id;
+          return (
+            <li key={item.id} className="m-0">
+              <a
+                href={`#${item.id}`}
+                aria-current={active ? "true" : undefined}
+                className={cn(
+                  "flex items-start gap-2.5 rounded-md py-1.5 leading-snug no-underline transition-colors",
+                  active
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "mt-[0.45em] size-1.5 shrink-0 rounded-full transition-colors",
+                    active ? "bg-accent" : "bg-line-strong",
+                  )}
+                />
+                {item.text}
+              </a>
+            </li>
+          );
+        })}
       </ol>
     </nav>
   );

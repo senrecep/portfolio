@@ -1,10 +1,9 @@
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight, Rss } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { resolveCanonicalBlogUrl } from "@/lib/blog";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { getBlogPost, resolveCanonicalBlogUrl } from "@/lib/blog";
 import { formatDate, languageCodes } from "@/lib/i18n/config";
 import { getProfile } from "@/lib/i18n/server-content-loader";
 import { translations } from "@/lib/i18n/translations";
@@ -12,6 +11,9 @@ import { translations } from "@/lib/i18n/translations";
 interface PageProps {
   params: Promise<{ lang: string }>;
 }
+
+const titleLink =
+  "rounded-sm transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-primary";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -65,109 +67,140 @@ export default async function BlogPage({ params }: PageProps) {
   const t = translations[lang];
   const posts = profile.blogPosts ?? [];
 
-  return (
-    <div className="flex flex-col min-h-screen">
-      <Header
-        profile={profile}
-        translations={{ downloadCV: t.actions.downloadCV }}
-        language={lang}
-      />
-      <main className="container mx-auto px-4 py-12 flex-1">
-        <Link
-          href={`/${lang}`}
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-8 transition-colors"
-        >
-          &larr; Home
-        </Link>
-        <div className="mb-10">
-          <h1 className="text-4xl font-bold tracking-tight mb-3">
-            {t.sections.blog.title}
-          </h1>
-          {t.sections.blog.description && (
-            <p className="text-muted-foreground text-lg">
-              {t.sections.blog.description}
-            </p>
-          )}
-        </div>
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: profile.personalInfo.name,
+        item: `${siteUrl}/${lang}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t.sections.blog.title,
+        item: `${siteUrl}/${lang}/blog`,
+      },
+    ],
+  };
 
-        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post, index) => {
+  return (
+    <main className="container flex-1 pb-24 pt-8 md:pt-12">
+      <div className="mx-auto max-w-[66rem]">
+        <Breadcrumbs
+          label={t.ui.breadcrumb}
+          items={[
+            { label: t.ui.backHome, href: `/${lang}` },
+            { label: t.ui.nav.writing },
+          ]}
+        />
+        <header className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b border-line pb-8 md:pb-10">
+          <div className="max-w-2xl">
+            <h1 className="text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+              {t.sections.blog.title}
+            </h1>
+            {t.sections.blog.description && (
+              <p className="mt-4 text-lg text-muted-foreground">
+                {t.sections.blog.description}
+              </p>
+            )}
+          </div>
+          <a
+            href="/feed.xml"
+            className="inline-flex h-8 items-center gap-2 rounded-md border border-line px-3 font-mono text-xs text-muted-foreground transition-colors hover:border-line-strong hover:text-foreground"
+          >
+            <Rss className="size-3.5" aria-hidden="true" />
+            {t.ui.rss}
+          </a>
+        </header>
+
+        <ol className="divide-y divide-line">
+          {posts.map((post) => {
             const internalUrl = post.slug
               ? resolveCanonicalBlogUrl(post.slug, lang)
               : null;
-            const href = internalUrl ?? post.blogUrl ?? null;
+            const meta = post.slug ? getBlogPost(post.slug, lang) : null;
+            const tags = meta?.keywords?.slice(0, 3) ?? [];
 
             return (
-              <article
-                key={index}
-                className="group rounded-xl border border-border bg-card overflow-hidden shadow-glass-sm hover:shadow-glass transition-shadow duration-300"
-              >
-                {post.imageUrl && (
-                  <div className="relative w-full h-48 overflow-hidden">
-                    <Image
-                      src={post.imageUrl}
-                      alt={post.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                  </div>
-                )}
-                <div className="p-6">
-                  <time className="text-sm text-muted-foreground">
-                    {formatDate(post.date, lang)}
-                  </time>
-                  <h2 className="mt-2 text-xl font-semibold leading-tight mb-2 group-hover:text-primary transition-colors">
-                    {internalUrl ? (
-                      <Link href={internalUrl}>{post.title}</Link>
-                    ) : post.blogUrl ? (
-                      <a
-                        href={post.blogUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {post.title}
-                      </a>
-                    ) : (
-                      post.title
+              <li key={post.slug || post.title} className="reveal">
+                <article className="group relative grid gap-x-10 gap-y-3 py-8 md:grid-cols-[8.5rem_minmax(0,1fr)_12rem] md:py-10">
+                  <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground md:flex-col md:items-start md:gap-1.5 md:pt-1.5">
+                    <time dateTime={post.date} className="text-foreground/80">
+                      {formatDate(post.date, lang)}
+                    </time>
+                    {meta?.readingTime && (
+                      <span className="tabular-nums">
+                        {meta.readingTime} {t.sections.blog.minRead}
+                      </span>
                     )}
-                  </h2>
-                  <p className="text-muted-foreground text-sm line-clamp-3 mb-4">
-                    {post.description}
-                  </p>
-                  {href && (
-                    <div className="flex items-center">
+                  </div>
+
+                  <div className="min-w-0">
+                    <h2 className="text-xl font-semibold leading-snug tracking-[-0.02em] md:text-2xl">
                       {internalUrl ? (
-                        <Link
-                          href={internalUrl}
-                          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-                        >
-                          {t.sections.blog.readMore}
+                        <Link href={internalUrl} className={titleLink}>
+                          {post.title}
                         </Link>
-                      ) : (
+                      ) : post.blogUrl ? (
                         <a
                           href={post.blogUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                          className={titleLink}
                         >
-                          {t.sections.blog.readMore}
-                          <ExternalLink className="h-3.5 w-3.5" />
+                          {post.title}
+                          <ArrowUpRight
+                            className="ml-1 inline size-4 align-baseline text-muted-foreground"
+                            aria-hidden="true"
+                          />
                         </a>
+                      ) : (
+                        post.title
                       )}
+                    </h2>
+                    <p className="mt-2.5 line-clamp-3 max-w-[62ch] leading-relaxed text-muted-foreground">
+                      {post.description}
+                    </p>
+                    {tags.length > 0 && (
+                      <ul className="mt-4 flex flex-wrap gap-1.5">
+                        {tags.map((tag) => (
+                          <li
+                            key={tag}
+                            className="rounded border border-line px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  {post.imageUrl && (
+                    <div className="relative hidden aspect-[7/4] overflow-hidden rounded-md border border-line bg-panel md:block md:self-start">
+                      <Image
+                        src={post.imageUrl}
+                        alt=""
+                        fill
+                        sizes="192px"
+                        className="object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+                      />
                     </div>
                   )}
-                </div>
-              </article>
+                </article>
+              </li>
             );
           })}
-        </div>
-      </main>
-      <Footer
-        profile={profile}
-        lang={lang}
-        translations={{ allRightsReserved: t.footer.allRightsReserved }}
+        </ol>
+      </div>
+
+      {/* Security: static build-time JSON escaped by JSON.stringify, no user input */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-    </div>
+    </main>
   );
 }

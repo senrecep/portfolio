@@ -5,30 +5,24 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-medium ring-offset-background transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default:
-          "bg-accent text-accent-foreground hover:bg-accent/90 hover:shadow-glow-sm hover:-translate-y-0.5",
+        default: "bg-accent text-accent-foreground hover:bg-accent/90",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "glass-subtle border-accent/20 hover:bg-accent/10 hover:text-foreground hover:-translate-y-0.5",
-        secondary:
-          "glass-subtle text-foreground hover:bg-accent/10 hover:-translate-y-0.5",
-        ghost: "hover:bg-accent/10 hover:text-foreground",
-        link: "text-accent underline-offset-4 hover:underline",
-        glass:
-          "glass-subtle hover:bg-accent/10 text-foreground hover:-translate-y-0.5",
-        "glass-primary":
-          "bg-accent/90 backdrop-blur-sm text-accent-foreground hover:bg-accent/80 hover:shadow-glow-sm hover:-translate-y-0.5",
+          "border border-line-strong text-foreground hover:bg-panel-2 hover:border-foreground/40",
+        secondary: "bg-panel-2 text-foreground hover:bg-panel-2/80",
+        ghost: "text-muted-foreground hover:bg-panel-2 hover:text-foreground",
+        link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-10 px-5 py-2",
-        sm: "h-9 rounded-lg px-4",
-        lg: "h-12 rounded-xl px-8",
-        icon: "h-10 w-10",
+        default: "h-10 px-4",
+        sm: "h-8 px-3 text-[13px]",
+        lg: "h-12 px-6 text-[15px]",
+        icon: "h-8 w-8",
       },
     },
     defaultVariants: {

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
 import { Blog } from "@/components/sections/Blog";
 import { Certificates } from "@/components/sections/Certificates";
+import { Gists } from "@/components/sections/Gists";
+import { Hero } from "@/components/sections/Hero";
+import { PostsTicker } from "@/components/sections/PostsTicker";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -55,14 +56,7 @@ export default async function Home({ params }: PageProps) {
   const t = translations[lang];
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
-  const hasBlogPosts = profile.blogPosts && profile.blogPosts.length > 0;
-  const hasProjects = profile.projects && profile.projects.length > 0;
-  const hasSkills =
-    profile.skills &&
-    Array.isArray(profile.skills) &&
-    profile.skills.length > 0;
-  const hasCertificates =
-    profile.certificates && profile.certificates.length > 0;
+  const posts = profile.blogPosts ?? [];
 
   return (
     <>
@@ -72,72 +66,29 @@ export default async function Home({ params }: PageProps) {
         siteName={metadata.openGraph?.siteName || metadata.title || "Portfolio"}
         lang={lang}
       />
-      <div className="flex flex-col min-h-screen">
-        <Header
-          profile={profile}
-          translations={{
-            downloadCV: t.actions.downloadCV,
-          }}
-          language={lang}
-        />
-        <main className="container mx-auto px-4 py-8">
-          {hasProjects && profile.projects && (
-            <Projects
-              projects={profile.projects}
-              translations={{
-                title: t.sections.projects.title,
-                tags: t.sections.projects.tags,
-                viewProject: t.sections.projects.viewProject,
-              }}
-            />
-          )}
-          {profile.gists && profile.gists.length > 0 && (
-            <Projects
-              projects={profile.gists}
-              translations={{
-                title: t.sections.gists.title,
-                tags: t.sections.projects.tags,
-                viewProject: t.sections.gists.viewGist,
-              }}
-            />
-          )}
-          {hasBlogPosts && (
-            <Blog
-              profile={profile}
-              lang={lang}
-              translations={{
-                title: t.sections.blog.title,
-                description: t.sections.blog.description || "",
-                readMore: t.sections.blog.readMore,
-              }}
-            />
-          )}
-          {hasCertificates && profile.certificates && (
-            <Certificates
-              certificates={profile.certificates}
-              translations={{
-                title: t.sections.certificates.title,
-                viewCredential: t.sections.certificates.viewCredential,
-              }}
-            />
-          )}
-          {hasSkills && profile.skills && (
-            <Skills
-              skills={profile.skills}
-              translations={{
-                title: t.sections.about.skills,
-              }}
-            />
-          )}
-        </main>
-        <Footer
-          profile={profile}
+      <main>
+        <Hero lang={lang} profile={profile} ui={t.ui} />
+        <PostsTicker posts={posts} lang={lang} title={t.ui.latestPosts} />
+        <Projects projects={profile.projects ?? []} ui={t.ui} />
+        <Blog
+          posts={posts}
           lang={lang}
+          title={t.ui.nav.writing}
+          viewAll={t.ui.viewAll}
+        />
+        <Gists gists={profile.gists ?? []} title={t.sections.gists.title} />
+        <Skills
+          skills={profile.skills ?? []}
+          translations={{ title: t.sections.about.skills }}
+        />
+        <Certificates
+          certificates={profile.certificates ?? []}
           translations={{
-            allRightsReserved: t.footer.allRightsReserved,
+            title: t.sections.certificates.title,
+            viewCredential: t.sections.certificates.viewCredential,
           }}
         />
-      </div>
+      </main>
     </>
   );
 }

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { languageCodes } from "@/lib/i18n/config";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { getLocaleByLanguage, languageCodes } from "@/lib/i18n/config";
 import { getProfile } from "@/lib/i18n/server-content-loader";
 import { translations } from "@/lib/i18n/translations";
 
@@ -72,7 +70,7 @@ export default async function PrivacyPage({ params }: PageProps) {
   const profile = await getProfile(lang);
   const t = translations[lang];
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  const lastUpdated = "March 2026";
+  const lastUpdated = "2026-03";
 
   return (
     <>
@@ -81,29 +79,34 @@ export default async function PrivacyPage({ params }: PageProps) {
         siteUrl={siteUrl}
         lang={lang}
       />
-      <div className="flex flex-col min-h-screen">
-        <Header
-          profile={profile}
-          translations={{
-            downloadCV: t.actions.downloadCV,
-          }}
-          language={lang}
-        />
-        <main className="container mx-auto px-4 py-8 flex-1 max-w-3xl">
-          <Link
-            href={`/${lang}`}
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6"
-          >
-            ← {profile.personalInfo.name}
-          </Link>
-          <h1 className="text-3xl font-bold mb-2">Privacy Policy</h1>
-          <p className="text-sm text-muted-foreground mb-8">
-            Last updated: {lastUpdated}
+      <main className="container flex-1 pb-24 pt-8 md:pt-12">
+        <div className="mx-auto max-w-[46rem]">
+          <Breadcrumbs
+            label={t.ui.breadcrumb}
+            items={[
+              { label: t.ui.backHome, href: `/${lang}` },
+              { label: t.ui.privacyPolicy },
+            ]}
+          />
+          <h1 className="mt-6 text-[clamp(2.25rem,1.5rem+3vw,3.5rem)] font-semibold leading-[1] tracking-[-0.04em]">
+            {t.ui.privacyPolicy}
+          </h1>
+          <p className="mt-4 font-mono text-xs text-muted-foreground">
+            {t.ui.updated}{" "}
+            <time dateTime={lastUpdated} className="text-foreground">
+              {new Intl.DateTimeFormat(getLocaleByLanguage(lang), {
+                month: "long",
+                year: "numeric",
+              }).format(new Date(`${lastUpdated}-01T12:00:00`))}
+            </time>
           </p>
 
-          <div className="prose prose-neutral dark:prose-invert max-w-none space-y-6">
+          <div
+            lang="en"
+            className="prose prose-system mt-10 max-w-none border-t border-line pt-2"
+          >
             <section>
-              <h2 className="text-xl font-semibold mb-3">1. Introduction</h2>
+              <h2>1. Introduction</h2>
               <p>
                 This privacy policy explains how {profile.personalInfo.name}{" "}
                 (&quot;I&quot;, &quot;me&quot;, or &quot;my&quot;) collects,
@@ -113,15 +116,13 @@ export default async function PrivacyPage({ params }: PageProps) {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold mb-3">
-                2. Information I Collect
-              </h2>
+              <h2>2. Information I Collect</h2>
               <p>
                 This website does not collect any personally identifiable
                 information directly. However, the following third-party
                 services may collect data:
               </p>
-              <ul className="list-disc list-inside mt-2 space-y-1">
+              <ul>
                 <li>
                   <strong>Google Analytics / Google Tag Manager:</strong>{" "}
                   Collects anonymized usage data (page views, session duration,
@@ -136,7 +137,7 @@ export default async function PrivacyPage({ params }: PageProps) {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold mb-3">3. Cookies</h2>
+              <h2>3. Cookies</h2>
               <p>
                 Third-party analytics services listed above may set cookies.
                 These cookies are used solely for analytics purposes and do not
@@ -146,7 +147,7 @@ export default async function PrivacyPage({ params }: PageProps) {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold mb-3">4. Data Sharing</h2>
+              <h2>4. Data Sharing</h2>
               <p>
                 I do not sell, trade, or transfer your personal data to third
                 parties. Analytics data collected by Google and Microsoft is
@@ -155,7 +156,7 @@ export default async function PrivacyPage({ params }: PageProps) {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold mb-3">5. External Links</h2>
+              <h2>5. External Links</h2>
               <p>
                 This website contains links to external sites (GitHub, LinkedIn,
                 Medium, etc.). I am not responsible for the privacy practices of
@@ -164,28 +165,21 @@ export default async function PrivacyPage({ params }: PageProps) {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold mb-3">6. Contact</h2>
+              <h2>6. Contact</h2>
               <p>
                 If you have questions about this privacy policy, you can reach
                 me at:{" "}
                 <a
                   href={`mailto:${profile.personalInfo.email}`}
-                  className="text-primary hover:underline"
+                  className="font-medium"
                 >
                   {profile.personalInfo.email}
                 </a>
               </p>
             </section>
           </div>
-        </main>
-        <Footer
-          profile={profile}
-          lang={lang}
-          translations={{
-            allRightsReserved: t.footer.allRightsReserved,
-          }}
-        />
-      </div>
+        </div>
+      </main>
     </>
   );
 }

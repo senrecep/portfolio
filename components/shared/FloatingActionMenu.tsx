@@ -48,7 +48,7 @@ export function FloatingActionMenu({
           </div>
           {/* Tooltip */}
           <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
-            <div className="glass-card px-3 py-2 rounded-lg text-sm font-medium">
+            <div className="border border-line-strong bg-panel px-3 py-2 rounded-md text-sm font-medium">
               {translations.sendEmail}
             </div>
           </div>
@@ -78,7 +78,7 @@ export function FloatingActionMenu({
           </div>
           {/* Tooltip */}
           <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
-            <div className="glass-card px-3 py-2 rounded-lg text-sm font-medium">
+            <div className="border border-line-strong bg-panel px-3 py-2 rounded-md text-sm font-medium">
               {translations.sendWhatsApp}
             </div>
           </div>
@@ -110,7 +110,7 @@ export function FloatingActionMenu({
             </div>
             {/* Tooltip */}
             <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
-              <div className="glass-card px-3 py-2 rounded-lg text-sm font-medium">
+              <div className="border border-line-strong bg-panel px-3 py-2 rounded-md text-sm font-medium">
                 {translations.sendEmail}
               </div>
             </div>
@@ -140,7 +140,7 @@ export function FloatingActionMenu({
             </div>
             {/* Tooltip */}
             <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
-              <div className="glass-card px-3 py-2 rounded-lg text-sm font-medium">
+              <div className="border border-line-strong bg-panel px-3 py-2 rounded-md text-sm font-medium">
                 {translations.sendWhatsApp}
               </div>
             </div>

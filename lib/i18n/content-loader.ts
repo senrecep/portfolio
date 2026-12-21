@@ -1,5 +1,14 @@
 import { type Translations, translations } from "./translations";
 
+export type ProjectLayer = "ai" | "platform" | "oss" | "products";
+
+export const projectLayers: readonly ProjectLayer[] = [
+  "ai",
+  "platform",
+  "oss",
+  "products",
+];
+
 export interface Project {
   title: string;
   description: string;
@@ -8,6 +17,8 @@ export interface Project {
   imageUrl?: string;
   year?: string;
   featured?: boolean;
+  flagship?: boolean;
+  layer?: ProjectLayer;
 }
 
 export interface BlogPost {

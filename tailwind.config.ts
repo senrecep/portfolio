@@ -2,6 +2,8 @@ import typography from "@tailwindcss/typography";
 import type { Config } from "tailwindcss";
 import animate from "tailwindcss-animate";
 
+const token = (name: string): string => `hsl(var(--${name}) / <alpha-value>)`;
+
 const config = {
   darkMode: ["class"],
   content: [
@@ -11,19 +13,12 @@ const config = {
     "./src/**/*.{ts,tsx}",
   ],
   prefix: "",
-  // Optimize for smaller CSS bundle
-  safelist: [
-    // Only include essential dynamic classes
-    "animate-spin",
-    "animate-pulse",
-    "animate-bounce",
-  ],
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: { DEFAULT: "1.25rem", md: "2rem" },
       screens: {
-        "2xl": "1400px",
+        "2xl": "1440px",
       },
     },
     extend: {
@@ -33,11 +28,8 @@ const config = {
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
-          "BlinkMacSystemFont",
           "Segoe UI",
           "Roboto",
-          "Helvetica Neue",
-          "Arial",
           "Noto Sans",
           "sans-serif",
         ],
@@ -45,46 +37,47 @@ const config = {
           "var(--font-geist-mono)",
           "ui-monospace",
           "SFMono-Regular",
-          "Monaco",
+          "Menlo",
           "Consolas",
-          "Liberation Mono",
-          "Courier New",
           "monospace",
         ],
       },
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+        border: token("border"),
+        input: token("input"),
+        ring: token("ring"),
+        background: token("background"),
+        foreground: token("foreground"),
+        panel: { DEFAULT: token("panel"), 2: token("panel-2") },
+        line: { DEFAULT: token("line"), strong: token("line-strong") },
+        dim: token("dim"),
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: token("primary"),
+          foreground: token("primary-foreground"),
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          DEFAULT: token("secondary"),
+          foreground: token("secondary-foreground"),
         },
         destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
+          DEFAULT: token("destructive"),
+          foreground: token("destructive-foreground"),
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
+          DEFAULT: token("muted"),
+          foreground: token("muted-foreground"),
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: token("accent"),
+          foreground: token("accent-foreground"),
         },
         popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
+          DEFAULT: token("popover"),
+          foreground: token("popover-foreground"),
         },
         card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
+          DEFAULT: token("card"),
+          foreground: token("card-foreground"),
         },
       },
       borderRadius: {
@@ -92,57 +85,36 @@ const config = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
         xl: "calc(var(--radius) + 4px)",
-        "2xl": "calc(var(--radius) + 8px)",
       },
-      backdropBlur: {
-        xs: "2px",
-        subtle: "var(--glass-blur-subtle)",
-        glass: "var(--glass-blur-default)",
-        bold: "var(--glass-blur-bold)",
+      letterSpacing: {
+        display: "-0.04em",
       },
-      boxShadow: {
-        glass: "var(--glass-shadow)",
-        "glass-sm": "0 4px 16px rgba(0, 0, 0, 0.06)",
-        "glass-lg": "0 12px 40px rgba(0, 0, 0, 0.12)",
-        "glass-dark-sm": "0 4px 16px rgba(0, 0, 0, 0.3)",
-        "glass-dark-lg": "0 12px 40px rgba(0, 0, 0, 0.5)",
-        glow: "0 0 20px hsl(var(--accent) / 0.3), 0 0 40px hsl(var(--accent) / 0.2)",
-        "glow-sm": "0 0 10px hsl(var(--accent) / 0.2)",
-      },
-      transitionDuration: {
-        fast: "var(--transition-fast)",
-        DEFAULT: "var(--transition-default)",
-        slow: "var(--transition-slow)",
+      transitionTimingFunction: {
+        "out-expo": "var(--ease-out-expo)",
       },
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
+        // Entrance for decoration only (never the LCP headline).
+        fade: { from: { opacity: "0" } },
+        pop: {
+          from: { opacity: "0", transform: "translateY(5px) scale(0.94)" },
         },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
+        beat: {
+          "0%, 80%, 100%": { transform: "scale(1)", opacity: "1" },
+          "88%": { transform: "scale(1.9)", opacity: "0.6" },
         },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
+        ring: {
+          "0%": { opacity: "0.7", transform: "scale(1)" },
+          "100%": { opacity: "0", transform: "scale(1.18, 1.5)" },
         },
-        "pulse-glow": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(var(--primary) / 0.3)" },
-          "50%": { boxShadow: "0 0 30px hsl(var(--primary) / 0.5)" },
-        },
-        "gradient-shift": {
-          "0%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
-          "100%": { backgroundPosition: "0% 50%" },
-        },
+        ticker: { to: { transform: "translateX(-50%)" } },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        float: "float 6s ease-in-out infinite",
-        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
-        "gradient-shift": "gradient-shift 8s ease infinite",
+        fade: "fade 0.7s var(--ease-out-expo) both",
+        pop: "pop 0.45s var(--ease-pop) both",
+        beat: "beat 2.8s ease-in-out infinite",
+        ring: "ring 3.2s ease-out infinite",
+        ticker: "ticker 38s linear infinite",
+        blink: "blink 2s ease-in-out infinite",
       },
     },
   },

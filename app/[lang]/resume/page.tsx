@@ -1,6 +1,6 @@
+import { ArrowUpRight, FileText } from "lucide-react";
 import type { Metadata } from "next";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { CVDownloadButton } from "@/components/shared/CVDownloadButton";
 import { languageCodes } from "@/lib/i18n/config";
 import { getProfile } from "@/lib/i18n/server-content-loader";
@@ -89,72 +89,185 @@ export default async function ResumePage({ params }: PageProps) {
 
   if (!cvUrl) {
     return (
-      <div className="flex flex-col min-h-screen">
-        <Header
-          profile={profile}
-          translations={{
-            downloadCV: t.actions.downloadCV,
-          }}
-          language={lang}
-        />
-        <main className="container mx-auto px-4 py-8 flex-1 flex items-center justify-center">
-          <p>Resume not found.</p>
-        </main>
-        <Footer
-          profile={profile}
-          lang={lang}
-          translations={{
-            allRightsReserved: t.footer.allRightsReserved,
-          }}
-        />
-      </div>
+      <main className="container flex flex-1 items-center justify-center py-24">
+        <p className="text-muted-foreground">{t.ui.resumeNotFound}</p>
+      </main>
     );
   }
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const { name, position, company, about } = profile.personalInfo;
+  const fileName = profile.personalInfo.cv?.fileName || "cv.pdf";
+  const skillGroups = (profile.skills ?? []).map((group) =>
+    typeof group === "string"
+      ? { name: group, items: "" }
+      : {
+          name: group.name,
+          items: group.items
+            .slice(0, 6)
+            .map((item) => item.name)
+            .join(", "),
+        },
+  );
+  const counts = [
+    { label: t.ui.summary.projects, value: profile.projects?.length ?? 0 },
+    { label: t.ui.summary.gists, value: profile.gists?.length ?? 0 },
+    { label: t.ui.summary.posts, value: profile.blogPosts?.length ?? 0 },
+    {
+      label: t.ui.summary.certificates,
+      value: profile.certificates?.length ?? 0,
+    },
+  ].filter((c) => c.value > 0);
 
   return (
     <>
-      <ResumeJsonLd
-        name={profile.personalInfo.name}
-        siteUrl={siteUrl}
-        lang={lang}
-      />
-      <div className="flex flex-col min-h-screen">
-        <Header
-          profile={profile}
-          translations={{
-            downloadCV: t.actions.downloadCV,
-          }}
-          language={lang}
-        />
-        <main className="container mx-auto px-4 py-8 flex-1 flex flex-col gap-6">
-          <div className="flex justify-between items-center">
-            <h1 className="text-3xl font-bold">{t.sections.about.resume}</h1>
+      <ResumeJsonLd name={name} siteUrl={siteUrl} lang={lang} />
+      <main className="container flex-1 pb-24 pt-8 md:pt-12">
+        <div className="mx-auto max-w-[72rem]">
+          <Breadcrumbs
+            label={t.ui.breadcrumb}
+            items={[
+              { label: t.ui.backHome, href: `/${lang}` },
+              { label: t.sections.about.resume },
+            ]}
+          />
+          <header className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-b border-line pb-8 md:pb-10">
+            <div>
+              <h1 className="text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+                {t.sections.about.resume}
+              </h1>
+              <p className="mt-4 text-lg text-muted-foreground">
+                <span className="text-foreground">{name}</span> · {position},{" "}
+                {company}
+              </p>
+            </div>
             <CVDownloadButton
               url={cvUrl}
-              fileName={profile.personalInfo.cv?.fileName || "cv.pdf"}
+              fileName={fileName}
               label={t.actions.downloadPDF}
               language={lang}
+              className="h-11 border-transparent bg-accent px-5 text-accent-foreground hover:border-transparent hover:bg-accent/90"
             />
-          </div>
+          </header>
 
-          <div className="flex-1 w-full border rounded-lg overflow-hidden bg-muted/20 min-h-[600px] shadow-sm">
-            <iframe
-              src={cvUrl}
-              className="w-full h-full min-h-[800px]"
-              title="Resume PDF"
-            />
+          <div className="mt-10 grid gap-10 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-12">
+            <section aria-labelledby="resume-summary" className="min-w-0">
+              <h2
+                id="resume-summary"
+                className="text-xl font-semibold tracking-[-0.02em]"
+              >
+                {t.ui.atAGlance}
+              </h2>
+              <dl className="mt-5 divide-y divide-line border-y border-line text-[15px]">
+                <div className="py-4">
+                  <dt className="label-mono">{t.ui.summary.role}</dt>
+                  <dd className="mt-1.5">
+                    {position} · {company}
+                  </dd>
+                </div>
+                <div className="py-4">
+                  <dt className="label-mono">{t.ui.focus}</dt>
+                  <dd className="mt-1.5 leading-relaxed text-foreground/85">
+                    {about}
+                  </dd>
+                </div>
+                {skillGroups.length > 0 && (
+                  <div className="py-4">
+                    <dt className="label-mono">{t.sections.about.skills}</dt>
+                    <dd className="mt-1.5">
+                      <ul className="space-y-2.5">
+                        {skillGroups.map((group) => (
+                          <li key={group.name} className="leading-snug">
+                            <span className="font-medium">{group.name}</span>
+                            {group.items && (
+                              <span className="block text-sm text-muted-foreground">
+                                {group.items}
+                              </span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                )}
+                {(profile.certificates?.length ?? 0) > 0 && (
+                  <div className="py-4">
+                    <dt className="label-mono">
+                      {t.sections.certificates.title}
+                    </dt>
+                    <dd className="mt-1.5">
+                      <ul className="space-y-2">
+                        {profile.certificates?.map((cert) => (
+                          <li key={cert.title} className="leading-snug">
+                            {cert.title}
+                            <span className="block text-sm text-muted-foreground">
+                              {cert.issuer}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                )}
+                {counts.length > 0 && (
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-3 py-4">
+                    {counts.map((c) => (
+                      <div key={c.label}>
+                        <dt className="label-mono">{c.label}</dt>
+                        <dd className="mt-1 font-mono text-lg tabular-nums">
+                          {c.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </dl>
+            </section>
+
+            <section
+              aria-label={t.sections.about.resume}
+              className="min-w-0 self-start overflow-hidden rounded-lg border border-line bg-panel lg:sticky lg:top-20"
+            >
+              <div className="flex h-11 items-center justify-between gap-4 border-b border-line pl-4 pr-1.5">
+                <span className="flex min-w-0 items-center gap-2 font-mono text-xs text-muted-foreground">
+                  <FileText className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{fileName}</span>
+                </span>
+                <a
+                  href={cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-panel-2 hover:text-foreground"
+                >
+                  {t.ui.openPdf}
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              </div>
+              {/* Mobile browsers render PDFs in iframes poorly (blank on Android), so phones get the link only. */}
+              <iframe
+                src={cvUrl}
+                title={`${name} — ${t.sections.about.resume}`}
+                loading="lazy"
+                className="hidden h-[min(82vh,1100px)] min-h-[640px] w-full bg-white md:block"
+              />
+              <div className="flex flex-col items-start gap-4 p-5 md:hidden">
+                <p className="text-sm text-muted-foreground">
+                  {name} · {position}
+                </p>
+                <a
+                  href={cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-line-strong px-4 text-sm font-medium transition-colors hover:bg-panel-2"
+                >
+                  <FileText className="size-4" aria-hidden="true" />
+                  {t.ui.openPdf}
+                </a>
+              </div>
+            </section>
           </div>
-        </main>
-        <Footer
-          profile={profile}
-          lang={lang}
-          translations={{
-            allRightsReserved: t.footer.allRightsReserved,
-          }}
-        />
-      </div>
+        </div>
+      </main>
     </>
   );
 }

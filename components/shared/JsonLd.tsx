@@ -1,5 +1,7 @@
+import { projectAnchor } from "@/components/system-map/layers";
 import { getAllBlogSlugs } from "@/lib/blog";
 import type { Profile } from "@/lib/i18n/content-loader";
+import { translations } from "@/lib/i18n/translations";
 
 interface JsonLdProps {
   profile: Profile;
@@ -215,6 +217,42 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
         }
       : null;
 
+  const absolute = (url: string): string =>
+    url.startsWith("http") ? url : `${siteUrl}${url}`;
+
+  const projectListSchema =
+    projects && projects.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          "@id": `${langUrl}#work`,
+          name: (translations[lang] ?? translations.en).ui.nav.work,
+          itemListElement: projects.map((project, index) => {
+            const isRepo = project.projectUrl?.includes("github.com") ?? false;
+            const url = project.projectUrl
+              ? absolute(project.projectUrl)
+              : `${langUrl}#${projectAnchor(project.title)}`;
+            return {
+              "@type": "ListItem",
+              position: index + 1,
+              item: {
+                "@type": isRepo ? "SoftwareSourceCode" : "CreativeWork",
+                name: project.title,
+                description: project.description,
+                url,
+                ...(isRepo ? { codeRepository: url } : {}),
+                ...(project.year ? { dateCreated: project.year } : {}),
+                ...(project.imageUrl
+                  ? { image: absolute(project.imageUrl) }
+                  : {}),
+                keywords: project.tags.join(", "),
+                author: { "@id": personId },
+              },
+            };
+          }),
+        }
+      : null;
+
   const schemas = [
     personSchema,
     profilePageSchema,
@@ -222,13 +260,14 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
     faqSchema,
     ...(softwareAppSchema ? [softwareAppSchema] : []),
     ...(blogListSchema ? [blogListSchema] : []),
+    ...(projectListSchema ? [projectListSchema] : []),
   ];
 
   return (
     <>
-      {schemas.map((schema) => (
+      {schemas.map((schema, index) => (
         <script
-          key={schema["@type"]}
+          key={`${schema["@type"]}-${index}`}
           type="application/ld+json"
           // Safe: content from static build-time JSON, escaped by JSON.stringify
           dangerouslySetInnerHTML={{

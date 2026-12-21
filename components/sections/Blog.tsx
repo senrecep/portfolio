@@ -1,58 +1,70 @@
-import { BlogPostCard } from "@/components/BlogPostCard";
-import { resolveCanonicalBlogUrl } from "@/lib/blog";
-import type { Profile } from "@/lib/i18n/content-loader";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { formatPostDate, postHref } from "@/components/sections/PostsTicker";
+import type { BlogPost } from "@/lib/i18n/content-loader";
 
 interface BlogProps {
-  profile: Profile;
+  posts: BlogPost[];
   lang: string;
-  translations: {
-    title: string;
-    description: string;
-    readMore: string;
-  };
+  title: string;
+  viewAll: string;
 }
 
-export function Blog({ profile, lang, translations: t }: BlogProps) {
-  // If there are no blog posts, don't render anything
-  if (!profile.blogPosts?.length) {
-    return null;
-  }
+export function Blog({ posts, lang, title, viewAll }: BlogProps) {
+  if (posts.length === 0) return null;
 
   return (
-    <section id="blog" className="container space-y-8 py-12 md:py-16 lg:py-24">
-      <div className="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
-        <h2 className="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl text-gradient">
-          {t.title}
+    <section
+      id="writing"
+      aria-labelledby="writing-title"
+      className="reveal container py-16 md:py-24"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-b border-line pb-6">
+        <h2
+          id="writing-title"
+          className="text-[2rem] font-semibold leading-tight tracking-display md:text-5xl"
+        >
+          {title}
         </h2>
-        <p className="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7">
-          {t.description}
-        </p>
+        <Link
+          href={`/${lang}/blog`}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+        >
+          {viewAll}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
-
-      <div
-        className={`mx-auto grid justify-center gap-6 ${
-          profile.blogPosts.length === 1
-            ? "max-w-[24rem] grid-cols-1"
-            : profile.blogPosts.length === 2
-              ? "grid-cols-1 sm:grid-cols-2 max-w-[48rem]"
-              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-[64rem]"
-        }`}
-      >
-        {profile.blogPosts.map((post, index) => (
-          <BlogPostCard
-            key={index}
-            post={post}
-            index={index}
-            lang={lang}
-            internalUrl={
-              post.slug ? resolveCanonicalBlogUrl(post.slug, lang) : null
-            }
-            translations={{
-              readMore: t.readMore,
-            }}
-          />
+      <ol className="divide-y divide-line">
+        {posts.map((post) => (
+          <li key={post.title}>
+            <article className="group relative grid grid-cols-1 gap-x-6 gap-y-1 py-6 sm:grid-cols-[7rem_minmax(0,1fr)]">
+              <time
+                dateTime={post.date}
+                className="font-mono text-xs tabular-nums text-dim sm:pt-1.5"
+              >
+                {formatPostDate(post.date, lang)}
+              </time>
+              <div className="min-w-0">
+                <h3 className="text-lg font-semibold leading-snug tracking-tight md:text-xl">
+                  <a
+                    href={postHref(post, lang)}
+                    {...(!post.slug && {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    })}
+                    className="after:absolute after:inset-0 group-hover:text-primary"
+                  >
+                    {post.title}
+                  </a>
+                </h3>
+                <p className="mt-2 line-clamp-2 max-w-[68ch] text-[15px] leading-relaxed text-muted-foreground">
+                  {post.description}
+                </p>
+              </div>
+            </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

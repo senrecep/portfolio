@@ -1,7 +1,6 @@
 "use client";
 
 import { ThemeProvider as NextThemesProvider } from "next-themes";
-import ErrorBoundary from "@/components/shared/ErrorBoundary";
 
 interface ClientProvidersProps {
   children: React.ReactNode;
@@ -9,16 +8,14 @@ interface ClientProvidersProps {
 
 export function ClientProviders({ children }: ClientProvidersProps) {
   return (
-    <ErrorBoundary>
-      <NextThemesProvider
-        attribute="class"
-        defaultTheme="system"
-        enableSystem
-        disableTransitionOnChange={false}
-        storageKey="theme"
-      >
-        {children}
-      </NextThemesProvider>
-    </ErrorBoundary>
+    <NextThemesProvider
+      attribute="class"
+      defaultTheme="dark"
+      enableSystem
+      disableTransitionOnChange
+      storageKey="theme"
+    >
+      {children}
+    </NextThemesProvider>
   );
 }

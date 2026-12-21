@@ -3,7 +3,6 @@
 import { FileDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackCVDownload } from "@/lib/analytics";
-import { cn } from "@/lib/utils";
 
 interface CVDownloadButtonProps {
   url: string;
@@ -47,20 +46,15 @@ export function CVDownloadButton({
   };
 
   return (
-    <Button
-      asChild
-      className={cn("hover:translate-y-0", className)}
-      variant="glass"
-    >
+    <Button asChild className={className} variant="outline">
       <a
         href={url}
         download={fileName}
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleDownload}
-        className="group"
       >
-        <FileDown className="mr-2 h-4 w-4 group-hover:animate-bounce" />
+        <FileDown className="h-4 w-4" aria-hidden="true" />
         {label}
       </a>
     </Button>

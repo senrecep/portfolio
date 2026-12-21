@@ -208,9 +208,11 @@
       "title": "Easyapp",
       "description": "モバイルミニアプリの作成・収益化のためのAI搭載ノーコードプラットフォーム, リンクでアクセス可能、ダウンロード不要。ユーザーはビジネスを説明するだけで、AIが1分以内にプッシュ通知・ポイントプログラム・アプリ内決済・予約など20以上のサービスを備えた本番対応アプリを生成します。16カテゴリの独自アプリストアを保有。250,000人以上が利用するマイクロサービス基盤のアーキテクチャと開発をリードしました。",
       "projectUrl": "https://easyapp.ai",
+      "flagship": true,
       "tags": ["AI", "モバイル", "No-Code"],
       "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/c3/c4/a2c3c4dc-9089-8d16-0579-06850a46c631/AppIconProduction-0-0-1x_U007emarketing-0-6-0-85-220.png/230x0w.webp",
-      "year": "2022"
+      "year": "2022",
+      "layer": "ai"
     },
     {
       "title": "aciktir.io",
@@ -225,7 +227,8 @@
         "PostgreSQL",
         "マルチテナント"
       ],
-      "imageUrl": "/images/project-aciktirio.png"
+      "imageUrl": "/images/project-aciktirio.png",
+      "layer": "ai"
     },
     {
       "title": "QMS - 品質管理システム",
@@ -240,7 +243,8 @@
         "Docker"
       ],
       "imageUrl": "/images/project-qms.svg",
-      "year": "2024"
+      "year": "2024",
+      "layer": "products"
     },
     {
       "title": "CSharpEssentials",
@@ -248,7 +252,8 @@
       "projectUrl": "https://github.com/senrecep/CSharpEssentials",
       "tags": ["C#", ".NET", "Design Patterns", "関数型プログラミング"],
       "imageUrl": "https://raw.githubusercontent.com/senrecep/CSharpEssentials/refs/heads/main/icon.png",
-      "year": "2023"
+      "year": "2023",
+      "layer": "oss"
     },
     {
       "title": "tsentials",
@@ -262,7 +267,8 @@
         "オープンソース"
       ],
       "imageUrl": "https://raw.githubusercontent.com/senrecep/tsentials/refs/heads/main/assets/logo-128.png",
-      "year": "2025"
+      "year": "2025",
+      "layer": "oss"
     },
     {
       "title": "Aspire Microservice Starter Template",
@@ -270,7 +276,8 @@
       "projectUrl": "https://github.com/senrecep/Aspire",
       "tags": [".NET", "Aspire", "Microservices"],
       "imageUrl": "https://raw.githubusercontent.com/senrecep/Aspire/refs/heads/main/icon.png",
-      "year": "2024"
+      "year": "2024",
+      "layer": "platform"
     },
     {
       "title": "Pixfete",
@@ -285,7 +292,8 @@
         "セルフホスト",
         "オープンソース"
       ],
-      "imageUrl": "https://raw.githubusercontent.com/senrecep/pixfete/main/assets/logo.webp"
+      "imageUrl": "https://raw.githubusercontent.com/senrecep/pixfete/main/assets/logo.webp",
+      "layer": "products"
     },
     {
       "title": "Invitra",
@@ -300,7 +308,8 @@
         "リアルタイム",
         "オープンソース"
       ],
-      "imageUrl": "https://raw.githubusercontent.com/senrecep/invitra/main/public/icons/icon-512.png"
+      "imageUrl": "https://raw.githubusercontent.com/senrecep/invitra/main/public/icons/icon-512.png",
+      "layer": "products"
     },
     {
       "title": "Career & Salary Comparison Simulator",
@@ -308,7 +317,8 @@
       "projectUrl": "https://salary-sim.senrecep.com/",
       "tags": ["JavaScript", "ファイナンス", "税金", "SGK", "Bağ-Kur"],
       "imageUrl": "https://salary-sim.senrecep.com/icon.png",
-      "year": "2025"
+      "year": "2025",
+      "layer": "products"
     },
     {
       "title": "ポートフォリオテンプレート",
@@ -317,7 +327,8 @@
       "featured": true,
       "tags": ["Next.js", "React", "TypeScript", "i18n", "オープンソース"],
       "imageUrl": "/images/project-portfolio.webp",
-      "year": "2025"
+      "year": "2025",
+      "layer": "products"
     },
     {
       "title": "yontu",
@@ -325,7 +336,8 @@
       "projectUrl": "https://github.com/senrecep/yontu",
       "tags": ["Python", "MCP", "Linter", "Agent Skills", "NLP", "Turkish"],
       "imageUrl": "/images/projects/yontu.svg",
-      "year": "2026"
+      "year": "2026",
+      "layer": "ai"
     },
     {
       "title": "drover",
@@ -333,7 +345,8 @@
       "projectUrl": "https://github.com/senrecep/drover",
       "tags": ["JavaScript", "Herdr", "Developer Tools", "Terminal"],
       "imageUrl": "/images/projects/drover.webp",
-      "year": "2026"
+      "year": "2026",
+      "layer": "oss"
     },
     {
       "title": "Open Developer Wrapped",
@@ -348,7 +361,8 @@
         "Bitbucket"
       ],
       "imageUrl": "/images/projects/open-developer-wrapped.png",
-      "year": "2026"
+      "year": "2026",
+      "layer": "platform"
     },
     {
       "title": "ccpulse",
@@ -356,28 +370,32 @@
       "projectUrl": "https://github.com/senrecep/ccpulse",
       "tags": ["Go", "CLI", "Claude Code", "Developer Tools"],
       "imageUrl": "/images/projects/ccpulse.webp",
-      "year": "2026"
+      "year": "2026",
+      "layer": "ai"
     },
     {
       "title": "Geolyt",
       "description": "生成エンジン最適化(GEO)の分析サービスです。送信されたURLを取得し、AIによる引用されやすさ、ブランド権威性、コンテンツ品質、技術基盤、構造化データ、プラットフォーム最適化の6つの重み付けされた観点でスコアを付けます。出力は0から100の準備度スコア、優先順位付きの指摘事項、PDFレポートです。定期的な再監査、複数のAIエンジンにまたがる可視性のモニタリング、AIクローラーの訪問を調べるサーバーログ分析、アラート、OpenTelemetryトレースも備えています。Bun、Elysia、DrizzleによるPostgreSQL、BullMQ、Next.js 16で構築し、SSRF対策とエラー処理用のtsentialsを使っています。",
       "tags": ["Bun", "Elysia", "PostgreSQL", "Next.js", "BullMQ", "GEO"],
       "imageUrl": "/images/projects/geolyt.webp",
-      "year": "2026"
+      "year": "2026",
+      "layer": "platform"
     },
     {
       "title": "Pontri",
       "description": "Claude、ChatGPT、Claude Code、Codexなどのクライアントに対して、OAuth 2.1で保護されたリモートMCPエンドポイントを1つだけ公開する、プライベートでセルフホスト型のマルチテナントAIハブです。設計には、デフォルト拒否のポリシーエンジンと監査ログを備えたMCPゲートウェイ、トークンをクライアントから遠ざける接続ボールト、検索できるスキルカタログ、スコープ付きのメモリとナレッジ、決定論的なワークフロー、バックグラウンドジョブが含まれます。Postgres上のTypeScriptモノレポとpg-bossで構築する計画で、アーキテクチャは番号付きの決定記録に残しています。",
       "tags": ["TypeScript", "MCP", "OAuth 2.1", "Postgres", "Architecture"],
       "imageUrl": "/images/projects/pontri.svg",
-      "year": "2026"
+      "year": "2026",
+      "layer": "ai"
     },
     {
       "title": "Voice AI",
       "description": "電話通話向けの音声アシスタントプラットフォームで、サーバーとNext.jsクライアントを持つBunワークスペースとして構築しています。サーバーには、音声リサンプリング付きのAudioSocketテレフォニー層、セッションキュー、Gemini連携、ナレッジベースに対する検索、Drizzleを使ったPostgreSQLスキーマ、定期バックグラウンドジョブが含まれます。連携先はGoogle Calendar、NetgsmによるSMS、メール、予約システムAPIです。クライアントはビジュアルなフロー編集にReact Flowを使い、管理画面と顧客管理画面を備えています。",
       "tags": ["Bun", "Gemini", "Telephony", "RAG", "Next.js", "PostgreSQL"],
       "imageUrl": "/images/projects/voiceai.webp",
-      "year": "2026"
+      "year": "2026",
+      "layer": "ai"
     },
     {
       "title": "シングルサーバー自己ホスト基盤",
@@ -385,7 +403,8 @@
       "tags": ["Coolify", "Cloudflare Tunnel", "Tailscale", "restic", "DevOps"],
       "imageUrl": "/images/projects/self-hosted-platform.webp",
       "year": "2026",
-      "projectUrl": "/en/blog/after-code-got-cheap"
+      "projectUrl": "/en/blog/after-code-got-cheap",
+      "layer": "platform"
     },
     {
       "title": "Kefken Ahşap",
@@ -400,7 +419,8 @@
         "Client"
       ],
       "imageUrl": "/images/projects/kefken-ahsap.webp",
-      "year": "2025"
+      "year": "2025",
+      "layer": "products"
     },
     {
       "title": "Sheprd(オープンソースへの貢献)",
@@ -408,7 +428,8 @@
       "projectUrl": "https://github.com/sheprd-labs/sheprd/pulls?q=author:senrecep",
       "tags": ["Rust", "GPUI", "Open Source", "Terminal", "Accessibility"],
       "imageUrl": "/images/projects/sheprd-contrib.png",
-      "year": "2026"
+      "year": "2026",
+      "layer": "oss"
     },
     {
       "title": "GeaStack geatsc(オープンソースへの貢献)",
@@ -416,57 +437,65 @@
       "projectUrl": "https://github.com/geastack/compiler/pulls?q=author:senrecep",
       "tags": ["TypeScript", "C++", "Compiler", "Performance", "Open Source"],
       "imageUrl": "/images/projects/geastack-compiler-contrib.png",
-      "year": "2026"
+      "year": "2026",
+      "layer": "oss"
     }
   ],
   "gists": [
     {
       "title": "Claude Code のセットアップ：軽量でプラン対応",
-      "description": "Claude Code を軽量に保ち、契約中のプランに合わせるためのセットアップガイドです。ルーティング用 skill、作業ルール、ステータスライン、git hooks 付きのリポジトリ別 runbook を扱います。各アドオンは導入前に競合を確認し、changelog で全バージョンを追跡します。",
+      "description": "Claude Code エージェントに渡して使う runbook です。契約中のプランを確認し、各変更を diff で示したうえで、承認したものだけを導入します。対象は claude-model-advisor ルーティング skill（ここにも掲載）、作業ルール、LSP プラグイン、自作の ccpulse ステータスライン、リポジトリ別の git hooks です。sandbox と権限のデフォルト設定も扱い、人気のアドオンのうち見送ったものとその理由も記録しています。",
       "projectUrl": "https://gist.github.com/senrecep/35c9b646175631abaf664be39dcc5938",
-      "tags": ["Claude Code", "Agents", "Config", "Git hooks"],
+      "tags": [
+        "Claude Code",
+        "Agents",
+        "Developer tooling",
+        "Git hooks",
+        "Security"
+      ],
       "imageUrl": "/images/gists/claude-code-setup.webp",
       "year": "2026"
     },
     {
       "title": "claude-model-advisor skill",
-      "description": "サブエージェントのモデルと effort レベルの選択を支援する Claude skill です。skill ファイル、consultant エージェント、Explore エージェント、ルーティングルールファイル、導入ガイドを含みます。changelog で複数バージョンの変遷を確認できます。",
+      "description": "各サブエージェントのタスクを完了できる最も安いモデルと effort レベルを選ぶ Claude Code skill です。コストは呼び出し単位ではなく、完了したタスク単位で数えます。プランに合わせて動作が変わり、Pro では opus が上限、Max や API では fable で動く consultant エージェントがセカンドオピニオンを出します。skill、consultant と Explore の各エージェント、ルーティングルールファイル、導入ガイド、バージョン付き changelog を含みます。Claude Code セットアップの gist はこれをルーティング skill として導入します。",
       "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
-      "tags": ["Claude", "Skill", "Subagents", "Routing"],
+      "tags": ["Claude Code", "Skill", "Subagents", "Model routing"],
       "imageUrl": "/images/gists/claude-model-advisor.webp",
       "year": "2026"
     },
     {
       "title": "3台のマシン、1つの tailnet",
-      "description": "Tailscale、Sunshine ベースのホスト、Moonlight を使い、Windows、macOS、Linux のマシン同士で接続するガイドです。直接接続とリレーの見分け方を、それぞれの一般的なレイテンシとともに示します。Mac の確認と公開ポートの閉鎖も扱います。",
+      "description": "Windows、macOS、Linux 間を 1 つの Tailscale ネットワークで結ぶ低遅延リモートデスクトップのガイドです。ホストに Apollo、Sunshine、Lumen、クライアントに Moonlight を使います。直接経路とリレーの見分け方、文字をくっきり表示する 4:4:4 クロマを出せる GPU エンコーダー、LAN でのゲーム、リモートでのゲーム、コーディングそれぞれに合う設定を示します。公開ポートの塞ぎ方や、ストリーミングより SSH が適している場面も扱います。",
       "projectUrl": "https://gist.github.com/senrecep/eea579fdb51233dc6e44ad6b5dd5e58b",
       "tags": [
         "Tailscale",
-        "Moonlight",
         "Sunshine",
-        "Networking",
-        "Remote desktop"
+        "Moonlight",
+        "Remote desktop",
+        "Networking"
       ],
       "imageUrl": "/images/gists/three-machines-one-tailnet.webp",
       "year": "2026"
     },
     {
       "title": "Mailu でセルフホストのメール",
-      "description": "Mailu 2024.06 を素の Docker Compose で1台のサーバーに動かすためのランブック。env ファイル、Docker 向けファイアウォール設定、Let's Encrypt の更新、DNS レコード、R2 への restic 夜間バックアップ、ドメインとユーザーを追加するスクリプトを扱う。セットアップスクリプトがサーバー固有の値を尋ねるので、コードに固定値はない。",
+      "description": "1 台のサーバーで素の Docker Compose を使い Mailu 2024.06 を運用する runbook です。メールのポートはインターネットに公開し、Web UI は Access 付きの Cloudflare Tunnel の背後に置きます。DOCKER-USER のファイアウォールルール、Docker ゲートウェイ経由のオープンリレーの塞ぎ方、DNSSEC リゾルバーの修正、deploy hook 付きの Let's Encrypt DNS-01 更新、DNS レコード、R2 への restic 夜間バックアップ、ドメインとユーザーを追加するスクリプトを扱います。セットアップスクリプトがサーバー固有の値をすべて尋ねます。",
       "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
       "tags": [
         "Mailu",
         "Docker Compose",
         "Email",
         "Self-hosting",
-        "Cloudflare"
+        "Cloudflare Tunnel",
+        "Security"
       ],
       "imageUrl": "/images/gists/mailu-self-hosted.webp",
       "year": "2026"
     },
     {
       "title": "Go の UUIDv7、3つの実装",
-      "description": "Go で UUIDv7 を生成する3つの方法を、1つの実行可能ファイルにまとめました。ジェネレーターはステートレス、mutex によるモノトニック、ロックフリーの3種類です。race テストとベンチマークも付け、乱数バイトのプーリングが最も効いた理由を説明します。",
+      "description": "Go で RFC 9562 の UUIDv7 を生成する 3 つの方法を、1 つの実行可能なファイルにまとめたものです。ステートレス、mutex による単調増加、lock-free の 3 種類です。並行性テストは race detector の下で実行され、ベンチマークも付いています。最大の改善はランダムバイトのプール化で、競合が多い状況では lock-free 版が mutex より遅いことがわかります。",
       "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
       "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
       "imageUrl": "/images/gists/uuidv7-go.webp",
@@ -474,57 +503,54 @@
     },
     {
       "title": "自分のデータをチャットボットにつなぐ",
-      "description": "自分のデータをチャットボットにつなぐためのトルコ語ガイドです。tool calling、RAG、全文検索、embeddings、相性の良いライブラリとモデルを説明します。基本ルールは、テナントやユーザー ID を付けるのはモデルではなくバックエンドだという点です。",
+      "description": "業務データやドキュメントをチャットボットにつなぐためのトルコ語ガイドです。tool calling、text-to-SQL、RAG、全文検索、embedding、モデルの fallback を扱い、3 つの本番プロジェクトで使ったアプローチを比較します。基本ルールは、tenant やユーザーの ID を付けるのはモデルではなく常にバックエンドだということで、その上に監査ログ、eval、コスト追跡を加えています。",
       "projectUrl": "https://gist.github.com/senrecep/7f91c63ae9069336c303d770a44c00b5",
-      "tags": ["LLM", "RAG", "Tool calling", "Postgres", "Embeddings"],
+      "tags": [
+        "LLM",
+        "Tool calling",
+        "RAG",
+        "Postgres",
+        "Multi-tenant security"
+      ],
       "imageUrl": "/images/gists/chatbot-rag-guide.webp",
       "year": "2026"
     },
     {
       "title": "Web スクレイピングサービス比較",
-      "description": "Web スクレイピング向けに Cloudflare Browser Rendering、Firecrawl、Scrapling を並べて比較します。機能、料金、セルフホストのコスト、総所有コスト、判断マトリクスを扱います。各サービスのコード例付きで、トルコ語版も同じ gist にあります。",
+      "description": "クローリングとスクレイピング向けに Cloudflare Browser Run（旧 Browser Rendering）、Firecrawl、Scrapling を並べて比較したものです。機能、料金、Google Cloud でのセルフホスティング費用、3 つの規模での総コスト、意思決定マトリクスを扱います。各サービスのコード例付きで、同じ gist にトルコ語版もあります。",
       "projectUrl": "https://gist.github.com/senrecep/2aff258a6978347e962b843eff247155",
       "tags": [
         "Web Scraping",
         "Cloudflare",
         "Firecrawl",
         "Scrapling",
-        "Comparison"
+        "Cost Analysis"
       ],
       "imageUrl": "/images/gists/web-scraping-comparison.webp",
       "year": "2026"
     },
     {
       "title": "Aspire Dashboard で見る Claude Code テレメトリ",
-      "description": "Claude Code のテレメトリを OpenTelemetry 経由でローカルの Aspire Dashboard に送る、ワンコマンドのスクリプトです。コンテナを導入して設定をマージし、どちらも元に戻せます。README には書き込む全設定とプライバシーオプションを載せています。",
+      "description": "Claude Code の OpenTelemetry のログ、メトリクス、トレースをローカルの Aspire Dashboard に送るスクリプトです。セッションごとに、メッセージ単位のレイテンシ、最初のトークンまでの時間、トークン数、コストを確認できます。localhost 限定のコンテナを 1 つ起動し、設定をユーザー設定ファイルにマージし、どちらも元に戻せます。gist のリンクを Claude Code に渡せば、セットアップを自分で実行してくれます。",
       "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
-      "tags": ["OpenTelemetry", "Aspire", "Docker", "Claude Code", "Bash"],
+      "tags": [
+        "OpenTelemetry",
+        "Observability",
+        "Aspire",
+        "Docker",
+        "Claude Code",
+        "Bash"
+      ],
       "imageUrl": "/images/gists/claude-otel-aspire.webp",
       "year": "2026"
     },
     {
       "title": "ui-library-picker Claude Code skill",
-      "description": "自作コンポーネントではなく実績のある UI ライブラリを選ぶ Claude Code skill です。Web 向け React、React Native、素の HTML それぞれに専用ガイドがあります。どのガイドもまずプロジェクトを読み取り、そのうえで合うツールを提案します。",
+      "description": "実際の振る舞いを持つ UI（トースト、ドロワー、メニュー、コマンドパレット、長いリスト）に、手書きのコンポーネントではなく実績のあるライブラリを選び、プロジェクトの design tokens に合わせてスタイルを整える Claude Code skill です。まず導入済みのものを確認し、Web の React、React Native（Expo または bare、ネイティブコードの確認付き）、素の HTML 向けにそれぞれ別のガイドがあります。",
       "projectUrl": "https://gist.github.com/senrecep/0f83c96aac1700f4bc861a0ddb7d9969",
       "tags": ["Claude Code", "Skill", "React", "React Native", "UI"],
       "imageUrl": "/images/gists/ui-library-picker.webp",
       "year": "2026"
-    },
-    {
-      "title": "pi coding agent のセットアップ",
-      "description": "Claude Code の環境から移した pi coding agent の拡張機能一式をインストールするシェルスクリプトです。コメントに、各パッケージが何を置き換えるか、なぜ選んだかを書いています。審査に通らなかった3つのパッケージも理由付きで載せています。",
-      "projectUrl": "https://gist.github.com/senrecep/87fa8452231b02f793adb364a8224006",
-      "tags": ["pi", "Coding agent", "npm", "Bash"],
-      "imageUrl": "/images/gists/pi-agent-setup.webp",
-      "year": "2026"
-    },
-    {
-      "title": "Veo JSON Architect",
-      "description": "短い動画のアイデアを Veo クリップ設計図の JSON 配列に変えるシステムプロンプトです。各オブジェクトがキャラクター、全体スタイル、クリップ自体を記述します。別々の生成でも連続性を保てるよう、全クリップにシーンの状態を繰り返し書きます。gist には JSON 構造と n8n ワークフローも含まれます。",
-      "projectUrl": "https://gist.github.com/senrecep/a38cc50b28b436f81a497b4d3c9d74fe",
-      "tags": ["Veo", "System Prompt", "JSON", "n8n", "Video AI"],
-      "imageUrl": "/images/gists/veo-json-architect.webp",
-      "year": "2025"
     }
   ],
   "blogPosts": [

@@ -1,65 +1,68 @@
-"use client";
-
+import { Mail, Rss } from "lucide-react";
 import Link from "next/link";
-import { trackExternalLink } from "@/lib/analytics";
+import { LinkTracker } from "@/components/shared/LinkTracker";
 import type { Profile } from "@/lib/i18n/content-loader";
+import type { UiStrings } from "@/lib/i18n/translations";
 
 interface FooterProps {
+  lang: string;
   profile: Profile;
-  lang?: string;
-  translations: {
-    allRightsReserved: string;
-  };
+  ui: UiStrings;
+  allRightsReserved: string;
 }
 
-export function Footer({ profile, lang, translations }: FooterProps) {
-  const handleSocialClick = (linkName: string, url: string) => {
-    // Fire-and-forget analytics tracking for external social links
-    try {
-      trackExternalLink(url, `Social: ${linkName}`);
-    } catch (e) {
-      // Silently ignore tracking errors so they don't affect UX
-      console.warn("Analytics tracking failed for social link:", url, e);
-    }
-  };
+export function Footer({ lang, profile, ui, allRightsReserved }: FooterProps) {
+  const { name, email } = profile.personalInfo;
 
   return (
-    <footer className="relative mt-16">
-      {/* Glass footer container */}
-      <div className="glass-bold border-t border-white/10 dark:border-white/5">
-        <div className="container mx-auto px-4 py-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            {/* Social links with glass pills */}
-            <div className="flex gap-3 flex-wrap justify-center">
-              {profile.socialLinks.map((link) => (
+    <footer id="contact" className="mt-24 border-t border-line">
+      <LinkTracker />
+      <div className="container flex flex-col gap-8 py-10 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4">
+          {email && (
+            <a
+              href={`mailto:${email}`}
+              className="inline-flex items-center gap-2 text-lg font-semibold tracking-tight hover:text-primary"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              {email}
+            </a>
+          )}
+          <ul className="flex flex-wrap gap-x-4 gap-y-2">
+            {profile.socialLinks.map((link) => (
+              <li key={link.name}>
                 <a
-                  key={link.name}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-subtle rounded-full px-4 py-2 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 transition-all duration-300"
-                  onClick={() => handleSocialClick(link.name, link.url)}
+                  data-track={`Social: ${link.name}`}
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {link.name}
                 </a>
-              ))}
-            </div>
-            {/* Copyright + Privacy */}
-            <div className="flex flex-col items-center md:items-end gap-1">
-              <p className="text-muted-foreground text-sm">
-                © {new Date().getFullYear()} {profile.personalInfo.name}.{" "}
-                {translations.allRightsReserved}
-              </p>
-              {lang && (
-                <Link
-                  href={`/${lang}/privacy`}
-                  className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-              )}
-            </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex flex-col gap-2 text-sm text-muted-foreground md:items-end">
+          <div className="flex gap-4">
+            <Link
+              href={`/${lang}/privacy`}
+              className="transition-colors hover:text-foreground"
+            >
+              {ui.privacyPolicy}
+            </Link>
+            <a
+              href="/feed.xml"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              <Rss className="h-3.5 w-3.5" aria-hidden="true" />
+              {ui.rss}
+            </a>
           </div>
+          <p className="text-dim">
+            © {new Date().getFullYear()} {name}. {allRightsReserved}
+          </p>
         </div>
       </div>
     </footer>

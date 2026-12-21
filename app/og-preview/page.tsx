@@ -1,10 +1,9 @@
 "use client";
 
+import { Radio } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { LordIcon } from "@/components/shared/LordIcon";
 import { languages } from "@/lib/i18n/config";
-import radioIconData from "@/public/icons/wired-outline-1505-radio-walkie-talkie-hover-pinch.json";
 
 interface PersonalInfo {
   name: string;
@@ -365,13 +364,7 @@ export default function OGPreviewPage() {
                   <h1 className="text-6xl font-bold text-white">{name}</h1>
                   {callsign && (
                     <div className="inline-flex items-center gap-2 text-lg text-slate-400 font-mono bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 border border-white/10">
-                      <LordIcon
-                        iconData={radioIconData}
-                        size={24}
-                        color="#94a3b8"
-                        autoplay={false}
-                        onHover={false}
-                      />
+                      <Radio size={24} color="#94a3b8" aria-hidden="true" />
                       {callsign}
                     </div>
                   )}
