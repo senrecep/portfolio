@@ -13,9 +13,9 @@ faq:
   - q: "TypeScript'te try/catch yerine neden Result tipi kullanmalıyım?"
     a: "try/catch ile hatalar fonksiyon imzasında görünmez, catch bloğundaki tip unknown'dır ve async rejection'lar tip sistemine yansımaz. Result<T> tipi hataları dönüş değeri olarak modelleyerek tip güvenliği sağlar, birden fazla hatayı aynı anda toplayabilir ve exception fırlatmaya göre yaklaşık 300 kat daha hızlıdır."
   - q: "Railway Oriented Programming nedir ve TypeScript'te nasıl uygulanır?"
-    a: "Railway Oriented Programming, kodunuzu başarı ve hata rayları olan bir demiryolu hattı olarak modeller. Her fonksiyon bir makas gibi çalışır — başarılıysa sonraki adıma iletir, hata oluşursa hata rayına geçirir. tsentials kütüphanesi bu paradigmayı Result<T>, chain ve fromAsync API'leri ile TypeScript'e taşır."
+    a: "Railway Oriented Programming, kodunuzu başarı ve hata rayları olan bir demiryolu hattı olarak modeller. Her fonksiyon bir makas gibi çalışır, başarılıysa sonraki adıma iletir, hata oluşursa hata rayına geçirir. tsentials kütüphanesi bu paradigmayı Result<T>, chain ve fromAsync API'leri ile TypeScript'e taşır."
   - q: "tsentials ile neverthrow ve Effect-TS arasındaki fark nedir?"
-    a: "neverthrow basit bir Result<T, E> tipi sunar ama çoklu hata toplama yoktur. Effect-TS kapsamlı bir efekt sistemidir ama öğrenme eğrisi yüksektir. tsentials ikisinin arasında pragmatik bir denge kurar: çoklu hata toplama, yapılandırılmış hatalar, kural motoru, DDD desteği ve üç farklı API stili sunar — kategori teorisi bilgisi gerektirmeden."
+    a: "neverthrow basit bir Result<T, E> tipi sunar ama çoklu hata toplama yoktur. Effect-TS kapsamlı bir efekt sistemidir ama öğrenme eğrisi yüksektir. tsentials ikisinin arasında pragmatik bir denge kurar: çoklu hata toplama, yapılandırılmış hatalar, kural motoru, DDD desteği ve üç farklı API stili sunar, kategori teorisi bilgisi gerektirmeden."
   - q: "tsentials'in RuleEngine'i ne işe yarar?"
     a: "RuleEngine, iş kurallarını birleştirilebilir fonksiyonlar olarak tanımlamanızı sağlar. RuleEngine.and tüm kuralları çalıştırıp tüm hataları toplar, RuleEngine.linear ilk hatada durur, RuleEngine.or en az birinin geçmesini ister. Kurallar test edilebilir, yeniden kullanılabilir ve DDD'deki Specification Pattern'den ilham alır."
 ---

@@ -79,7 +79,7 @@ Gereksinimler → kodlama → test → dokümantasyon ayrı konuşmalar gerektir
 
 ## Bölüm 2: Temel Kavramlar
 
-### CLAUDE.md — Projenizin Beyni
+### CLAUDE.md: Projenizin Beyni
 
 Proje kökünüzde AI'a bağlam sağlayan bir markdown dosyası. **Hem Claude Code hem de OpenCode bu dosyayı okur**.
 
@@ -229,9 +229,9 @@ claude --version
 
 **Geliştirme İş Akışı:**
 
-- `commit-commands` — `/commit`, `/commit-push-pr`
-- `code-review` — Kalite ve güvenlik incelemesi
-- `pr-review-toolkit` — Silent failure tespiti, tip analizi
+- `commit-commands`: `/commit`, `/commit-push-pr`
+- `code-review`: Kalite ve güvenlik incelemesi
+- `pr-review-toolkit`: Silent failure tespiti, tip analizi
 
 **Entegrasyon:**
 
@@ -239,8 +239,8 @@ claude --version
 
 **Tarayıcı Otomasyonu:**
 
-- `playwright` — E2E test
-- `dev-browser` — Doğrulama için Claude kontrollü tarayıcı
+- `playwright`: E2E test
+- `dev-browser`: Doğrulama için Claude kontrollü tarayıcı
 
 ### Özel Ajanlar
 
@@ -454,7 +454,7 @@ Neden:
 
 ### Otonom Mod (YOLO Modu)
 
-> **SON DERECE DİKKATLİ KULLANIN** — Bu modlar tüm izin onaylarını atlar. Yalnızca güvenilir, izole ortamlarda kullanın.
+> **SON DERECE DİKKATLİ KULLANIN**. Bu modlar tüm izin onaylarını atlar. Yalnızca güvenilir, izole ortamlarda kullanın.
 
 ### Claude Code
 
@@ -543,9 +543,9 @@ Claude Code, hooklar aracılığıyla olay tabanlı otomasyonu destekler:
 
 **Şablonlar ve Skills**
 
-- [aitmpl.com](https://aitmpl.com/) — Ajanlar, komutlar, şablonlar
-- [skills.sh](https://skills.sh/) — 200'den fazla yüklenebilir skill
-- [Context7 CLI](https://github.com/upstash/context7) — Cross-platform skills
+- [aitmpl.com](https://aitmpl.com/): Ajanlar, komutlar, şablonlar
+- [skills.sh](https://skills.sh/): 200'den fazla yüklenebilir skill
+- [Context7 CLI](https://github.com/upstash/context7): Cross-platform skills
 
 **Kurulum:**
 

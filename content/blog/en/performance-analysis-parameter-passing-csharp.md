@@ -18,9 +18,9 @@ faq:
     a: "BenchmarkDotNet runs each test scenario multiple times (averaging 11 iterations per scenario in this study) and reports mean execution time, standard deviation, median, and heap allocation (Gen0 collections and bytes allocated). This statistical approach filters out noise and gives reliable performance comparisons across different type combinations."
 ---
 
-A while back I was profiling a high-throughput service that processed hundreds of thousands of requests per second. The CPU profiles looked reasonable, memory allocations looked fine — until I noticed that a handful of hot-path methods were consistently triggering Gen0 garbage collections. The culprit turned out to be something I had never thought twice about: the way I was passing parameters.
+A while back I was profiling a high-throughput service that processed hundreds of thousands of requests per second. The CPU profiles looked reasonable, memory allocations looked fine, until I noticed that a handful of hot-path methods were consistently triggering Gen0 garbage collections. The culprit turned out to be something I had never thought twice about: the way I was passing parameters.
 
-That experience sent me down a rabbit hole. I wanted actual numbers — not intuition, not Stack Overflow answers, but measured nanosecond-level data across every major C# type. So I built a BenchmarkDotNet harness, ran 660 test scenarios, and wrote up what I found.
+That experience sent me down a rabbit hole. I wanted actual numbers: not intuition, not Stack Overflow answers, but measured nanosecond-level data across every major C# type. So I built a BenchmarkDotNet harness, ran 660 test scenarios, and wrote up what I found.
 
 ## Test Setup
 
@@ -127,25 +127,25 @@ Before getting into the results, here's exactly what I measured and how.
 
 ## Struct-Based Types
 
-The headline result from these benchmarks is how dramatically struct-based types outperform reference types at 5+ parameters. The gap is not marginal — we're talking about the difference between sub-nanosecond execution and ~4 ns, with zero heap allocation versus 32–48 bytes per call.
+The headline result from these benchmarks is how dramatically struct-based types outperform reference types at 5+ parameters. The gap is not marginal. We're talking about the difference between sub-nanosecond execution and ~4 ns, with zero heap allocation versus 32–48 bytes per call.
 
-**`struct` and `readonly struct`** showed excellent performance across the board, particularly for small data structures. With 3–4 parameters you're looking at 0.6–0.7 ns. Jump to 5+ parameters and the JIT starts doing something clever — times drop to 0.01–0.03 ns. Adding `readonly` to a struct buys you another 5–10% on average, since the compiler can skip defensive copies when passing to methods that might otherwise mutate the value.
+**`struct` and `readonly struct`** showed excellent performance across the board, particularly for small data structures. With 3–4 parameters you're looking at 0.6–0.7 ns. Jump to 5+ parameters and the JIT starts doing something clever: times drop to 0.01–0.03 ns. Adding `readonly` to a struct buys you another 5–10% on average, since the compiler can skip defensive copies when passing to methods that might otherwise mutate the value.
 
 **`ref struct` and `readonly ref struct`** sit in roughly the same performance band as their non-ref counterparts, with the added constraint that they can't escape to the heap. If you're building something like a parser or a span-based processing pipeline, this is often exactly what you want: the compiler enforces stack-only lifetime, and you get the performance to match.
 
-**`record struct` and `readonly record struct`** were consistently the best-performing types in the 3–4 parameter range (~0.57 ns), edging out the plain struct variants. They carry all the benefits of value semantics — zero allocation, stack storage — and layer on value-based equality and immutability for free. For most modern C# code that needs a small, immutable parameter bundle, `readonly record struct` is the answer.
+**`record struct` and `readonly record struct`** were consistently the best-performing types in the 3–4 parameter range (~0.57 ns), edging out the plain struct variants. They carry all the benefits of value semantics (zero allocation, stack storage) and layer on value-based equality and immutability for free. For most modern C# code that needs a small, immutable parameter bundle, `readonly record struct` is the answer.
 
 ## Reference Types
 
-The story for reference types is simpler and less exciting from a performance standpoint. Every class-based variant hovered in the 3.4–4.2 ns range regardless of parameter count, and every call allocated 32–48 bytes on the heap. That allocation cost is what matters in tight loops — it's not the 4 ns per call, it's the GC pressure that accumulates.
+The story for reference types is simpler and less exciting from a performance standpoint. Every class-based variant hovered in the 3.4–4.2 ns range regardless of parameter count, and every call allocated 32–48 bytes on the heap. That allocation cost is what matters in tight loops. It's not the 4 ns per call, it's the GC pressure that accumulates.
 
-**`class` and `sealed class`** are essentially the same story. `sealed class` is 1–3% faster, which tracks with the fact that sealing a class allows the JIT to devirtualize certain call patterns. In practice, you'd never choose `sealed` purely for this gain — but it's good to know the ceiling.
+**`class` and `sealed class`** are essentially the same story. `sealed class` is 1–3% faster, which tracks with the fact that sealing a class allows the JIT to devirtualize certain call patterns. In practice, you'd never choose `sealed` purely for this gain, but it's good to know the ceiling.
 
 **`record` and `sealed record`** match class performance almost exactly. They bring value-based equality and a nice positional syntax, but they don't change the fundamental allocation model. If you're wrapping parameters in a `record` for convenience, you're still paying the heap cost.
 
 ## Direct Parameter Passing
 
-There's one outlier worth talking about: passing parameters directly, with no wrapper type at all. It clocked in at 0.015–0.037 ns with zero allocation — the fastest option across the board when parameter count is low. The trade-off is ergonomics. Once you get past 4–5 parameters, a naked method signature becomes hard to read, hard to refactor, and easy to get wrong. The struct variants close the gap fast enough that grouping into a `readonly record struct` is almost always the better call.
+There's one outlier worth talking about: passing parameters directly, with no wrapper type at all. It clocked in at 0.015–0.037 ns with zero allocation, the fastest option across the board when parameter count is low. The trade-off is ergonomics. Once you get past 4–5 parameters, a naked method signature becomes hard to read, hard to refactor, and easy to get wrong. The struct variants close the gap fast enough that grouping into a `readonly record struct` is almost always the better call.
 
 ## Practical Recommendations
 
@@ -155,13 +155,13 @@ The numbers above translate into a few concrete rules I now follow:
 
 **For 5+ parameters**, all struct variants converge at ~0.01–0.03 ns, which is essentially noise-floor territory. Pick whichever struct type fits your constraints: `readonly struct` if you need to pass by value across a wide API, `ref struct` if you want to guarantee stack-only lifetime.
 
-**When you need inheritance or large shared objects**, class types are appropriate — just don't use them on hot paths where the allocation cost will accumulate. Object pooling or a structural redesign is usually a better answer than trying to optimize a class-based parameter pattern.
+**When you need inheritance or large shared objects**, class types are appropriate, just don't use them on hot paths where the allocation cost will accumulate. Object pooling or a structural redesign is usually a better answer than trying to optimize a class-based parameter pattern.
 
 **When value equality matters but you're not on a hot path**, `record` reference types are fine. The ergonomics are excellent and the ~4 ns allocation cost is irrelevant in most application code.
 
 ## Conclusion
 
-The gap between struct-based and reference-type parameter passing in C# is larger than most developers expect — roughly 200x in execution time and 100% in allocation overhead at 5+ parameters. That difference is usually invisible in typical application code, but it surfaces quickly in high-frequency paths: parsers, serializers, math-heavy compute loops, or any method that gets called millions of times per second.
+The gap between struct-based and reference-type parameter passing in C# is larger than most developers expect: roughly 200x in execution time and 100% in allocation overhead at 5+ parameters. That difference is usually invisible in typical application code, but it surfaces quickly in high-frequency paths: parsers, serializers, math-heavy compute loops, or any method that gets called millions of times per second.
 
 The good news is that the modern C# type system gives you precise tools to handle this. `readonly record struct` hits the sweet spot of performance, immutability, and developer ergonomics for the majority of cases. Once you internalize when to reach for each variant, writing allocation-free hot paths stops feeling like a sacrifice and starts feeling like the natural default.
 

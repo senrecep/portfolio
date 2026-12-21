@@ -253,7 +253,7 @@ export const translations: Translations = {
       hero: {
         positioningBefore: "I architect systems that ",
         positioningAccent: "ship",
-        positioningAfter: " — distributed systems & AI agents.",
+        positioningAfter: ": distributed systems & AI agents.",
         explore: "Explore the system",
       },
       summary: {
@@ -452,7 +452,7 @@ export const translations: Translations = {
         readMore: "Artikel lesen",
         publishedOn: "Veröffentlicht am",
         description: "Aktuelle Artikel und technische Blogbeiträge",
-        copyForLLM: "Für AI kopieren",
+        copyForLLM: "Für KI kopieren",
         copied: "Kopiert!",
         copyLink: "Link zum Abschnitt kopieren",
         copyCode: "Code kopieren",
@@ -508,7 +508,7 @@ export const translations: Translations = {
         decline: "Ablehnen",
       },
       resumeNotFound: "Lebenslauf nicht gefunden",
-      breadcrumb: "Brotkrumen",
+      breadcrumb: "Brotkrümelnavigation",
       published: "Veröffentlicht",
       updated: "Aktualisiert",
       flagship: "Flaggschiff",
@@ -531,7 +531,7 @@ export const translations: Translations = {
       hero: {
         positioningBefore: "Ich entwerfe Systeme, die ",
         positioningAccent: "live gehen",
-        positioningAfter: " – verteilte Systeme & KI-Agenten.",
+        positioningAfter: ": verteilte Systeme & KI-Agenten.",
         explore: "System erkunden",
       },
       summary: {
@@ -547,8 +547,8 @@ export const translations: Translations = {
       live: "live",
       workByLayer: "Ausgewählte Arbeiten nach Ebene",
       map: {
-        captionHover: "Knoten überfahren, um den Stack zu sehen",
-        captionTap: "Knoten antippen, um den Stack zu sehen",
+        captionHover: "für den Stack über einen Knoten fahren",
+        captionTap: "für den Stack auf einen Knoten tippen",
         title: "Systemkarte",
         filter: "Nach Ebene filtern",
         nodes: "Knoten",
@@ -590,7 +590,7 @@ export const translations: Translations = {
         readMore: "Lire l'article",
         publishedOn: "Publié le",
         description: "Derniers articles et publications techniques",
-        copyForLLM: "Copier pour AI",
+        copyForLLM: "Copier pour l'IA",
         copied: "Copié !",
         copyLink: "Copier le lien de la section",
         copyCode: "Copier le code",
@@ -607,7 +607,7 @@ export const translations: Translations = {
       downloadPDF: "Télécharger le PDF",
     },
     contact: {
-      sendEmail: "Envoyer un email",
+      sendEmail: "Envoyer un e-mail",
       sendWhatsApp: "Envoyer un message WhatsApp",
       openMenu: "Ouvrir le menu de contact",
       closeMenu: "Fermer le menu",
@@ -668,8 +668,8 @@ export const translations: Translations = {
       },
       hero: {
         positioningBefore: "Je conçois des systèmes qui ",
-        positioningAccent: "partent en production",
-        positioningAfter: " — systèmes distribués & agents IA.",
+        positioningAccent: "vont en production",
+        positioningAfter: " : systèmes distribués et agents IA.",
         explore: "Explorer le système",
       },
       summary: {
@@ -683,7 +683,7 @@ export const translations: Translations = {
       },
       latestPosts: "Derniers articles",
       live: "en ligne",
-      workByLayer: "Travaux choisis, par couche",
+      workByLayer: "Réalisations choisies, par couche",
       map: {
         captionHover: "survolez un nœud pour voir sa stack",
         captionTap: "touchez un nœud pour voir sa stack",
@@ -712,7 +712,7 @@ export const translations: Translations = {
         frontend: "Frontend",
         backend: "Backend",
         databases: "Bases de datos",
-        tools: "Herramientas y Tecnologías",
+        tools: "Herramientas y tecnologías",
       },
       projects: {
         title: "Proyectos",
@@ -728,7 +728,7 @@ export const translations: Translations = {
         readMore: "Leer artículo",
         publishedOn: "Publicado el",
         description: "Últimos artículos y publicaciones técnicas",
-        copyForLLM: "Copiar para AI",
+        copyForLLM: "Copiar para IA",
         copied: "¡Copiado!",
         copyLink: "Copiar enlace a la sección",
         copyCode: "Copiar código",
@@ -736,8 +736,8 @@ export const translations: Translations = {
         minRead: "min de lectura",
       },
       certificates: {
-        title: "Certificados y Licencias",
-        viewCredential: "Ver certificado",
+        title: "Certificados y licencias",
+        viewCredential: "Ver credencial",
       },
     },
     actions: {
@@ -755,7 +755,7 @@ export const translations: Translations = {
     },
     ui: {
       skipToContent: "Saltar al contenido",
-      mainNav: "Navegación principal",
+      mainNav: "Principal",
       nav: {
         work: "Proyectos",
         gists: "Gists",
@@ -763,7 +763,7 @@ export const translations: Translations = {
         resume: "Currículum",
         contact: "Contacto",
       },
-      getInTouch: "Contactar",
+      getInTouch: "Hablemos",
       email: "Correo",
       backHome: "Inicio",
       backToBlog: "Volver al blog",
@@ -787,7 +787,7 @@ export const translations: Translations = {
       breadcrumb: "Ruta de navegación",
       published: "Publicado",
       updated: "Actualizado",
-      flagship: "Proyecto insignia",
+      flagship: "Destacado",
       tldr: "En resumen",
       faq: "Preguntas frecuentes",
       writtenBy: "Escrito por",
@@ -807,7 +807,7 @@ export const translations: Translations = {
       hero: {
         positioningBefore: "Diseño sistemas que ",
         positioningAccent: "llegan a producción",
-        positioningAfter: " — sistemas distribuidos y agentes de IA.",
+        positioningAfter: ": sistemas distribuidos y agentes de IA.",
         explore: "Explorar el sistema",
       },
       summary: {
@@ -850,20 +850,20 @@ export const translations: Translations = {
         frontend: "Frontend",
         backend: "Backend",
         databases: "Databases",
-        tools: "Tools & Technologieën",
+        tools: "Tools & technologieën",
       },
       projects: {
         title: "Projecten",
-        viewProject: "Bekijk project",
+        viewProject: "Project bekijken",
         tags: "Tags",
       },
       gists: {
         title: "Gists",
-        viewGist: "Bekijk gist",
+        viewGist: "Gist bekijken",
       },
       blog: {
         title: "Artikelen",
-        readMore: "Lees artikel",
+        readMore: "Artikel lezen",
         publishedOn: "Gepubliceerd op",
         description: "Laatste artikelen en technische blogposts",
         copyForLLM: "Kopiëren voor AI",
@@ -874,12 +874,12 @@ export const translations: Translations = {
         minRead: "min leestijd",
       },
       certificates: {
-        title: "Certificaten & Licenties",
-        viewCredential: "Bekijk certificaat",
+        title: "Certificaten & licenties",
+        viewCredential: "Certificaat bekijken",
       },
     },
     actions: {
-      downloadCV: "Download CV",
+      downloadCV: "CV downloaden",
       downloadPDF: "PDF downloaden",
     },
     contact: {
@@ -898,7 +898,7 @@ export const translations: Translations = {
         work: "Projecten",
         gists: "Gists",
         writing: "Artikelen",
-        resume: "Cv",
+        resume: "CV",
         contact: "Contact",
       },
       getInTouch: "Neem contact op",
@@ -921,12 +921,12 @@ export const translations: Translations = {
         accept: "Accepteren",
         decline: "Weigeren",
       },
-      resumeNotFound: "Cv niet gevonden",
+      resumeNotFound: "CV niet gevonden",
       breadcrumb: "Kruimelpad",
       published: "Gepubliceerd",
       updated: "Bijgewerkt",
       flagship: "Vlaggenschip",
-      tldr: "Kort gezegd",
+      tldr: "In het kort",
       faq: "Veelgestelde vragen",
       writtenBy: "Geschreven door",
       alsoAvailableIn: "Ook beschikbaar in",
@@ -945,7 +945,7 @@ export const translations: Translations = {
       hero: {
         positioningBefore: "Ik ontwerp systemen die ",
         positioningAccent: "live gaan",
-        positioningAfter: " — gedistribueerde systemen & AI-agents.",
+        positioningAfter: ": gedistribueerde systemen & AI-agents.",
         explore: "Verken het systeem",
       },
       summary: {
@@ -988,7 +988,7 @@ export const translations: Translations = {
         frontend: "Frontend",
         backend: "Backend",
         databases: "Bancos de dados",
-        tools: "Ferramentas & Tecnologias",
+        tools: "Ferramentas e tecnologias",
       },
       projects: {
         title: "Projetos",
@@ -1003,8 +1003,8 @@ export const translations: Translations = {
         title: "Publicações",
         readMore: "Ler artigo",
         publishedOn: "Publicado em",
-        description: "Últimos artigos e posts técnicos",
-        copyForLLM: "Copiar para AI",
+        description: "Artigos e posts técnicos mais recentes",
+        copyForLLM: "Copiar para IA",
         copied: "Copiado!",
         copyLink: "Copiar link da seção",
         copyCode: "Copiar código",
@@ -1012,8 +1012,8 @@ export const translations: Translations = {
         minRead: "min de leitura",
       },
       certificates: {
-        title: "Certificados & Licenças",
-        viewCredential: "Ver certificado",
+        title: "Certificados e licenças",
+        viewCredential: "Ver credencial",
       },
     },
     actions: {
@@ -1021,7 +1021,7 @@ export const translations: Translations = {
       downloadPDF: "Baixar PDF",
     },
     contact: {
-      sendEmail: "Enviar email",
+      sendEmail: "Enviar e-mail",
       sendWhatsApp: "Enviar mensagem do WhatsApp",
       openMenu: "Abrir menu de contato",
       closeMenu: "Fechar menu",
@@ -1031,7 +1031,7 @@ export const translations: Translations = {
     },
     ui: {
       skipToContent: "Pular para o conteúdo",
-      mainNav: "Navegação principal",
+      mainNav: "Principal",
       nav: {
         work: "Projetos",
         gists: "Gists",
@@ -1044,7 +1044,7 @@ export const translations: Translations = {
       backHome: "Início",
       backToBlog: "Voltar ao blog",
       originallyOnMedium: "Publicado originalmente no Medium",
-      privacyPolicy: "Política de Privacidade",
+      privacyPolicy: "Política de privacidade",
       rss: "Feed RSS",
       theme: {
         toggle: "Alternar tema",
@@ -1068,7 +1068,7 @@ export const translations: Translations = {
       faq: "Perguntas frequentes",
       writtenBy: "Escrito por",
       alsoAvailableIn: "Também disponível em",
-      atAGlance: "Em resumo",
+      atAGlance: "Visão geral",
       focus: "Foco",
       openPdf: "Abrir PDF",
       notFoundTitle: "Página não encontrada",
@@ -1083,7 +1083,7 @@ export const translations: Translations = {
       hero: {
         positioningBefore: "Projeto sistemas que ",
         positioningAccent: "chegam à produção",
-        positioningAfter: " — sistemas distribuídos e agentes de IA.",
+        positioningAfter: ": sistemas distribuídos e agentes de IA.",
         explore: "Explorar o sistema",
       },
       summary: {
@@ -1126,7 +1126,7 @@ export const translations: Translations = {
         frontend: "Frontend",
         backend: "Backend",
         databases: "Database",
-        tools: "Strumenti & Tecnologie",
+        tools: "Strumenti e tecnologie",
       },
       projects: {
         title: "Progetti",
@@ -1142,7 +1142,7 @@ export const translations: Translations = {
         readMore: "Leggi articolo",
         publishedOn: "Pubblicato il",
         description: "Ultimi articoli e post tecnici",
-        copyForLLM: "Copia per AI",
+        copyForLLM: "Copia per IA",
         copied: "Copiato!",
         copyLink: "Copia link alla sezione",
         copyCode: "Copia codice",
@@ -1150,8 +1150,8 @@ export const translations: Translations = {
         minRead: "min di lettura",
       },
       certificates: {
-        title: "Certificati & Licenze",
-        viewCredential: "Vedi certificato",
+        title: "Certificati e licenze",
+        viewCredential: "Vedi credenziale",
       },
     },
     actions: {
@@ -1160,7 +1160,7 @@ export const translations: Translations = {
     },
     contact: {
       sendEmail: "Invia email",
-      sendWhatsApp: "Invia messaggio WhatsApp",
+      sendWhatsApp: "Invia un messaggio WhatsApp",
       openMenu: "Apri menu contatti",
       closeMenu: "Chiudi menu",
     },
@@ -1169,9 +1169,9 @@ export const translations: Translations = {
     },
     ui: {
       skipToContent: "Vai al contenuto",
-      mainNav: "Navigazione principale",
+      mainNav: "Principale",
       nav: {
-        work: "Progetti",
+        work: "Lavori",
         gists: "Gist",
         writing: "Articoli",
         resume: "Curriculum",
@@ -1193,7 +1193,7 @@ export const translations: Translations = {
       language: "Cambia lingua",
       cookie: {
         message:
-          "Questo sito utilizza cookie per l'analisi (Google Analytics, Microsoft Clarity).",
+          "Questo sito usa cookie analitici (Google Analytics, Microsoft Clarity).",
         accept: "Accetta",
         decline: "Rifiuta",
       },
@@ -1221,11 +1221,11 @@ export const translations: Translations = {
       hero: {
         positioningBefore: "Progetto sistemi che ",
         positioningAccent: "arrivano in produzione",
-        positioningAfter: " — sistemi distribuiti e agenti IA.",
+        positioningAfter: ": sistemi distribuiti e agenti IA.",
         explore: "Esplora il sistema",
       },
       summary: {
-        title: "Sintesi",
+        title: "Profilo in sintesi",
         role: "Ruolo",
         architectOf: "Architetto di",
         projects: "Progetti",
@@ -1264,7 +1264,7 @@ export const translations: Translations = {
         frontend: "Frontend",
         backend: "Backend",
         databases: "Bazy danych",
-        tools: "Narzędzia i Technologie",
+        tools: "Narzędzia i technologie",
       },
       projects: {
         title: "Projekty",
@@ -1288,7 +1288,7 @@ export const translations: Translations = {
         minRead: "min czytania",
       },
       certificates: {
-        title: "Certyfikaty i Licencje",
+        title: "Certyfikaty i licencje",
         viewCredential: "Zobacz certyfikat",
       },
     },
@@ -1297,9 +1297,9 @@ export const translations: Translations = {
       downloadPDF: "Pobierz PDF",
     },
     contact: {
-      sendEmail: "Wyślij email",
+      sendEmail: "Wyślij e-mail",
       sendWhatsApp: "Wyślij wiadomość WhatsApp",
-      openMenu: "Otwórz menu kontaktu",
+      openMenu: "Otwórz menu kontaktowe",
       closeMenu: "Zamknij menu",
     },
     footer: {
@@ -1307,7 +1307,7 @@ export const translations: Translations = {
     },
     ui: {
       skipToContent: "Przejdź do treści",
-      mainNav: "Nawigacja główna",
+      mainNav: "Główna",
       nav: {
         work: "Projekty",
         gists: "Gisty",
@@ -1332,15 +1332,15 @@ export const translations: Translations = {
       cookie: {
         message:
           "Ta strona używa plików cookie do analityki (Google Analytics, Microsoft Clarity).",
-        accept: "Akceptuję",
-        decline: "Odrzucam",
+        accept: "Akceptuj",
+        decline: "Odrzuć",
       },
       resumeNotFound: "Nie znaleziono CV",
       breadcrumb: "Ścieżka nawigacji",
       published: "Opublikowano",
       updated: "Zaktualizowano",
-      flagship: "Flagowy projekt",
-      tldr: "W skrócie",
+      flagship: "Flagowy",
+      tldr: "TL;DR",
       faq: "Często zadawane pytania",
       writtenBy: "Autor",
       alsoAvailableIn: "Dostępne także w",
@@ -1359,7 +1359,7 @@ export const translations: Translations = {
       hero: {
         positioningBefore: "Projektuję systemy, które ",
         positioningAccent: "trafiają na produkcję",
-        positioningAfter: " — systemy rozproszone i agenci AI.",
+        positioningAfter: ": systemy rozproszone i agenci AI.",
         explore: "Poznaj system",
       },
       summary: {
@@ -1368,21 +1368,21 @@ export const translations: Translations = {
         architectOf: "Architekt",
         projects: "Projekty",
         gists: "Gisty",
-        posts: "Artykuły",
+        posts: "Wpisy",
         certificates: "Certyfikaty",
       },
-      latestPosts: "Najnowsze artykuły",
+      latestPosts: "Najnowsze wpisy",
       live: "na żywo",
-      workByLayer: "Wybrane prace według warstw",
+      workByLayer: "Wybrane prace, według warstw",
       map: {
-        captionHover: "najedź na węzeł, aby zobaczyć stos",
-        captionTap: "dotknij węzła, aby zobaczyć stos",
+        captionHover: "najedź na węzeł, aby zobaczyć stack technologiczny",
+        captionTap: "dotknij węzła, aby zobaczyć stack technologiczny",
         title: "Mapa systemu",
         filter: "Filtruj według warstwy",
         nodes: "Węzły",
       },
       recentlyAdded: "Ostatnio dodane",
-      viewAll: "Wszystkie artykuły",
+      viewAll: "Wszystkie wpisy",
     },
   },
   ja: {
@@ -1417,17 +1417,17 @@ export const translations: Translations = {
         title: "記事",
         readMore: "記事を読む",
         publishedOn: "公開日",
-        description: "最新の記事と技術ブログ投稿",
+        description: "最新の記事と技術ブログ",
         copyForLLM: "AI用にコピー",
         copied: "コピーしました！",
         copyLink: "セクションのリンクをコピー",
         copyCode: "コードをコピー",
-        tableOfContents: "この記事の内容",
+        tableOfContents: "この記事の目次",
         minRead: "分で読める",
       },
       certificates: {
         title: "資格＆ライセンス",
-        viewCredential: "資格を見る",
+        viewCredential: "認定証を見る",
       },
     },
     actions: {
@@ -1444,10 +1444,10 @@ export const translations: Translations = {
       allRightsReserved: "無断転載禁止",
     },
     ui: {
-      skipToContent: "本文へスキップ",
-      mainNav: "メインナビゲーション",
+      skipToContent: "本文へ移動",
+      mainNav: "メイン",
       nav: {
-        work: "プロジェクト",
+        work: "実績",
         gists: "Gist",
         writing: "記事",
         resume: "履歴書",
@@ -1457,9 +1457,9 @@ export const translations: Translations = {
       email: "メール",
       backHome: "ホーム",
       backToBlog: "ブログに戻る",
-      originallyOnMedium: "Medium で最初に公開",
+      originallyOnMedium: "初出はMedium",
       privacyPolicy: "プライバシーポリシー",
-      rss: "RSS フィード",
+      rss: "RSSフィード",
       theme: {
         toggle: "テーマを切り替え",
         light: "ライト",
@@ -1469,7 +1469,7 @@ export const translations: Translations = {
       language: "言語を変更",
       cookie: {
         message:
-          "このサイトは分析のために Cookie を使用しています（Google Analytics、Microsoft Clarity）。",
+          "このサイトでは分析のためにCookie（Google Analytics、Microsoft Clarity）を使用しています。",
         accept: "同意する",
         decline: "拒否する",
       },
@@ -1489,7 +1489,7 @@ export const translations: Translations = {
       notFoundBody: "このページは存在しないか、移動しました。",
       layers: {
         all: "すべて",
-        ai: "AI・エージェント",
+        ai: "AIとエージェント",
         platform: "プラットフォーム・インフラ",
         oss: "ライブラリ・OSS",
         products: "プロダクト",
@@ -1498,7 +1498,7 @@ export const translations: Translations = {
         positioningBefore: "",
         positioningAccent: "本番で動く",
         positioningAfter:
-          "システムを設計しています — 分散システムと AI エージェント。",
+          "システムを設計しています：分散システムとAIエージェント。",
         explore: "システムを見る",
       },
       summary: {
@@ -1514,13 +1514,13 @@ export const translations: Translations = {
       live: "稼働中",
       workByLayer: "レイヤー別の主な実績",
       map: {
-        captionHover: "ノードにカーソルを合わせると技術スタックを表示",
-        captionTap: "ノードをタップすると技術スタックを表示",
+        captionHover: "ノードにカーソルを合わせて技術スタックを表示",
+        captionTap: "ノードをタップして技術スタックを表示",
         title: "システムマップ",
         filter: "レイヤーで絞り込む",
         nodes: "ノード",
       },
-      recentlyAdded: "最近の追加",
+      recentlyAdded: "最近追加",
       viewAll: "すべての記事",
     },
   },
@@ -1541,7 +1541,7 @@ export const translations: Translations = {
         frontend: "프론트엔드",
         backend: "백엔드",
         databases: "데이터베이스",
-        tools: "도구 & 기술",
+        tools: "도구 및 기술",
       },
       projects: {
         title: "프로젝트",
@@ -1556,7 +1556,7 @@ export const translations: Translations = {
         title: "글",
         readMore: "글 읽기",
         publishedOn: "게시일",
-        description: "최신 기사 및 기술 블로그 포스트",
+        description: "최신 글과 기술 블로그 포스트",
         copyForLLM: "AI용 복사",
         copied: "복사됨!",
         copyLink: "섹션 링크 복사",
@@ -1565,7 +1565,7 @@ export const translations: Translations = {
         minRead: "분 읽기",
       },
       certificates: {
-        title: "자격증 & 라이선스",
+        title: "자격증 및 라이선스",
         viewCredential: "자격증 보기",
       },
     },
@@ -1596,7 +1596,7 @@ export const translations: Translations = {
       email: "이메일",
       backHome: "홈",
       backToBlog: "블로그로 돌아가기",
-      originallyOnMedium: "Medium에 처음 게시됨",
+      originallyOnMedium: "Medium에 처음 게시된 글",
       privacyPolicy: "개인정보 처리방침",
       rss: "RSS 피드",
       theme: {
@@ -1636,11 +1636,11 @@ export const translations: Translations = {
       hero: {
         positioningBefore: "",
         positioningAccent: "실제로 출시되는",
-        positioningAfter: " 시스템을 설계합니다 — 분산 시스템과 AI 에이전트.",
+        positioningAfter: " 시스템을 설계합니다: 분산 시스템과 AI 에이전트.",
         explore: "시스템 살펴보기",
       },
       summary: {
-        title: "요약",
+        title: "핵심 요약",
         role: "역할",
         architectOf: "설계 담당",
         projects: "프로젝트",
@@ -1652,8 +1652,8 @@ export const translations: Translations = {
       live: "라이브",
       workByLayer: "레이어별 주요 작업",
       map: {
-        captionHover: "노드에 마우스를 올리면 기술 스택이 보입니다",
-        captionTap: "노드를 탭하면 기술 스택이 보입니다",
+        captionHover: "노드에 마우스를 올려 기술 스택 보기",
+        captionTap: "노드를 탭해 기술 스택 보기",
         title: "시스템 맵",
         filter: "레이어별 필터",
         nodes: "노드",
@@ -1774,7 +1774,7 @@ export const translations: Translations = {
       hero: {
         positioningBefore: "我设计能",
         positioningAccent: "真正上线",
-        positioningAfter: "的系统 —— 分布式系统与 AI 智能体。",
+        positioningAfter: "的系统：分布式系统与 AI 智能体。",
         explore: "探索系统",
       },
       summary: {
@@ -1860,7 +1860,7 @@ export const translations: Translations = {
     },
     ui: {
       skipToContent: "Перейти к содержимому",
-      mainNav: "Основная навигация",
+      mainNav: "Основное меню",
       nav: {
         work: "Проекты",
         gists: "Гисты",
@@ -1892,19 +1892,19 @@ export const translations: Translations = {
       breadcrumb: "Навигационная цепочка",
       published: "Опубликовано",
       updated: "Обновлено",
-      flagship: "Флагманский проект",
+      flagship: "Флагман",
       tldr: "Кратко",
       faq: "Частые вопросы",
       writtenBy: "Автор",
       alsoAvailableIn: "Также доступно на",
-      atAGlance: "Коротко",
+      atAGlance: "Коротко о главном",
       focus: "Специализация",
       openPdf: "Открыть PDF",
       notFoundTitle: "Страница не найдена",
       notFoundBody: "Эта страница не существует или была перемещена.",
       layers: {
         all: "Все",
-        ai: "ИИ и агенты",
+        ai: "AI и агенты",
         platform: "Платформа и инфраструктура",
         oss: "Библиотеки и open source",
         products: "Продукты",
@@ -1912,7 +1912,7 @@ export const translations: Translations = {
       hero: {
         positioningBefore: "Я проектирую системы, которые ",
         positioningAccent: "доходят до продакшена",
-        positioningAfter: " — распределённые системы и ИИ-агенты.",
+        positioningAfter: ": распределённые системы и AI-агенты.",
         explore: "Исследовать систему",
       },
       summary: {

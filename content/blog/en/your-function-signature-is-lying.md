@@ -13,16 +13,16 @@ faq:
   - q: "Why should I use a Result type instead of try/catch in TypeScript?"
     a: "With try/catch, errors are invisible in function signatures, the type of the catch variable is unknown, and async rejections are not reflected in the type system. The Result<T> type models errors as return values, providing type safety. It can collect multiple errors at once and is approximately 300 times faster than throwing exceptions."
   - q: "What is Railway Oriented Programming and how is it applied in TypeScript?"
-    a: "Railway Oriented Programming models your code as a railway line with success and error tracks. Each function acts like a switch — if successful, it forwards to the next step; if an error occurs, it diverts to the error track. The tsentials library brings this paradigm to TypeScript with Result<T>, chain, and fromAsync APIs."
+    a: "Railway Oriented Programming models your code as a railway line with success and error tracks. Each function acts like a switch: if successful, it forwards to the next step; if an error occurs, it diverts to the error track. The tsentials library brings this paradigm to TypeScript with Result<T>, chain, and fromAsync APIs."
   - q: "What is the difference between tsentials, neverthrow, and Effect-TS?"
-    a: "neverthrow offers a simple Result<T, E> type but lacks multi-error collection. Effect-TS is a comprehensive effect system but has a steep learning curve. tsentials strikes a pragmatic balance between the two: multi-error collection, structured errors, a rule engine, DDD support, and three different API styles — without requiring knowledge of category theory."
+    a: "neverthrow offers a simple Result<T, E> type but lacks multi-error collection. Effect-TS is a comprehensive effect system but has a steep learning curve. tsentials strikes a pragmatic balance between the two: multi-error collection, structured errors, a rule engine, DDD support, and three different API styles, all without requiring knowledge of category theory."
   - q: "What does tsentials' RuleEngine do?"
     a: "RuleEngine lets you define business rules as composable functions. RuleEngine.and runs all rules and collects all errors, RuleEngine.linear stops at the first error, and RuleEngine.or requires at least one to pass. Rules are testable, reusable, and inspired by the Specification Pattern in DDD."
 ---
 
 # Your Function Signature Is Lying: Managing Errors as Values in TypeScript
 
-I've been developing with TypeScript for years. I've worked across different technology stacks — from backend services to React Native mobile apps, from Go microservices to Next.js frontends. I applied the same philosophy first in C#, then carried it over to TypeScript. In every project, every team, every codebase, I ran into the same problem: error handling never worked the way I wanted it to.
+I've been developing with TypeScript for years. I've worked across different technology stacks, from backend services to React Native mobile apps, from Go microservices to Next.js frontends. I applied the same philosophy first in C#, then carried it over to TypeScript. In every project, every team, every codebase, I ran into the same problem: error handling never worked the way I wanted it to.
 
 `try/catch` blocks, `throw` statements, `Promise.reject`s. I've used them thousands of times. But no matter how much experience I gained, an uncaught error would inevitably surface in production. Our type system was strong, our tests were comprehensive, yet we still had blind spots when it came to error handling.
 
@@ -45,7 +45,7 @@ function getUser(id: number): User {
 
 This signature tells you it only returns a `User`. But the function can actually return two things: either a `User` or an `Error`. You have no way of knowing about the second case from the signature alone. The calling code can invoke this function without `try/catch`, and the compiler won't give any warning. You won't notice the problem until it crashes in production.
 
-Java has the `throws` keyword. TypeScript doesn't. Your function signature provides incomplete information — it's lying to you.
+Java has the `throws` keyword. TypeScript doesn't. Your function signature provides incomplete information, so it's lying to you.
 
 ### Second: `catch(error)` type is `unknown`
 
@@ -73,7 +73,7 @@ It says `Promise<User>`. But `fetch` can throw a network error. `response.json()
 
 ### And fourth: Performance
 
-Throwing exceptions is not cheap. Creating a stack trace, unwinding the call stack, finding the `catch` block — all of these have a cost. Using a Result type in TypeScript is **approximately 300 times faster** than throwing exceptions. This is not a negligible difference; it has a direct impact, especially in high-traffic APIs and validation-heavy business logic.
+Throwing exceptions is not cheap. Creating a stack trace, unwinding the call stack, finding the `catch` block: all of these have a cost. Using a Result type in TypeScript is **approximately 300 times faster** than throwing exceptions. This is not a negligible difference; it has a direct impact, especially in high-traffic APIs and validation-heavy business logic.
 
 When these four problems come together, "error handling" effectively becomes "error hope management." *I hope this function doesn't throw an error. I hope this `catch` block is enough. I hope I haven't forgotten about async errors.*
 
@@ -93,13 +93,13 @@ Imagine your code as a railway line:
   ─── Error Track ───────────────────────────────────────►
 ```
 
-There are two parallel tracks: the success track and the error track. Each function acts like a railway switch. If the input is successful, it forwards to the next step. If an error occurs, it diverts to the error track. And here's the critical point: **once you enter the error track, subsequent functions are automatically skipped.** The chain doesn't break, the control flow isn't disrupted — the data simply continues along the error track.
+There are two parallel tracks: the success track and the error track. Each function acts like a railway switch. If the input is successful, it forwards to the next step. If an error occurs, it diverts to the error track. And here's the critical point: **once you enter the error track, subsequent functions are automatically skipped.** The chain doesn't break, the control flow isn't disrupted. The data simply continues along the error track.
 
 This model has three core mechanisms:
 
 - **bind** (flatMap/andThen): Takes the successful value and passes it to a function that produces a new result. If there's an error, it doesn't touch it.
 - **map**: Transforms the successful value and automatically wraps the result again. If there's an error, it doesn't touch it.
-- **match**: At the end of the chain, it handles success and error cases separately. There's no escape — you must handle both cases.
+- **match**: At the end of the chain, it handles success and error cases separately. There's no escape: you must handle both cases.
 
 ### Monadic or Applicative?
 
@@ -121,7 +121,7 @@ As Scott Wlaschin emphasized: "*Validation is being done sequentially. That's wh
 
 Martin Fowler approaches the same problem from a different angle: "*Replace Throwing Exceptions with Notification in Validations.*" In other words, instead of throwing errors one by one, collect them and report them together.
 
-These two approaches — Railway Oriented Programming and the Notification Pattern — form the philosophical foundation of `tsentials`.
+These two approaches, Railway Oriented Programming and the Notification Pattern, form the philosophical foundation of `tsentials`.
 
 ### Should it be used everywhere?
 
@@ -131,7 +131,7 @@ No. Scott Wlaschin himself wrote an article titled "Against Railway-Oriented Pro
 - In a completely irrecoverable situation (panic), throwing an exception is the right thing to do
 - Modeling every possible I/O error with Result can be overkill
 
-ROP is ideal for **domain errors** and **business logic validation**. Not for infrastructure errors like a network connection dropping, but for expected errors that need to be handled — like "the user is under 18." tsentials embraces this distinction by providing type-safe error handling in the domain layer without trying to leak into the infrastructure layer.
+ROP is ideal for **domain errors** and **business logic validation**. Not for infrastructure errors like a network connection dropping, but for expected errors that need to be handled, like "the user is under 18." tsentials embraces this distinction by providing type-safe error handling in the domain layer without trying to leak into the infrastructure layer.
 
 ## tsentials: Pragmatic functional programming
 
@@ -194,7 +194,7 @@ The control flow is linear, predictable, and type-safe.
 
 There are three different usage styles in the same library. Because teams are different; habits are different.
 
-**Style 1 — Pure functions** (for those who love functional programming):
+**Style 1: Pure functions** (for those who love functional programming):
 
 ```typescript
 const result = Result.then(
@@ -207,7 +207,7 @@ const result = Result.then(
 );
 ```
 
-**Style 2 — Fluent chaining** (for those with OOP habits):
+**Style 2: Fluent chaining** (for those with OOP habits):
 
 ```typescript
 const result = chain(Result.success(user))
@@ -217,7 +217,7 @@ const result = chain(Result.success(user))
   .unwrap(); // Result<Profile> — exits the chain, not the raw value
 ```
 
-**Style 3 — Async builder** (for those who love modern async/await):
+**Style 3: Async builder** (for those who love modern async/await):
 
 ```typescript
 const result = await fromAsync(fetchUser(id))
@@ -261,7 +261,7 @@ const registrationRules = RuleEngine.and(isAdult, hasValidEmail, hasAcceptedTerm
 
 `RuleEngine.and` runs all rules and **collects all errors**. If the user is 16 years old and the email is wrong, they see both errors at once.
 
-`RuleEngine.linear` runs sequentially — it stops at the first error. It's ideal for dependent steps: first check the format, then look up in the database.
+`RuleEngine.linear` runs sequentially. It stops at the first error. It's ideal for dependent steps: first check the format, then look up in the database.
 
 `RuleEngine.or` requires at least one to pass. `RuleEngine.if` provides conditional branching.
 
@@ -271,7 +271,7 @@ Rules are just functions. They're testable, composable, and reusable. They're in
 
 tsentials is not just a Result library. It's a toolkit designed around a consistent philosophy, consisting of 19 modules:
 
-### Maybe<T> — The solution to the "billion-dollar mistake"
+### Maybe<T>: The solution to the "billion-dollar mistake"
 
 Tony Hoare said in 2009 that inventing the null reference was his "*billion-dollar mistake.*" In TypeScript, `T | undefined` covers most cases but lacks composability. `Maybe<T>` fills this gap:
 
@@ -290,11 +290,11 @@ There are bridge functions between `Result` and `Maybe`. Is a `Maybe`'s `None` a
 maybeToResult(Maybe.from(user), Err.notFound('User.Missing', 'User not found'));
 ```
 
-### These<E, A> — Partial success
+### These<E, A>: Partial success
 
 `Result` is either success or failure. But in the real world, there's a third state: **partial success**. You're parsing a CSV file; out of 1000 rows, 997 are correct, 3 are erroneous. Should you reject all of them, or swallow the errors? `These<E, A>` offers a third path: carrying both the result and the warnings together. This type doesn't exist in any of the competing libraries.
 
-### pipe and flow — Functional composition
+### pipe and flow: Functional composition
 
 ```typescript
 const processUser = flow(
@@ -309,7 +309,7 @@ const result = processUser(user);
 
 `pipe` starts with a value and applies functions sequentially. `flow` produces a function. The same concept as fp-ts, built into tsentials.
 
-### NonEmptyArray<T> — Making impossible states unrepresentable
+### NonEmptyArray<T>: Making impossible states unrepresentable
 
 Scott Wlaschin's famous principle: "*Making Illegal States Unrepresentable.*" If you have an array that must not be empty, express this **in the type system**:
 
@@ -321,7 +321,7 @@ function head<T>(as: NonEmptyArray<T>): T {  // NOT T | undefined, directly T
 
 The `head` function never returns `undefined` because its type excludes empty arrays. The best way to eliminate the possibility of an error is to make the error impossible in the first place.
 
-### DDD patterns — ORM-independent domain model
+### DDD patterns: ORM-independent domain model
 
 ```typescript
 class Order {
@@ -337,11 +337,11 @@ class Order {
 }
 ```
 
-Not inheritance, **composition**. `createEntityBase()` provides domain events and an audit trail. `createSoftDeletable()` adds soft delete. No matter which ORM you use — TypeORM, Prisma, Drizzle — your domain model stays independent.
+Not inheritance, **composition**. `createEntityBase()` provides domain events and an audit trail. `createSoftDeletable()` adds soft delete. No matter which ORM you use (TypeORM, Prisma, Drizzle), your domain model stays independent.
 
 The `DateTimeProvider` abstraction makes time testable. In production, `SystemDateTimeProvider.utcNow()`; in tests, `createFakeDateTimeProvider(new Date('2024-06-01'))`. Time is now a dependency, not a hardcoded value.
 
-### HTTP and JSON — APIs that never throw
+### HTTP and JSON: APIs that never throw
 
 ```typescript
 // Never throws exceptions. Network errors, 404, 500... all become Result<T>
@@ -365,7 +365,7 @@ const user = parseAndValidate<User>(raw, isUser);    // Result<User>
 
 A direct application of Alexis King's "Parse, Don't Validate" principle. `JSON.parse` throws; `safeJsonParse` doesn't. `parseAndValidate` both parses and validates, returning the result in a type-safe manner.
 
-### Eq, Ord, Predicate — Pragmatic type classes
+### Eq, Ord, Predicate: Pragmatic type classes
 
 ```typescript
 const eqUser = Eq.struct({ id: Eq.number, name: Eq.string });
@@ -376,7 +376,7 @@ const hasVerifiedEmail = Predicate.from((u: User) => u.emailVerified);
 const isEligible = Predicate.all(isAdult, isActive, hasVerifiedEmail);
 ```
 
-The same power as fp-ts without the category theory jargon. Structural equality, type-safe ordering, composable boolean functions — all built in.
+The same power as fp-ts without the category theory jargon. Structural equality, type-safe ordering, composable boolean functions, all built in.
 
 ## Design decisions
 
@@ -404,7 +404,7 @@ One import, dual usage. This feature that TypeScript offers keeps the API extrem
 
 There are alternatives on the market. Each has its place:
 
-**neverthrow** is the right choice if: Your only need is a simple `Result<T, E>` type, you don't need applicative validation, and you want minimal API surface area. It's lightweight, clear, and quick to get started with. However, there have been recent signs of neglect — PRs have gone unreviewed for months.
+**neverthrow** is the right choice if: Your only need is a simple `Result<T, E>` type, you don't need applicative validation, and you want minimal API surface area. It's lightweight, clear, and quick to get started with. However, there have been recent signs of neglect: PRs have gone unreviewed for months.
 
 **Effect-TS** is the right choice if: You need fiber-based concurrency, built-in dependency injection, and resilience patterns like retry/circuit breaker. It's a full-blown effect system. The learning curve is steep and the bundle size is large, but it pays for itself in complex systems.
 
@@ -464,7 +464,7 @@ If the age check fails and the password is weak, the user sees **both errors at 
 
 Error handling paradigms are changing. The error-as-value approach from Go and Rust has made its way into the TypeScript world. `try/catch` is being replaced by explicitly modeling errors as the function's return value.
 
-This was exactly my motivation in creating tsentials: *pragmatic functional programming*. Bringing the practical benefits of railway-oriented programming to TypeScript developers without diving into the depths of category theory. I applied the same philosophy first in C#; when porting it to TypeScript, I took full advantage of the language's strengths — discriminated unions, type narrowing, namespace merging.
+This was exactly my motivation in creating tsentials: *pragmatic functional programming*. Bringing the practical benefits of railway-oriented programming to TypeScript developers without diving into the depths of category theory. I applied the same philosophy first in C#; when porting it to TypeScript, I took full advantage of the language's strengths: discriminated unions, type narrowing, namespace merging.
 
 This library contains 19 modules, 1079 tests, and a consistent design philosophy. It can be used everywhere, from large-scale enterprise projects to small open-source tools.
 
@@ -478,7 +478,7 @@ npx skills add senrecep/tsentials
 
 `npm install` installs your package; `npx skills add` ensures your AI agent *uses it correctly*.
 
-If you're currently struggling with `try/catch` blocks, dealing with collecting validation errors one by one, or trying to guess when your functions might throw — maybe it's time to change your perspective.
+If you're currently struggling with `try/catch` blocks, dealing with collecting validation errors one by one, or trying to guess when your functions might throw, maybe it's time to change your perspective.
 
 ### Getting started
 

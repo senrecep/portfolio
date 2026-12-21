@@ -16,35 +16,35 @@
   },
   "skills": [
     {
-      "name": "AI、エージェント＆自動化",
+      "name": "AI・エージェント・自動化",
       "icon": "brain",
       "items": [
         {
-          "name": "Agentic AI Frameworks（例：AutoGen）",
+          "name": "エージェント型AIフレームワーク（AutoGenなど）",
           "level": "熟練",
           "levelType": "proficient",
           "icon": "bot"
         },
         {
-          "name": "LLM統合＆ファインチューニング",
+          "name": "LLM統合とファインチューニング",
           "level": "エキスパート",
           "levelType": "expert",
           "icon": "sparkles"
         },
         {
-          "name": "Vector DBs＆セマンティックキャッシュシステム",
+          "name": "ベクトルDBとセマンティックキャッシュ",
           "level": "熟練",
           "levelType": "proficient",
           "icon": "search"
         },
         {
-          "name": "AIワークフロー＆自動化",
+          "name": "AIワークフローと自動化",
           "level": "エキスパート",
           "levelType": "expert",
           "icon": "workflow"
         },
         {
-          "name": "自動化コスト最適化戦略",
+          "name": "自動コスト最適化戦略",
           "level": "熟練",
           "levelType": "proficient",
           "icon": "trending-down"
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "アーキテクチャ＆バックエンド",
+      "name": "コアアーキテクチャとバックエンド",
       "icon": "code",
       "items": [
         {
@@ -62,7 +62,7 @@
           "icon": "code-2"
         },
         {
-          "name": "Microservices & Domain-Driven Design (DDD)",
+          "name": "マイクロサービスとドメイン駆動設計（DDD）",
           "level": "エキスパート",
           "levelType": "expert",
           "icon": "blocks"
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "データ＆メッセージング",
+      "name": "データとメッセージング",
       "icon": "database",
       "items": [
         {
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "Cloud Native & DevOps",
+      "name": "クラウドネイティブとDevOps",
       "icon": "cloud",
       "items": [
         {
@@ -128,13 +128,13 @@
           "icon": "cloud"
         },
         {
-          "name": "Docker＆コンテナ化",
+          "name": "Dockerとコンテナ化",
           "level": "熟練",
           "levelType": "proficient",
           "icon": "container"
         },
         {
-          "name": "CI/CDパイプラインアーキテクチャ",
+          "name": "CI/CDパイプライン設計",
           "level": "熟練",
           "levelType": "proficient",
           "icon": "git-branch"
@@ -148,7 +148,7 @@
       ]
     },
     {
-      "name": "フロントエンド＆APIレイヤー",
+      "name": "フロントエンドとAPIレイヤー",
       "icon": "monitor",
       "items": [
         {
@@ -206,18 +206,18 @@
   "projects": [
     {
       "title": "Easyapp",
-      "description": "モバイルミニアプリの作成・収益化のためのAI搭載ノーコードプラットフォーム, リンクでアクセス可能、ダウンロード不要。ユーザーはビジネスを説明するだけで、AIが1分以内にプッシュ通知・ポイントプログラム・アプリ内決済・予約など20以上のサービスを備えた本番対応アプリを生成します。16カテゴリの独自アプリストアを保有。250,000人以上が利用するマイクロサービス基盤のアーキテクチャと開発をリードしました。",
+      "year": "2022",
+      "description": "リンクからすぐに使え、ダウンロード不要のモバイルミニアプリを作成・収益化できる、AI搭載のノーコードプラットフォーム。ユーザーがビジネスを説明すると、AIが1分以内に本番運用可能なアプリを生成します。プッシュ通知、ロイヤルティプログラム、アプリ内決済、予約管理をはじめ、20以上のサービスを標準搭載。16カテゴリにわたる独自のアプリストアも備えています。250,000人以上のユーザーを支えるマイクロサービス基盤のアーキテクチャと開発を主導しました。",
       "projectUrl": "https://easyapp.ai",
       "flagship": true,
-      "tags": ["AI", "モバイル", "No-Code"],
+      "tags": ["AI", "Mobile", "No-Code"],
       "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/c3/c4/a2c3c4dc-9089-8d16-0579-06850a46c631/AppIconProduction-0-0-1x_U007emarketing-0-6-0-85-220.png/230x0w.webp",
-      "year": "2022",
       "layer": "ai"
     },
     {
       "title": "aciktir.io",
       "year": "2026",
-      "description": "レストラン管理とQRコードベースの注文のためのAI搭載SaaSプラットフォーム。カンバンボードで注文・レシート・分析を管理し、商品・カテゴリ・クーポン・オプショングループ・クロスセル・パッケージメニューを含むカタログ管理に対応。複数店舗管理、チーム管理、テーブルグループ化、複数注文タイプをサポート。顧客はQR Webメニュー、AIチャットボット、またはWhatsApp AIボットで注文できます。",
+      "description": "レストラン管理とQRオーダーのためのAI搭載SaaSプラットフォーム。店舗は注文、レシート、分析をカンバンボードで管理でき、カタログ管理では商品、カテゴリ、クーポン、オプショングループ、クロスセル、セットメニューに対応します。複数店舗の管理、チームのアクセス制御、テーブルのグループ化、複数の注文形態（店内飲食、テイクアウト、デリバリー）をサポート。顧客はQRウェブメニュー、AIチャットボット、WhatsApp AIボットから注文できます。",
       "projectUrl": "https://aciktir.io/",
       "tags": [
         "SaaS",
@@ -225,14 +225,15 @@
         "Next.js",
         "TypeScript",
         "PostgreSQL",
-        "マルチテナント"
+        "Multi-tenant"
       ],
       "imageUrl": "/images/project-aciktirio.png",
       "layer": "ai"
     },
     {
       "title": "QMS - 品質管理システム",
-      "description": "2つのコアモジュールを持つエンタープライズグレードの品質管理システム：文書管理（DMS） - 完全な改訂履歴、二段階承認ワークフロー、ターゲット配布、追跡された閲覧確認；是正処置要求（CAR/DFI） - ISO 9001準拠の8ステップワークフロー、根本原因分析、チームとコスト追跡付き是正処置管理、プロフェッショナルPDFレポート。Redis Pub/Sub経由のリアルタイムSSE通知、BullMQを通じた自動リマインダーとエスカレーション付き非同期メール配信、ロールベースのアクセス制御、完全な監査証跡を搭載。Next.js 16、Bun、TypeScript、PostgreSQL（Drizzle ORM）、Redisで構築。",
+      "year": "2024",
+      "description": "ISO 9001規格に基づくエンタープライズ向け品質管理システム。2段階の承認ワークフロー、改訂履歴、配布管理、既読確認を備えた文書管理に加え、8ステップのワークフロー、根本原因分析、コスト追跡、PDFレポートを備えた是正処置（CAR/DFI）モジュールを搭載。RedisによるリアルタイムSSE通知、BullMQによる非同期メール配信、ロールベースのアクセス制御も備えています。",
       "projectUrl": "https://github.com/senrecep/qms",
       "tags": [
         "Next.js",
@@ -243,54 +244,63 @@
         "Docker"
       ],
       "imageUrl": "/images/project-qms.svg",
-      "year": "2024",
+      "layer": "products"
+    },
+    {
+      "title": "ポートフォリオテンプレート",
+      "year": "2025",
+      "description": "高速でSEOに最適化されたポートフォリオテンプレート。言語数の制限なし、ダーク／ライトテーマ、あらゆる職種に合わせて自由にカスタマイズできるセクションを備えています。Next.js 15とReact 19で構築。MITライセンス。",
+      "projectUrl": "https://github.com/senrecep/portfolio",
+      "featured": true,
+      "tags": ["Next.js", "React", "TypeScript", "i18n", "Open Source"],
+      "imageUrl": "/images/project-portfolio.webp",
       "layer": "products"
     },
     {
       "title": "CSharpEssentials",
-      "description": "Result Pattern、Any Pattern、Maybe Patternなどの一般的なデザインパターンを実装するためのフレームワークを含む、必須のビルディングブロックを提供することでC#開発を簡素化。",
-      "projectUrl": "https://github.com/senrecep/CSharpEssentials",
-      "tags": ["C#", ".NET", "Design Patterns", "関数型プログラミング"],
-      "imageUrl": "https://raw.githubusercontent.com/senrecep/CSharpEssentials/refs/heads/main/icon.png",
       "year": "2023",
+      "description": "C#開発をシンプルにするビルディングブロック集。Result Pattern、Any Pattern、Maybe Patternなど、よく使われるデザインパターンのためのフレームワークを含みます。",
+      "projectUrl": "https://github.com/senrecep/CSharpEssentials",
+      "tags": ["C#", ".NET", "Design Patterns", "Functional Programming"],
+      "imageUrl": "https://raw.githubusercontent.com/senrecep/CSharpEssentials/refs/heads/main/icon.png",
       "layer": "oss"
     },
     {
       "title": "tsentials",
-      "description": "Railway-Oriented ProgrammingによるTypeScriptエラー処理の簡素化。Result<T>、Maybe<T>、ルールエンジン、DDDパターン、20以上のコンポーザブルモジュールを提供し、依存関係ゼロで型安全な関数型プログラミングを実現します。",
+      "year": "2025",
+      "description": "Railway Oriented ProgrammingでTypeScriptのエラー処理をシンプルにします。Result<T>、Maybe<T>、Rule Engine、DDDパターン、そして組み合わせ可能な20以上のモジュールを提供し、依存関係ゼロで型安全な関数型プログラミングを実現します。",
       "projectUrl": "https://github.com/senrecep/tsentials",
       "tags": [
         "TypeScript",
-        "関数型プログラミング",
-        "エラー処理",
+        "Functional Programming",
+        "Error Handling",
         "DDD",
-        "オープンソース"
+        "Open Source"
       ],
       "imageUrl": "https://raw.githubusercontent.com/senrecep/tsentials/refs/heads/main/assets/logo-128.png",
-      "year": "2025",
       "layer": "oss"
     },
     {
       "title": "Aspire Microservice Starter Template",
-      "description": ".NET Aspire Frameworkで構築された、本番環境対応のマイクロサービススターターテンプレート。サービスのデフォルト設定、ヘルスチェック、分散トレーシング、コンテナオーケストレーションをすぐに利用可能, 観測可能なクラウドネイティブサービスを構築するための体系的な基盤。",
+      "year": "2024",
+      "description": "Aspire Frameworkで構築した、.NETマイクロサービス向けの本番対応スターターテンプレート。サービスのデフォルト設定、ヘルスチェック、分散トレーシング、コンテナオーケストレーションを最初から備え、可観測性の高いクラウドネイティブなサービスを構築するための整った土台を提供します。",
       "projectUrl": "https://github.com/senrecep/Aspire",
       "tags": [".NET", "Aspire", "Microservices"],
       "imageUrl": "https://raw.githubusercontent.com/senrecep/Aspire/refs/heads/main/icon.png",
-      "year": "2024",
       "layer": "platform"
     },
     {
       "title": "Pixfete",
       "year": "2025",
-      "description": "イベント向けのセルフホスト型フォト共有プラットフォーム。ゲストはQRコードをスキャンしてスマートフォンから写真や動画をアップロードし、管理者の承認後に共有ギャラリーに表示されます。ブラウザ内動画再エンコード、マルチストレージ対応（Cloudflare R2、Google Drive、ローカルディスク）、カウントダウン、地図、WhatsAppフォールバックを搭載。",
+      "description": "セルフホスト型のイベント写真共有プラットフォーム。ゲストはQRコードを読み取ってスマートフォンから写真や動画をアップロードでき、管理者の確認後に共有ギャラリーへ表示されます。ブラウザ内での動画再エンコード、複数のストレージバックエンド（Cloudflare R2、Google Drive、ローカルディスク）、イベントのカウントダウン、会場マップ、アップロード用のWhatsAppフォールバックを備えています。",
       "projectUrl": "https://github.com/senrecep/pixfete",
       "tags": [
         "Next.js",
         "TypeScript",
         "Bun",
         "SQLite",
-        "セルフホスト",
-        "オープンソース"
+        "Self-Hosted",
+        "Open Source"
       ],
       "imageUrl": "https://raw.githubusercontent.com/senrecep/pixfete/main/assets/logo.webp",
       "layer": "products"
@@ -298,59 +308,50 @@
     {
       "title": "Invitra",
       "year": "2025",
-      "description": "結婚式やイベント向けのリアルタイムゲスト管理システム。ゲストを名前、潜在的・確定人数、優先グループ、交通手段、担当者別に追跡。ライブダッシュボードはWebSocketを通じて複数の担当者間で収容統計、グループ別内訳、交通データをリアルタイム同期します。",
+      "description": "結婚式やイベントのためのリアルタイム招待客管理システム。招待客を名前、見込み人数と確定人数、優先グループ、移動手段、担当者ごとに管理できます。ライブダッシュボードはWebSocketを通じて、収容状況の統計、グループ別の内訳、移動手段のデータを複数の担当者間で同時に同期します。",
       "projectUrl": "https://github.com/senrecep/invitra",
       "tags": [
         "Next.js",
         "TypeScript",
         "PostgreSQL",
         "Socket.io",
-        "リアルタイム",
-        "オープンソース"
+        "Real-time",
+        "Open Source"
       ],
       "imageUrl": "https://raw.githubusercontent.com/senrecep/invitra/main/public/icons/icon-512.png",
       "layer": "products"
     },
     {
-      "title": "Career & Salary Comparison Simulator",
-      "description": "SGK被雇用者（4/a）とBağ-Kur自営業者（4/b）の手取り収入を比較するトルコ最も包括的な給与比較ツール。2026年TES改革シミュレーション、若手起業家および輸出サービス免除、TRY/USD通貨対応で総支給額・手取り額・税金・保険料・雇用主コストを計算します。",
+      "title": "キャリア・給与比較シミュレーター",
+      "year": "2025",
+      "description": "SGK会社員（4/a）とBağ-Kur自営業者（4/b）の手取り収入を計算・比較できる、トルコで最も包括的な給与比較ツール。額面／手取り給与、税金、保険料、雇用主負担を網羅し、2026年TES改革のシミュレーション、若手起業家およびサービス輸出の免除、TRY／USDの通貨表示に対応しています。",
       "projectUrl": "https://salary-sim.senrecep.com/",
-      "tags": ["JavaScript", "ファイナンス", "税金", "SGK", "Bağ-Kur"],
+      "tags": ["JavaScript", "Finance", "Tax", "SGK", "Bağ-Kur"],
       "imageUrl": "https://salary-sim.senrecep.com/icon.png",
-      "year": "2025",
-      "layer": "products"
-    },
-    {
-      "title": "ポートフォリオテンプレート",
-      "description": "無制限の言語サポート、ダーク/ライトテーマ、あらゆる職業に対応できる完全カスタマイズ可能なセクションを備えた、高速でSEO最適化されたポートフォリオテンプレート。Next.js 15とReact 19で構築。MITライセンス。",
-      "projectUrl": "https://github.com/senrecep/portfolio",
-      "featured": true,
-      "tags": ["Next.js", "React", "TypeScript", "i18n", "オープンソース"],
-      "imageUrl": "/images/project-portfolio.webp",
-      "year": "2025",
       "layer": "products"
     },
     {
       "title": "yontu",
-      "description": "トルコ語のヒューマナイザー、TDK準拠の綴り・句読点リンター、そしてAIエージェント向けのスタイルガイドです。トルコ語の文章に現れるAI特有の言い回しや翻訳調を検出し、TDKの規則に照らして確認したうえで、28のジャンルのいずれかに文体を合わせます。エージェントスキル、依存関係のないオフラインPython CLI、stdioまたはHTTPで動く手書きのMCPサーバーとして提供しています。忠実性ゲートが、数字、日付、名前、URLが増えた書き換えを拒否します。プラグインはClaude Code、Codex、Copilotなどに対応し、英語の文章向けにyontu-englishもあります。人間とモデルが書いた文章のコーパスyontu-derlemがリンターの調整に使われています。",
+      "year": "2026",
+      "description": "AIエージェント向けのトルコ語ヒューマナイザー、TDKの綴り・句読点リンター、スタイルガイド。トルコ語の文章に含まれるAIらしさや翻訳調のパターンを検出し、TDKの規則と照合したうえで、28のジャンルのいずれかに合わせて言い回しを整えます。エージェントスキル、依存関係のないオフラインPython CLI、stdioまたはHTTPで動く手書きのMCPサーバーとして提供。忠実性ゲートが、数値、日付、名前、URLを追加する書き換えをすべて拒否します。プラグインはClaude Code、Codex、Copilotなどに対応し、英語の文章はyontu-englishが扱います。人間とモデルが書いたテキストのコーパスyontu-derlemで、リンターを調整しています。",
       "projectUrl": "https://github.com/senrecep/yontu",
       "tags": ["Python", "MCP", "Linter", "Agent Skills", "NLP", "Turkish"],
       "imageUrl": "/images/projects/yontu.svg",
-      "year": "2026",
       "layer": "ai"
     },
     {
       "title": "drover",
-      "description": "コーディングエージェントを動かすために作られたターミナルアプリHerdr向けの、レイアウトと単体で使えるモッド集です。アイコンレールに折りたためるスペースとエージェントのサイドバー、実行ボタン付きのタブバー、ファイル、レビュー、git、ポート、プルリクエスト、データ、Simulatorビューを切り替えられるサイドパネルを追加します。Gitダイアログ、ファイルビューア兼エディタ、TODOボード付きのSQLiteブラウザなど、各モッドは個別にインストールできます。モッドはローカルツールを引数リストで呼び出し、破壊的な操作の前には必ず確認を求めます。",
+      "year": "2026",
+      "description": "コーディングエージェントを動かすためのターミナルアプリHerdr向けの、レイアウトと単体で使えるMod群。アイコンレールに折りたためるスペース・エージェント用サイドバー、実行ボタン付きのタブバー、ファイル、レビュー、git、ポート、プルリクエスト、データ、Simulatorビューを切り替えられるサイドパネルを追加します。Gitダイアログ、ファイルビューア兼エディタ、TODOボード付きのSQLiteブラウザなど、各Modは個別にインストールできます。Modはローカルツールを引数リストで呼び出し、破壊的な操作の前には必ず確認を求めます。",
       "projectUrl": "https://github.com/senrecep/drover",
       "tags": ["JavaScript", "Herdr", "Developer Tools", "Terminal"],
       "imageUrl": "/images/projects/drover.webp",
-      "year": "2026",
       "layer": "oss"
     },
     {
       "title": "Open Developer Wrapped",
-      "description": "「Wrapped」型の年間まとめの考え方を取り入れた、セルフホスト可能なオープンソースの開発者分析・年間振り返りプラットフォームです。GitHub(Enterprise Serverを含む)、GitLab(セルフマネージドを含む)、Bitbucket Cloudに対応します。各インスタンスは独自のプロバイダー認証情報とデータベースを使い、連携は読み取り専用、権限は最小限で、ソースコードは収集しません。プロバイダーが数値を提供できない場合は、推定せずにその旨を表示します。ダッシュボード、共有とエクスポート、オプトインの公開ページ、管理用CLI、バックアップと復元に対応したDockerデプロイ、独自のプライバシーポリシーを持つホスト型インスタンスを備えています。",
+      "year": "2026",
+      "description": "Wrapped形式の年間サマリーを意識した、セルフホスト可能なオープンソースの開発者分析・年間振り返りプラットフォーム。Enterprise Serverを含むGitHub、セルフマネージド環境を含むGitLab、Bitbucket Cloudに対応しています。各インスタンスは独自のプロバイダー認証情報とデータベースを使い、連携は読み取り専用、権限は最小限で、ソースコードは収集しません。プロバイダーが数値を提供できない場合は、推測せずにその旨を表示します。ダッシュボード、共有とエクスポート、オプトイン方式の公開ページ、管理用CLI、バックアップと復元に対応したDockerデプロイ、独自のプライバシーポリシーを持つホスト版インスタンスを備えています。",
       "projectUrl": "https://wrapped.senrecep.com",
       "tags": [
         "TypeScript",
@@ -361,54 +362,54 @@
         "Bitbucket"
       ],
       "imageUrl": "/images/projects/open-developer-wrapped.png",
-      "year": "2026",
       "layer": "platform"
     },
     {
       "title": "ccpulse",
-      "description": "Claude Code向けの高速で設定可能なステータスラインです。Goで書かれた単一バイナリで、ランタイムもネットワーク通信も不要です。マスクしたメールアドレス付きの利用中アカウント、モデル、コンテキストウィンドウの使用量、制限到達の時期を予測するペース表示付きの5時間制限と週間制限を表示します。狭いターミナルに合わせて縮み、gitの状態をバックグラウンドでキャッシュし、レイアウト、色、しきい値はスキーマ付きの単一JSONファイルから読み込みます。チェックサム検証付きのスクリプトまたはgo installでインストールできます。",
+      "year": "2026",
+      "description": "Claude Code向けの高速で設定可能なステータスライン。Goで書かれた単一バイナリで、ランタイム不要、ネットワーク通信も行いません。マスクしたメールアドレス付きのアクティブなアカウント、モデル、コンテキストウィンドウの使用量、5時間と週ごとの上限を表示し、ペースインジケーターで上限に達する時期を予測します。狭いターミナルに合わせて表示を縮め、git statusはバックグラウンドでキャッシュし、レイアウト、色、しきい値はスキーマ付きの単一JSONファイルから読み込みます。チェックサム検証付きスクリプトまたはgo installでインストールできます。",
       "projectUrl": "https://github.com/senrecep/ccpulse",
       "tags": ["Go", "CLI", "Claude Code", "Developer Tools"],
       "imageUrl": "/images/projects/ccpulse.webp",
-      "year": "2026",
       "layer": "ai"
     },
     {
       "title": "Geolyt",
-      "description": "生成エンジン最適化(GEO)の分析サービスです。送信されたURLを取得し、AIによる引用されやすさ、ブランド権威性、コンテンツ品質、技術基盤、構造化データ、プラットフォーム最適化の6つの重み付けされた観点でスコアを付けます。出力は0から100の準備度スコア、優先順位付きの指摘事項、PDFレポートです。定期的な再監査、複数のAIエンジンにまたがる可視性のモニタリング、AIクローラーの訪問を調べるサーバーログ分析、アラート、OpenTelemetryトレースも備えています。Bun、Elysia、DrizzleによるPostgreSQL、BullMQ、Next.js 16で構築し、SSRF対策とエラー処理用のtsentialsを使っています。",
+      "year": "2026",
+      "description": "生成エンジン最適化（GEO）の分析サービス。送信されたURLを取得し、AIによる引用されやすさ、ブランドの権威性、コンテンツの質、技術的基盤、構造化データ、プラットフォーム最適化という6つの重み付け指標で評価します。出力は0から100までの対応度スコア、優先度順の指摘事項、PDFレポートです。定期的な再監査、複数のAIエンジンにおける可視性モニタリング、AIクローラーの訪問を対象としたサーバーログ分析、アラート、OpenTelemetryトレーシングも提供します。Bun、Elysia、DrizzleとPostgreSQL、BullMQ、Next.js 16で構築し、SSRF対策を施し、エラー処理にはtsentialsを使用しています。",
       "tags": ["Bun", "Elysia", "PostgreSQL", "Next.js", "BullMQ", "GEO"],
       "imageUrl": "/images/projects/geolyt.webp",
-      "year": "2026",
       "layer": "platform"
     },
     {
       "title": "Pontri",
-      "description": "Claude、ChatGPT、Claude Code、Codexなどのクライアントに対して、OAuth 2.1で保護されたリモートMCPエンドポイントを1つだけ公開する、プライベートでセルフホスト型のマルチテナントAIハブです。設計には、デフォルト拒否のポリシーエンジンと監査ログを備えたMCPゲートウェイ、トークンをクライアントから遠ざける接続ボールト、検索できるスキルカタログ、スコープ付きのメモリとナレッジ、決定論的なワークフロー、バックグラウンドジョブが含まれます。Postgres上のTypeScriptモノレポとpg-bossで構築する計画で、アーキテクチャは番号付きの決定記録に残しています。",
+      "year": "2026",
+      "description": "Claude、ChatGPT、Claude Code、Codexなどのクライアントに、OAuth 2.1で保護された単一のリモートMCPエンドポイントを公開する、プライベートでセルフホスト型のマルチテナントAIハブ。設計には、デフォルト拒否のポリシーエンジンと監査ログを備えたMCPゲートウェイ、トークンをクライアントから切り離す接続ボールト、検索可能なスキルカタログ、スコープ付きのメモリとナレッジ、決定論的なワークフロー、バックグラウンドジョブが含まれます。Postgresとpg-bossを使うTypeScriptのモノレポとして計画しており、アーキテクチャは番号付きの意思決定記録に残しています。",
       "tags": ["TypeScript", "MCP", "OAuth 2.1", "Postgres", "Architecture"],
       "imageUrl": "/images/projects/pontri.svg",
-      "year": "2026",
       "layer": "ai"
     },
     {
       "title": "Voice AI",
-      "description": "電話通話向けの音声アシスタントプラットフォームで、サーバーとNext.jsクライアントを持つBunワークスペースとして構築しています。サーバーには、音声リサンプリング付きのAudioSocketテレフォニー層、セッションキュー、Gemini連携、ナレッジベースに対する検索、Drizzleを使ったPostgreSQLスキーマ、定期バックグラウンドジョブが含まれます。連携先はGoogle Calendar、NetgsmによるSMS、メール、予約システムAPIです。クライアントはビジュアルなフロー編集にReact Flowを使い、管理画面と顧客管理画面を備えています。",
+      "year": "2026",
+      "description": "電話通話向けの音声アシスタントプラットフォーム。サーバーとNext.jsクライアントで構成されたBunワークスペースとして構築しています。サーバーには、音声リサンプリング付きのAudioSocket電話レイヤー、セッションキュー、Gemini連携、ナレッジベースを対象とした検索、DrizzleによるPostgreSQLスキーマ、定期実行のバックグラウンドジョブが含まれます。連携先はGoogleカレンダー、NetgsmによるSMS、メール、予約システムAPIです。クライアントはReact Flowによるビジュアルなフロー編集に加え、管理画面と顧客管理画面を備えています。",
       "tags": ["Bun", "Gemini", "Telephony", "RAG", "Next.js", "PostgreSQL"],
       "imageUrl": "/images/projects/voiceai.webp",
-      "year": "2026",
       "layer": "ai"
     },
     {
-      "title": "シングルサーバー自己ホスト基盤",
-      "description": "複数のアプリとメールサーバーを1台のサーバーで動かし、インターネットに向けてWebポートを一切開けない構成です。Web通信はサーバー側から外向きに張ったCloudflare Tunnel経由で届き、管理画面はメールで届くワンタイムコードの背後に置き、運用管理は鍵認証のTailscale経由に限っています。CoolifyがGitHubへのプッシュごとにデプロイし、プロジェクトごとに独立したDockerネットワークを割り当てます。Resticが暗号化した夜間バックアップをR2に送り、毎週日曜にサンプルを復元して検証します。ヘルススクリプトがUptime Kumaと外部モニターに報告し、アラートはntfyで通知されます。",
+      "title": "シングルサーバーのセルフホスト基盤",
+      "year": "2026",
+      "description": "インターネットにWebポートを一切開けずに、複数のアプリとメールサーバーを動かす単一サーバー。Webトラフィックはサーバーから外向きに張ったCloudflare Tunnel経由で届き、管理パネルはメールで送られるワンタイムコードで保護し、管理作業は鍵認証のTailscale経由でのみ行います。CoolifyはGitHubへのプッシュごとにデプロイし、プロジェクトごとに専用のDockerネットワークを割り当てます。Resticは暗号化したバックアップを毎晩R2へ送り、毎週日曜にサンプルを復元して検証します。ヘルスチェックスクリプトはUptime Kumaと外部モニターに報告し、アラートはntfyで通知します。",
       "tags": ["Coolify", "Cloudflare Tunnel", "Tailscale", "restic", "DevOps"],
       "imageUrl": "/images/projects/self-hosted-platform.webp",
-      "year": "2026",
       "projectUrl": "/en/blog/after-code-got-cheap",
       "layer": "platform"
     },
     {
       "title": "Kefken Ahşap",
-      "description": "木工と内装を手がける事業者向けの、多言語対応のポートフォリオ兼見積もり依頼サイトです。右から左へ書くアラビア語を含む5言語で公開しています。Next.js 16とPayload CMS 3で構築し、翻訳されたURL、hreflang、カテゴリ分けされたフォトギャラリー、プロジェクト、ガイド、問い合わせを管理する管理画面を備えています。訪問者はWhatsAppか、写真を添付できるフォームから連絡でき、メディアのタグ、altテキスト、翻訳はAIが下書きします。付属ツールとして、ブラウザ上のDWG/DXF図面ビューア、L字型パーゴラの3Dコンフィギュレーター、約16,000枚の元写真を重複排除して分類したPythonパイプラインがあります。",
+      "year": "2025",
+      "description": "木工・内装デコレーション事業向けの多言語ポートフォリオ兼見積もり依頼サイト。右から左に書くアラビア語を含む5言語で公開中です。Next.js 16とPayload CMS 3で構築し、翻訳済みURL、hreflang、カテゴリ別の写真ギャラリー、プロジェクト・ガイド・問い合わせ用の管理パネルを備えています。訪問者はWhatsAppまたは写真アップロード付きフォームから連絡でき、メディアのタグ、代替テキスト、翻訳はAIが下書きします。関連ツールとして、ブラウザ上で動くDWG・DXF図面ビューア、L字型パーゴラの3Dコンフィギュレーター、約16,000枚の未整理写真の重複排除と分類を行ったPythonパイプラインがあります。",
       "projectUrl": "https://www.kefkenahsap.com",
       "tags": [
         "Next.js",
@@ -419,32 +420,31 @@
         "Client"
       ],
       "imageUrl": "/images/projects/kefken-ahsap.webp",
-      "year": "2025",
       "layer": "products"
     },
     {
-      "title": "Sheprd(オープンソースへの貢献)",
-      "description": "macOS、Linux、Windowsで動き、ターミナルセッション、ワークスペース、Gitワークツリー、エージェントの動きを表示する、Herdrターミナルマルチプレクサ向けのRust/GPUIネイティブクライアントSheprdへの貢献です。2026年10月から11月にかけて21件のプルリクエストがマージされました。Equalize Splitsコマンド、バインド可能な新コマンド、Devicesピッカーでのセッション一覧、再起動後も既読のままになるレビューファイル、スリープ防止のスコープ設定、TestFlightページを追加しています。修正は、他のアプリのデータを確認なしに読まなくなった使用量レポート、サイドバー操作のスクリーンリーダー用ラベル、SSHホストでのWindowsのパスと改行コードの扱いなどです。",
+      "title": "Sheprd（オープンソースへの貢献）",
+      "year": "2026",
+      "description": "Sheprdへの貢献。SheprdはmacOS、Linux、Windows向けのHerdrターミナルマルチプレクサのネイティブクライアントで、RustとGPUIで書かれており、ターミナルセッション、ワークスペース、Git worktree、エージェントの動作を表示します。2026年10月から11月にかけて21件のプルリクエストがマージされました。Equalize Splitsコマンド、新しい割り当て可能なコマンド、Devicesピッカー内のセッション一覧、再起動後も閲覧済みのまま残るレビューファイル、スリープ防止のスコープ設定、TestFlightページを追加しています。修正は、他のアプリのデータを許可なく読み取らないようにした変更を含む使用状況レポート、サイドバーのコントロールのスクリーンリーダー用ラベル、SSHホストにおけるWindowsのパスと改行コードの扱いに及びます。",
       "projectUrl": "https://github.com/sheprd-labs/sheprd/pulls?q=author:senrecep",
       "tags": ["Rust", "GPUI", "Open Source", "Terminal", "Accessibility"],
       "imageUrl": "/images/projects/sheprd-contrib.png",
-      "year": "2026",
       "layer": "oss"
     },
     {
-      "title": "GeaStack geatsc(オープンソースへの貢献)",
-      "description": "TypeScriptをC++へ事前コンパイルし、出力にJavaScriptエンジンを含めない、GeaStackのコンパイラgeatscへの貢献です。対象はESP32とRP2350のファームウェア、デスクトップとモバイルのアプリ、サーバーです。6件のプルリクエストがマージされ、さらに5件がオープンです。マージされた作業は主にランタイム性能で、繰り返し行う文字列追加の幾何級数的な拡張、コピーなしでの密な配列の検索、MapとSetを先頭から取り出す処理、型付きビューの長さをループの外に出す最適化です。オープン中のプルリクエストは、UTF-16の文字列比較、toJSONの扱い、未対応デコレーターへの分かりやすいエラーなど、言語の正確さに関するものです。",
+      "title": "GeaStack geatsc（オープンソースへの貢献）",
+      "year": "2026",
+      "description": "geatscへの貢献。geatscはGeaStackのコンパイラで、TypeScriptを事前にC++へコンパイルし、出力にJavaScriptエンジンを含みません。ESP32とRP2350のファームウェア、デスクトップアプリとモバイルアプリ、サーバーを対象としています。6件のプルリクエストがマージ済みで、さらに5件がオープン中です。マージ済みの変更は主にランタイム性能の改善で、文字列の連続追加における幾何級数的な拡張、密な配列のコピーなし検索、MapとSetの先頭からの取り出し、型付きビューの長さのループ外への巻き上げなどです。オープン中のプルリクエストは、UTF-16文字列の比較、toJSONの扱い、未対応デコレーターに対する明確なエラーなど、言語仕様の正しさを扱っています。",
       "projectUrl": "https://github.com/geastack/compiler/pulls?q=author:senrecep",
       "tags": ["TypeScript", "C++", "Compiler", "Performance", "Open Source"],
       "imageUrl": "/images/projects/geastack-compiler-contrib.png",
-      "year": "2026",
       "layer": "oss"
     }
   ],
   "gists": [
     {
-      "title": "Claude Code のセットアップ：軽量でプラン対応",
-      "description": "Claude Code エージェントに渡して使う runbook です。契約中のプランを確認し、各変更を diff で示したうえで、承認したものだけを導入します。対象は claude-model-advisor ルーティング skill（ここにも掲載）、作業ルール、LSP プラグイン、自作の ccpulse ステータスライン、リポジトリ別の git hooks です。sandbox と権限のデフォルト設定も扱い、人気のアドオンのうち見送ったものとその理由も記録しています。",
+      "title": "Claude Codeのセットアップ：軽量でプランに合わせる",
+      "description": "Claude Codeのエージェントに渡して使うランブック。どのプランを使っているかを尋ね、各変更をdiffで示し、承認したものだけをインストールします。対象は、claude-model-advisorルーティングスキル（ここにも掲載）、作業ルール、LSPプラグイン、自作のccpulseステータスライン、リポジトリごとのgitフックです。サンドボックスと権限のデフォルト設定も扱い、人気のアドオンのうち何を見送ったか、その理由も記録しています。",
       "projectUrl": "https://gist.github.com/senrecep/35c9b646175631abaf664be39dcc5938",
       "tags": [
         "Claude Code",
@@ -457,16 +457,16 @@
       "year": "2026"
     },
     {
-      "title": "claude-model-advisor skill",
-      "description": "各サブエージェントのタスクを完了できる最も安いモデルと effort レベルを選ぶ Claude Code skill です。コストは呼び出し単位ではなく、完了したタスク単位で数えます。プランに合わせて動作が変わり、Pro では opus が上限、Max や API では fable で動く consultant エージェントがセカンドオピニオンを出します。skill、consultant と Explore の各エージェント、ルーティングルールファイル、導入ガイド、バージョン付き changelog を含みます。Claude Code セットアップの gist はこれをルーティング skill として導入します。",
+      "title": "claude-model-advisorスキル",
+      "description": "サブエージェントの各タスクを完了できる、最も安いモデルとeffortレベルを選ぶClaude Codeスキル。コストは呼び出し単位ではなく、完了したタスク単位で数えます。プランに応じて動作が変わり、Proではopusが上限、MaxやAPIではfableのコンサルタントエージェントがセカンドオピニオンを出します。gistには、スキル本体、コンサルタントとExploreのエージェント、ルーティングルールのファイル、インストールガイド、バージョン付きの変更履歴が含まれます。Claude Codeセットアップのgistは、これをルーティングスキルとしてインストールします。",
       "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
       "tags": ["Claude Code", "Skill", "Subagents", "Model routing"],
       "imageUrl": "/images/gists/claude-model-advisor.webp",
       "year": "2026"
     },
     {
-      "title": "3台のマシン、1つの tailnet",
-      "description": "Windows、macOS、Linux 間を 1 つの Tailscale ネットワークで結ぶ低遅延リモートデスクトップのガイドです。ホストに Apollo、Sunshine、Lumen、クライアントに Moonlight を使います。直接経路とリレーの見分け方、文字をくっきり表示する 4:4:4 クロマを出せる GPU エンコーダー、LAN でのゲーム、リモートでのゲーム、コーディングそれぞれに合う設定を示します。公開ポートの塞ぎ方や、ストリーミングより SSH が適している場面も扱います。",
+      "title": "3台のマシン、1つのtailnet",
+      "description": "1つのTailscaleネットワーク上でWindows、macOS、Linuxを低遅延のリモートデスクトップでつなぐためのガイド。ホストにはApollo、Sunshine、Lumenを、クライアントにはMoonlightを使います。直接接続とリレーの見分け方、文字をくっきり表示する4:4:4クロマを出せるGPUエンコーダー、LANでのゲーム、リモートでのゲーム、コーディングそれぞれに合う設定を紹介します。公開ポートの締め方や、ストリーミングよりSSHが適している場面も扱います。",
       "projectUrl": "https://gist.github.com/senrecep/eea579fdb51233dc6e44ad6b5dd5e58b",
       "tags": [
         "Tailscale",
@@ -479,8 +479,8 @@
       "year": "2026"
     },
     {
-      "title": "Mailu でセルフホストのメール",
-      "description": "1 台のサーバーで素の Docker Compose を使い Mailu 2024.06 を運用する runbook です。メールのポートはインターネットに公開し、Web UI は Access 付きの Cloudflare Tunnel の背後に置きます。DOCKER-USER のファイアウォールルール、Docker ゲートウェイ経由のオープンリレーの塞ぎ方、DNSSEC リゾルバーの修正、deploy hook 付きの Let's Encrypt DNS-01 更新、DNS レコード、R2 への restic 夜間バックアップ、ドメインとユーザーを追加するスクリプトを扱います。セットアップスクリプトがサーバー固有の値をすべて尋ねます。",
+      "title": "Mailuでセルフホストのメール",
+      "description": "素のDocker Composeで1台のサーバーにMailu 2024.06を構築するランブック。メールポートはインターネットに公開し、Web UIはAccess付きのCloudflare Tunnelの背後に置きます。DOCKER-USERのファイアウォールルール、Dockerゲートウェイ経由のオープンリレーの塞ぎ方、DNSSECリゾルバーの修正、デプロイフック付きのLet's Encrypt DNS-01更新、DNSレコード、R2への毎晩のresticバックアップ、ドメインとユーザーを追加するスクリプトを扱います。セットアップスクリプトが、サーバー固有の値をすべて尋ねます。",
       "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
       "tags": [
         "Mailu",
@@ -494,8 +494,8 @@
       "year": "2026"
     },
     {
-      "title": "Go の UUIDv7、3つの実装",
-      "description": "Go で RFC 9562 の UUIDv7 を生成する 3 つの方法を、1 つの実行可能なファイルにまとめたものです。ステートレス、mutex による単調増加、lock-free の 3 種類です。並行性テストは race detector の下で実行され、ベンチマークも付いています。最大の改善はランダムバイトのプール化で、競合が多い状況では lock-free 版が mutex より遅いことがわかります。",
+      "title": "GoでUUIDv7、3つの実装",
+      "description": "RFC 9562のUUIDv7をGoで生成する3つの方法を、実行可能な1つのファイルにまとめました。ステートレス、ミューテックスによる単調増加、ロックフリーの3種類です。並行性テストはレースディテクター下で実行し、ベンチマークも付属しています。乱数バイトのプールが最大の効果を生み、競合時にはロックフリー版がミューテックス版より遅いことがわかります。",
       "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
       "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
       "imageUrl": "/images/gists/uuidv7-go.webp",
@@ -503,7 +503,7 @@
     },
     {
       "title": "自分のデータをチャットボットにつなぐ",
-      "description": "業務データやドキュメントをチャットボットにつなぐためのトルコ語ガイドです。tool calling、text-to-SQL、RAG、全文検索、embedding、モデルの fallback を扱い、3 つの本番プロジェクトで使ったアプローチを比較します。基本ルールは、tenant やユーザーの ID を付けるのはモデルではなく常にバックエンドだということで、その上に監査ログ、eval、コスト追跡を加えています。",
+      "description": "業務データやドキュメントをチャットボットにつなぐためのトルコ語ガイド。ツール呼び出し、text-to-SQL、RAG、全文検索、埋め込み、モデルのフォールバックを扱い、本番運用中の3つのプロジェクトで使った手法を比較します。最も重要なルールは、テナントIDやユーザーIDを付けるのはモデルではなくバックエンドだということ。そのうえで監査ログ、評価（evals）、コスト追跡を加えます。",
       "projectUrl": "https://gist.github.com/senrecep/7f91c63ae9069336c303d770a44c00b5",
       "tags": [
         "LLM",
@@ -516,8 +516,8 @@
       "year": "2026"
     },
     {
-      "title": "Web スクレイピングサービス比較",
-      "description": "クローリングとスクレイピング向けに Cloudflare Browser Run（旧 Browser Rendering）、Firecrawl、Scrapling を並べて比較したものです。機能、料金、Google Cloud でのセルフホスティング費用、3 つの規模での総コスト、意思決定マトリクスを扱います。各サービスのコード例付きで、同じ gist にトルコ語版もあります。",
+      "title": "Webスクレイピングサービス比較",
+      "description": "クロールとスクレイピングのために、Cloudflare Browser Run（旧Browser Rendering）、Firecrawl、Scraplingを並べて比較します。機能、料金、Google Cloudでセルフホストした場合のコスト、3つの規模での総コスト、意思決定マトリクスを扱います。各サービスのコード例も含まれ、同じgistにトルコ語版もあります。",
       "projectUrl": "https://gist.github.com/senrecep/2aff258a6978347e962b843eff247155",
       "tags": [
         "Web Scraping",
@@ -530,8 +530,8 @@
       "year": "2026"
     },
     {
-      "title": "Aspire Dashboard で見る Claude Code テレメトリ",
-      "description": "Claude Code の OpenTelemetry のログ、メトリクス、トレースをローカルの Aspire Dashboard に送るスクリプトです。セッションごとに、メッセージ単位のレイテンシ、最初のトークンまでの時間、トークン数、コストを確認できます。localhost 限定のコンテナを 1 つ起動し、設定をユーザー設定ファイルにマージし、どちらも元に戻せます。gist のリンクを Claude Code に渡せば、セットアップを自分で実行してくれます。",
+      "title": "Aspire DashboardでClaude Codeのテレメトリを見る",
+      "description": "Claude CodeのOpenTelemetryのログ、メトリクス、トレースをローカルのAspire Dashboardに送るスクリプト。セッションごとに、メッセージ単位のレイテンシ、最初のトークンまでの時間、トークン数、コストを確認できます。localhost限定のコンテナを1つ起動し、設定をユーザー設定ファイルにマージし、どちらも元に戻せます。gistのリンクをClaude Codeに渡せば、セットアップを自動で実行することもできます。",
       "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
       "tags": [
         "OpenTelemetry",
@@ -545,8 +545,8 @@
       "year": "2026"
     },
     {
-      "title": "ui-library-picker Claude Code skill",
-      "description": "実際の振る舞いを持つ UI（トースト、ドロワー、メニュー、コマンドパレット、長いリスト）に、手書きのコンポーネントではなく実績のあるライブラリを選び、プロジェクトの design tokens に合わせてスタイルを整える Claude Code skill です。まず導入済みのものを確認し、Web の React、React Native（Expo または bare、ネイティブコードの確認付き）、素の HTML 向けにそれぞれ別のガイドがあります。",
+      "title": "ui-library-picker Claude Codeスキル",
+      "description": "実際の振る舞いを伴うUI（トースト、ドロワー、メニュー、コマンドパレット、長いリスト）に対して、自作コンポーネントではなく実績のあるライブラリを選び、プロジェクトのデザイントークンに合わせてスタイルを整えるClaude Codeスキル。まず既にインストール済みのものを確認し、Web React、React Native（ネイティブコードのチェック付きでExpoとbareの両方）、素のHTML向けにそれぞれ別のガイドを用意しています。",
       "projectUrl": "https://gist.github.com/senrecep/0f83c96aac1700f4bc861a0ddb7d9969",
       "tags": ["Claude Code", "Skill", "React", "React Native", "UI"],
       "imageUrl": "/images/gists/ui-library-picker.webp",
@@ -555,24 +555,24 @@
   ],
   "blogPosts": [
     {
-      "title": "コードが安くなった後で：システム、コントロール、そして使われること",
-      "description": "ソフトウェアを作ることは誰にとっても安くなりました。今も希少なのは、確実に生み出すシステム、人に責任を持たせ続けるコントロール層、そして作ったものを人々に使ってもらうことです。1台のサーバーから承認レベルまで、それぞれをどう作っているかを紹介します。",
+      "title": "コードが安くなった後で：システム、統制、そして使われること",
+      "description": "ソフトウェアを作ることは誰にとっても安くなりました。それでも希少なまま残るのは、安定して成果を出すシステム、人が責任を持ち続けるための統制レイヤー、そして作ったものを実際に使ってもらうことです。1台のサーバーから承認レベルまで、それぞれをどう構築しているかを紹介します。",
       "blogUrl": "",
       "date": "2026-12-20",
       "imageUrl": "/images/after-code-got-cheap.webp",
       "slug": "after-code-got-cheap"
     },
     {
-      "title": "関数シグネチャは嘘をついている：TypeScriptにおけるエラーを値として管理する",
-      "description": "TypeScriptでtry/catchが不十分な理由、Railway Oriented Programmingによるエラーを値として管理する利点、tsentialsのResult<T>、Maybe<T>、RuleEngineなどによるプラグマティックな関数型プログラミングを解説します。",
+      "title": "関数シグネチャは嘘をついている：TypeScriptでエラーを値として扱う",
+      "description": "TypeScriptでtry/catchが不十分な理由、Railway Oriented Programmingでエラーを値として扱う利点、そしてtsentialsのResult<T>、Maybe<T>、RuleEngineなどを使った実践的な関数型プログラミングを解説します。",
       "blogUrl": "",
       "date": "2026-05-16",
       "imageUrl": "/images/your-function-signature-is-lying.webp",
       "slug": "your-function-signature-is-lying"
     },
     {
-      "title": "コードを書くのをやめて、システムを管理しよう：AI駆動開発の本当のポテンシャル",
-      "description": "AIを単なる自動補完ツールとして扱うのをやめ、CTOのように考え始めましょう。CLAUDE.md戦略、コンテキスト管理、フック、カスタムエージェント、マルチエージェントオーケストレーション、モデルルーティング、自己学習システムを網羅したClaude Codeの包括的ガイドです。",
+      "title": "コードを書くのをやめ、システムを管理しよう：AI駆動開発の本当の可能性",
+      "description": "AIを単なるオートコンプリートとして扱うのをやめ、CTOのように考えましょう。CLAUDE.mdの戦略、コンテキスト管理、フック、カスタムエージェント、マルチエージェントのオーケストレーション、モデルルーティング、自己学習するシステムまでを網羅したClaude Codeの総合ガイドです。",
       "blogUrl": "https://senrecep.medium.com/stop-writing-code-start-managing-systems-the-real-potential-of-ai-powered-development-71fafeb144de",
       "date": "2026-02-28",
       "imageUrl": "/images/stop-writing-code-start-managing-systems.webp",
@@ -580,23 +580,23 @@
     },
     {
       "title": "C#におけるパラメータ渡し方法のパフォーマンス分析",
-      "description": "C#のパラメータ渡しの詳細分析：ベンチマークによるstruct、class、record、refタイプの比較。最適化のベストプラクティスを学ぶ。",
+      "description": "C#のパラメータ渡しを比較：struct、class、record、ref型をベンチマークで検証し、最適化のベストプラクティスも紹介します。",
       "blogUrl": "https://senrecep.medium.com/performance-analysis-of-parameter-passing-methods-in-c-ceeffcefd624",
       "date": "2025-02-20",
       "imageUrl": "/images/parameters.webp",
       "slug": "performance-analysis-parameter-passing-csharp"
     },
     {
-      "title": "The Modern Way to Manage C# Business Rules: Rule Engine Pattern",
-      "description": "Result Patternを通じて集中管理、高いテスト可能性、最適なパフォーマンスを提供するビジネスルール管理のための最新のC#パターン。",
+      "title": "C#のビジネスルールを管理するモダンな方法：Rule Engineパターン",
+      "description": "ビジネスルールを管理するためのモダンなC#パターン。Result Patternを通じて、一元的な制御、高いテスト容易性、最適なパフォーマンスを実現します。",
       "blogUrl": "https://medium.com/@senrecep/the-modern-way-to-manage-c-business-rules-rule-engine-pattern-14bb1c72d700",
       "date": "2025-02-04",
       "imageUrl": "/images/rule-engine.webp",
       "slug": "modern-way-manage-csharp-business-rules"
     },
     {
-      "title": "Blockchain Based E-Voting System",
-      "description": "この研究では、ブロックチェーン技術を使用した安全で高速なオンライン投票システムの開発を提案。このシステムは、低い処理遅延、高いセキュリティレベル、データ整合性の検証の簡素化を提供。",
+      "title": "ブロックチェーンを用いた電子投票システム",
+      "description": "本研究は、ブロックチェーン技術を用いた安全で高速なオンライン投票システムの開発を提案します。処理遅延が小さく高いセキュリティを備え、複数の投票所にまたがるデータ完全性の検証を容易にします。",
       "blogUrl": "https://www.researchgate.net/publication/365993522_4_International_New_York_Academic_Research_Congress_Full-Text_Book",
       "date": "2022-01-23",
       "imageUrl": "/images/blockchain-research.webp"

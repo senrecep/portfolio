@@ -1,6 +1,6 @@
 {
   "title": "Recep ŞEN - Ingeniero de Software",
-  "description": "En Taptoweb diseño la arquitectura detrás de Easyapp.ai y trabajo con sistemas distribuidos y agentes de IA.",
+  "description": "En Taptoweb diseño la arquitectura detrás de Easyapp.ai y trabajo en sistemas distribuidos y agentes de IA.",
   "callsign": "TB1REC",
   "keywords": [
     "ingeniero de software",
@@ -10,16 +10,17 @@
     "easyapp",
     "taptoweb",
     "dotnet",
-    "microservices",
-    "desarrollador plataforma no code",
-    "portfolio",
+    "microservicios",
+    "desarrollador de plataformas no-code",
+    "portafolio",
     "TB1REC",
-    "radioaficionado"
+    "radioaficionado",
+    "radioafición"
   ],
   "openGraph": {
     "title": "Recep ŞEN - Ingeniero de Software",
-    "description": "En Taptoweb diseño la arquitectura detrás de Easyapp.ai y trabajo con sistemas distribuidos y agentes de IA.",
-    "siteName": "Portfolio Recep ŞEN",
+    "description": "En Taptoweb diseño la arquitectura detrás de Easyapp.ai y trabajo en sistemas distribuidos y agentes de IA.",
+    "siteName": "Portafolio de Recep ŞEN",
     "images": [
       {
         "url": "/images/og-banner.es.webp",

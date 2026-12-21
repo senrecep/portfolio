@@ -4,7 +4,7 @@
     "position": "CTO",
     "company": "Taptoweb",
     "companyUrl": "https://taptoweb.com",
-    "about": "在Taptoweb，我设计Easyapp.ai背后的架构，主要做分布式系统和AI智能体。",
+    "about": "我在 Taptoweb 负责 Easyapp.ai 背后的架构设计，专注于分布式系统和 AI 智能体。",
     "imageUrl": "/images/profile.webp",
     "callsign": "TB1REC",
     "email": "me@senrecep.com",
@@ -20,7 +20,7 @@
       "icon": "brain",
       "items": [
         {
-          "name": "Agentic AI Frameworks（如 AutoGen）",
+          "name": "智能体 AI 框架（如 AutoGen）",
           "level": "熟练",
           "levelType": "proficient",
           "icon": "bot"
@@ -32,7 +32,7 @@
           "icon": "sparkles"
         },
         {
-          "name": "Vector DBs 与语义缓存系统",
+          "name": "Vector DB 与语义缓存系统",
           "level": "熟练",
           "levelType": "proficient",
           "icon": "search"
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "架构与后端",
+      "name": "核心架构与后端",
       "icon": "code",
       "items": [
         {
@@ -62,7 +62,7 @@
           "icon": "code-2"
         },
         {
-          "name": "Microservices & Domain-Driven Design (DDD)",
+          "name": "Microservices 与领域驱动设计（DDD）",
           "level": "专家",
           "levelType": "expert",
           "icon": "blocks"
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "数据与消息队列",
+      "name": "数据与消息",
       "icon": "database",
       "items": [
         {
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "Cloud Native & DevOps",
+      "name": "云原生与 DevOps",
       "icon": "cloud",
       "items": [
         {
@@ -206,26 +206,34 @@
   "projects": [
     {
       "title": "Easyapp",
-      "description": "一个 AI 驱动的无代码平台，用于创建和变现移动端 Mini App, 通过链接访问，无需下载。用户描述业务，AI 在一分钟内生成包含推送通知、积分计划、应用内支付、预约功能等 20 余项内置服务的生产就绪应用。拥有覆盖 16 个类别的独立应用商店。主导了服务 250,000+ 用户的微服务架构设计与开发。",
+      "year": "2022",
+      "description": "一个 AI 驱动的无代码平台，用于创建移动小程序并实现变现，通过链接即可访问，无需下载。用户只需描述自己的业务，AI 便能在一分钟内生成一个可直接上线的应用，自带推送通知、会员积分计划、应用内支付、预约功能以及 20 多项其他内置服务。平台拥有自己的应用商店，涵盖 16 个类别。我主导了为 250,000+ 用户提供服务的微服务基础设施的架构与开发。",
       "projectUrl": "https://easyapp.ai",
       "flagship": true,
-      "tags": ["AI", "移动端", "No-Code"],
+      "tags": ["AI", "Mobile", "No-Code"],
       "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/c3/c4/a2c3c4dc-9089-8d16-0579-06850a46c631/AppIconProduction-0-0-1x_U007emarketing-0-6-0-85-220.png/230x0w.webp",
-      "year": "2022",
       "layer": "ai"
     },
     {
       "title": "aciktir.io",
       "year": "2026",
-      "description": "一个面向餐厅管理和二维码点餐的 AI 驱动 SaaS 平台。企业通过看板管理订单、收据和数据分析，支持产品、分类、优惠券、选项组、交叉销售和套餐菜单等目录管理。支持多门店管理、团队权限、桌台分组及多种订单类型（堂食、外带、外卖）。顾客可通过二维码网页菜单、AI 聊天机器人或 WhatsApp AI 机器人下单。",
+      "description": "一个 AI 驱动的 SaaS 平台，用于餐厅管理和扫码点餐。商家通过看板管理订单、小票和数据分析，商品目录管理涵盖商品、分类、优惠券、选项组、交叉销售和套餐。支持多门店管理、团队权限控制、桌台分组以及多种订单类型（堂食、外带、外送）。顾客可以通过二维码网页菜单、AI 聊天机器人或 WhatsApp AI 机器人下单。",
       "projectUrl": "https://aciktir.io/",
-      "tags": ["SaaS", "AI", "Next.js", "TypeScript", "PostgreSQL", "多租户"],
+      "tags": [
+        "SaaS",
+        "AI",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Multi-tenant"
+      ],
       "imageUrl": "/images/project-aciktirio.png",
       "layer": "ai"
     },
     {
       "title": "QMS - 质量管理系统",
-      "description": "具有两个核心模块的企业级质量管理系统:文档管理(DMS) - 完整修订历史、两阶段审批工作流、定向分发和跟踪的阅读确认;纠正措施请求(CAR/DFI) - 符合 ISO 9001 的 8 步工作流、根本原因分析、带团队和成本跟踪的纠正措施管理以及专业 PDF 报告。包括通过 Redis Pub/Sub 实现的实时 SSE 通知、通过 BullMQ 进行的异步电子邮件传递(带自动提醒和升级)、基于角色的访问控制以及完整的审计跟踪。使用 Next.js 16、Bun、TypeScript、PostgreSQL (Drizzle ORM) 和 Redis 构建。",
+      "year": "2024",
+      "description": "一个基于 ISO 9001 标准构建的企业级质量管理系统。文档管理支持两级审批流程、修订历史、受控分发和阅读确认，纠正措施（CAR/DFI）模块则提供 8 步流程、根本原因分析、成本跟踪和 PDF 报告。系统还包含基于 Redis 的 SSE 实时通知、通过 BullMQ 异步发送邮件，以及基于角色的访问控制。",
       "projectUrl": "https://github.com/senrecep/qms",
       "tags": [
         "Next.js",
@@ -236,101 +244,114 @@
         "Docker"
       ],
       "imageUrl": "/images/project-qms.svg",
-      "year": "2024",
+      "layer": "products"
+    },
+    {
+      "title": "作品集模板",
+      "year": "2025",
+      "description": "一个快速且针对 SEO 优化的作品集模板，支持无限多种语言、深色/浅色主题，各个板块均可完全自定义，适用于任何职业。基于 Next.js 15 和 React 19 构建，采用 MIT 许可证。",
+      "projectUrl": "https://github.com/senrecep/portfolio",
+      "featured": true,
+      "tags": ["Next.js", "React", "TypeScript", "i18n", "Open Source"],
+      "imageUrl": "/images/project-portfolio.webp",
       "layer": "products"
     },
     {
       "title": "CSharpEssentials",
-      "description": "通过提供必要的构建块来简化 C# 开发，包括用于实现常见设计模式（如 Result Pattern、Any Pattern 和 Maybe Pattern）的框架。",
-      "projectUrl": "https://github.com/senrecep/CSharpEssentials",
-      "tags": ["C#", ".NET", "Design Patterns", "函数式编程"],
-      "imageUrl": "https://raw.githubusercontent.com/senrecep/CSharpEssentials/refs/heads/main/icon.png",
       "year": "2023",
+      "description": "通过一系列基础构件简化 C# 开发，其中包括一个实现常见设计模式的框架，例如 Result Pattern、Any Pattern 和 Maybe Pattern。",
+      "projectUrl": "https://github.com/senrecep/CSharpEssentials",
+      "tags": ["C#", ".NET", "Design Patterns", "Functional Programming"],
+      "imageUrl": "https://raw.githubusercontent.com/senrecep/CSharpEssentials/refs/heads/main/icon.png",
       "layer": "oss"
     },
     {
       "title": "tsentials",
-      "description": "通过 Railway-Oriented Programming 简化 TypeScript 错误处理。提供 Result<T>、Maybe<T>、规则引擎、DDD 模式和 20 多个可组合模块，实现零依赖的类型安全函数式编程。",
-      "projectUrl": "https://github.com/senrecep/tsentials",
-      "tags": ["TypeScript", "函数式编程", "错误处理", "DDD", "开源"],
-      "imageUrl": "https://raw.githubusercontent.com/senrecep/tsentials/refs/heads/main/assets/logo-128.png",
       "year": "2025",
+      "description": "借助面向铁路编程（Railway Oriented Programming）简化 TypeScript 错误处理。提供 Result<T>、Maybe<T>、Rule Engine、DDD 模式以及 20 多个可组合模块，实现类型安全的函数式编程，且零依赖。",
+      "projectUrl": "https://github.com/senrecep/tsentials",
+      "tags": [
+        "TypeScript",
+        "Functional Programming",
+        "Error Handling",
+        "DDD",
+        "Open Source"
+      ],
+      "imageUrl": "https://raw.githubusercontent.com/senrecep/tsentials/refs/heads/main/assets/logo-128.png",
       "layer": "oss"
     },
     {
-      "title": "Aspire Microservice Starter Template",
-      "description": "基于 .NET Aspire Framework 构建的生产就绪型微服务入门模板。开箱即提供服务默认值、健康检查、分布式追踪和容器编排, 构建可观测云原生服务的结构化基础。",
+      "title": "Aspire 微服务入门模板",
+      "year": "2024",
+      "description": "一个基于 Aspire 框架构建、可直接用于生产的 .NET 微服务入门模板。开箱即用地提供服务默认配置、健康检查、分布式追踪和容器编排，为构建可观测的云原生服务打下结构清晰的基础。",
       "projectUrl": "https://github.com/senrecep/Aspire",
       "tags": [".NET", "Aspire", "Microservices"],
       "imageUrl": "https://raw.githubusercontent.com/senrecep/Aspire/refs/heads/main/icon.png",
-      "year": "2024",
       "layer": "platform"
     },
     {
       "title": "Pixfete",
       "year": "2025",
-      "description": "一个用于活动的自托管照片分享平台。宾客扫描二维码即可从手机上传照片和视频，经管理员审核后显示在共享相册中。支持浏览器内视频转码、多存储后端（Cloudflare R2、Google Drive、本地磁盘）、活动倒计时、位置地图和 WhatsApp 上传备选方案。",
+      "description": "一个可自托管的活动照片分享平台。来宾扫描二维码，即可用手机上传照片和视频，经管理员审核后显示在共享相册中。功能包括浏览器内视频重新编码、多存储后端（Cloudflare R2、Google Drive、本地磁盘）、活动倒计时、位置地图，以及用于上传的 WhatsApp 备用通道。",
       "projectUrl": "https://github.com/senrecep/pixfete",
-      "tags": ["Next.js", "TypeScript", "Bun", "SQLite", "自托管", "开源"],
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Bun",
+        "SQLite",
+        "Self-Hosted",
+        "Open Source"
+      ],
       "imageUrl": "https://raw.githubusercontent.com/senrecep/pixfete/main/assets/logo.webp",
       "layer": "products"
     },
     {
       "title": "Invitra",
       "year": "2025",
-      "description": "面向婚礼和活动的实时宾客管理系统。按姓名、潜在/确认人数、优先级分组、交通方式和组织者追踪宾客。实时仪表板通过 WebSocket 在多个组织者之间同步容量统计、分组明细和交通数据。",
+      "description": "一个实时的婚礼和活动宾客管理系统。可按姓名、预计人数与确认人数、优先级分组、交通方式和负责人跟踪宾客。实时仪表盘通过 WebSocket 在多位组织者之间同步容量统计、分组明细和交通数据。",
       "projectUrl": "https://github.com/senrecep/invitra",
       "tags": [
         "Next.js",
         "TypeScript",
         "PostgreSQL",
         "Socket.io",
-        "实时",
-        "开源"
+        "Real-time",
+        "Open Source"
       ],
       "imageUrl": "https://raw.githubusercontent.com/senrecep/invitra/main/public/icons/icon-512.png",
       "layer": "products"
     },
     {
-      "title": "Career & Salary Comparison Simulator",
-      "description": "土耳其最全面的薪资对比工具，用于比较 SGK 雇员（4/a）与 Bağ-Kur 自雇人员（4/b）的净收入。支持 2026 年 TES 改革模拟、青年创业者与服务出口豁免及 TRY/USD 双币种，计算税前/税后工资、税款、保险费及雇主成本。",
+      "title": "职业与薪资对比模拟器",
+      "year": "2025",
+      "description": "土耳其最全面的薪资对比工具，用于计算并比较 SGK 雇员（4/a）与 Bağ-Kur 自雇人员（4/b）的净收入。涵盖税前/税后工资、税费、保险费和雇主成本，支持 2026 年 TES 改革模拟、青年创业者和服务出口减免，以及 TRY/USD 货币切换。",
       "projectUrl": "https://salary-sim.senrecep.com/",
-      "tags": ["JavaScript", "金融", "税务", "SGK", "Bağ-Kur"],
+      "tags": ["JavaScript", "Finance", "Tax", "SGK", "Bağ-Kur"],
       "imageUrl": "https://salary-sim.senrecep.com/icon.png",
-      "year": "2025",
-      "layer": "products"
-    },
-    {
-      "title": "作品集模板",
-      "description": "快速、SEO 优化的作品集模板，支持无限语言、深色/浅色主题，以及适用于任何职业的完全可定制部分。使用 Next.js 15 和 React 19 构建。MIT 许可。",
-      "projectUrl": "https://github.com/senrecep/portfolio",
-      "featured": true,
-      "tags": ["Next.js", "React", "TypeScript", "i18n", "开源"],
-      "imageUrl": "/images/project-portfolio.webp",
-      "year": "2025",
       "layer": "products"
     },
     {
       "title": "yontu",
-      "description": "一款土耳其语人性化改写工具，同时也是依据 TDK 规则的拼写与标点检查器，以及面向 AI 智能体的风格指南。它能找出土耳其语文本中的 AI 腔和翻译腔，按 TDK 规则检查，并把措辞调整到 28 种文体之一。以智能体技能、无依赖的离线 Python CLI，以及通过 stdio 或 HTTP 运行的手写 MCP 服务器三种形式提供。忠实度闸门会拒绝任何新增数字、日期、人名或 URL 的改写。插件覆盖 Claude Code、Codex、Copilot 等，另有 yontu-english 变体处理英文文本。由人类与模型写作文本组成的语料库 yontu-derlem 用于校准检查器。",
+      "year": "2026",
+      "description": "一个面向 AI 智能体的土耳其语人性化改写工具、TDK 拼写与标点检查器和风格指南。它能标出土耳其语文本中的 AI 写作和翻译腔痕迹，依据 TDK 规则进行检查，并让措辞贴合 28 种文体之一。它以三种形式提供：智能体技能、无依赖的离线 Python CLI，以及通过 stdio 或 HTTP 运行的手写 MCP 服务器。忠实度检查会拒绝任何新增数字、日期、名称或 URL 的改写。插件覆盖 Claude Code、Codex、Copilot 等工具，yontu-english 变体则用于处理英文文本。配套语料库 yontu-derlem 收录了人类和模型撰写的文本，用于校准检查器。",
       "projectUrl": "https://github.com/senrecep/yontu",
       "tags": ["Python", "MCP", "Linter", "Agent Skills", "NLP", "Turkish"],
       "imageUrl": "/images/projects/yontu.svg",
-      "year": "2026",
       "layer": "ai"
     },
     {
       "title": "drover",
-      "description": "面向 Herdr 的布局与一组独立模组，Herdr 是专为运行编码智能体而生的终端应用。它新增可折叠成图标栏的空间与智能体侧边栏、带运行按钮的标签栏，以及可切换的侧边面板，涵盖文件、评审、git、端口、拉取请求、数据和 Simulator 视图。每个模组都可单独安装，包括 Git 对话框、文件查看器与编辑器，以及带 TODO 看板的 SQLite 浏览器。模组以参数列表调用本地工具，并在任何破坏性操作前请求确认。",
+      "year": "2026",
+      "description": "为 Herdr（一款专为运行编程智能体打造的终端应用）提供的一套布局和一组独立模组。它新增了可折叠为图标栏的空间与智能体侧边栏、带运行按钮的标签栏，以及可切换的侧面板，涵盖文件、代码审查、git、端口、拉取请求、数据和 Simulator 视图。每个模组都可单独安装，其中包括 Git 对话框、文件查看器与编辑器，以及带 TODO 看板的 SQLite 浏览器。模组以参数列表方式调用本地工具，并在执行任何破坏性操作前请求确认。",
       "projectUrl": "https://github.com/senrecep/drover",
       "tags": ["JavaScript", "Herdr", "Developer Tools", "Terminal"],
       "imageUrl": "/images/projects/drover.webp",
-      "year": "2026",
       "layer": "oss"
     },
     {
       "title": "Open Developer Wrapped",
-      "description": "一个可自行托管的开源开发者分析与年度回顾平台，思路类似各类 Wrapped 年终总结。支持 GitHub（含 Enterprise Server）、GitLab（含自托管实例）和 Bitbucket Cloud。每个实例使用自己的服务商凭据和数据库，集成均为只读，权限最小化，且不收集源代码。当服务商无法提供某个数字时，应用会如实说明，而不是估算。包含仪表盘、分享与导出、需主动开启的公开页面、管理员 CLI、支持备份与恢复的 Docker 部署，以及带独立隐私政策的托管实例。",
+      "year": "2026",
+      "description": "一个可自托管的开源开发者数据分析与年度回顾平台，灵感来自各类 Wrapped 年度总结。它支持 GitHub（包括 Enterprise Server）、GitLab（包括自管理实例）和 Bitbucket Cloud。每个实例使用自己的平台凭据和数据库，集成均为只读、权限最小，且不收集源代码。当平台无法提供某个数字时，应用会如实说明，而不是自行估算。功能包括仪表盘、分享与导出、可选的公开页面、管理员 CLI、支持备份与恢复的 Docker 部署，以及一个拥有独立隐私政策的托管实例。",
       "projectUrl": "https://wrapped.senrecep.com",
       "tags": [
         "TypeScript",
@@ -341,54 +362,54 @@
         "Bitbucket"
       ],
       "imageUrl": "/images/projects/open-developer-wrapped.png",
-      "year": "2026",
       "layer": "platform"
     },
     {
       "title": "ccpulse",
-      "description": "一款面向 Claude Code 的快速、可配置状态栏，用 Go 编写，是单个二进制文件，无需运行时，也不发起网络请求。它显示邮箱已打码的当前账号、模型、上下文窗口用量，以及 5 小时和每周额度，并带有预测额度何时用尽的速度指示。它会缩小以适应窄终端，在后台缓存 git 状态，布局、颜色和阈值都从一个带 schema 的 JSON 文件读取。可通过校验和验证的脚本或 go install 安装。",
+      "year": "2026",
+      "description": "一个快速、可配置的 Claude Code 状态栏，用 Go 编写，以单个二进制文件发布，无需运行时，也不发起任何网络请求。它会显示当前账户（邮箱已脱敏）、模型、上下文窗口用量，以及 5 小时和每周限额，并配有用量节奏指示器，预测何时会触及限额。它会自动收缩以适应窄终端，在后台缓存 git 状态，并从一个带 schema 的 JSON 文件中读取布局、颜色和阈值。可通过经校验和验证的脚本或 go install 安装。",
       "projectUrl": "https://github.com/senrecep/ccpulse",
       "tags": ["Go", "CLI", "Claude Code", "Developer Tools"],
       "imageUrl": "/images/projects/ccpulse.webp",
-      "year": "2026",
       "layer": "ai"
     },
     {
       "title": "Geolyt",
-      "description": "一项生成式引擎优化（GEO）分析服务。它抓取提交的 URL，并从六个加权维度打分：AI 可引用性、品牌权威、内容质量、技术基础、结构化数据和平台优化。输出包括 0 到 100 的就绪度得分、按优先级排序的发现项和 PDF 报告。还提供定期复审、跨多个 AI 引擎的可见度监控、针对 AI 爬虫访问的服务器日志分析、告警和 OpenTelemetry 追踪。基于 Bun、Elysia、搭配 Drizzle 的 PostgreSQL、BullMQ 和 Next.js 16 构建，带有 SSRF 防护，并用 tsentials 处理错误。",
+      "year": "2026",
+      "description": "一项生成式引擎优化（GEO）分析服务。它抓取提交的 URL，并从六个加权维度进行评分：AI 可引用性、品牌权威性、内容质量、技术基础、结构化数据和平台优化。输出结果包括 0 到 100 的就绪度评分、按优先级排列的问题清单和 PDF 报告。它还提供定期复查、跨多个 AI 引擎的可见度监测、针对 AI 爬虫访问的服务器日志分析、告警和 OpenTelemetry 追踪。基于 Bun、Elysia、PostgreSQL（搭配 Drizzle）、BullMQ 和 Next.js 16 构建，具备 SSRF 防护，并使用 tsentials 进行错误处理。",
       "tags": ["Bun", "Elysia", "PostgreSQL", "Next.js", "BullMQ", "GEO"],
       "imageUrl": "/images/projects/geolyt.webp",
-      "year": "2026",
       "layer": "platform"
     },
     {
       "title": "Pontri",
-      "description": "一个私有、自托管的多租户 AI 中枢，向 Claude、ChatGPT、Claude Code 和 Codex 等客户端提供单一受 OAuth 2.1 保护的远程 MCP 端点。设计涵盖带默认拒绝策略引擎和审计日志的 MCP 网关、不让令牌流向客户端的连接保险库、可搜索的技能目录、有作用域的记忆与知识、确定性工作流和后台任务。计划做成基于 Postgres 和 pg-boss 的 TypeScript monorepo，架构记录在编号的决策记录中。",
+      "year": "2026",
+      "description": "一个私有、可自托管的多租户 AI 中枢，为 Claude、ChatGPT、Claude Code 和 Codex 等客户端提供单一的、受 OAuth 2.1 保护的远程 MCP 端点。设计涵盖：带默认拒绝策略引擎和审计日志的 MCP 网关、让令牌远离客户端的连接保险库、可搜索的技能目录、分作用域的记忆与知识、确定性工作流以及后台任务。计划采用基于 Postgres 和 pg-boss 的 TypeScript monorepo，架构决策记录在编号的决策文档中。",
       "tags": ["TypeScript", "MCP", "OAuth 2.1", "Postgres", "Architecture"],
       "imageUrl": "/images/projects/pontri.svg",
-      "year": "2026",
       "layer": "ai"
     },
     {
       "title": "Voice AI",
-      "description": "一个面向电话通话的语音助手平台，是一个包含服务器和 Next.js 客户端的 Bun 工作区。服务器包含带音频重采样的 AudioSocket 电话层、会话队列、Gemini 集成、基于知识库的检索、使用 Drizzle 的 PostgreSQL schema，以及定时后台任务。集成涵盖 Google Calendar、通过 Netgsm 发送短信、电子邮件和预约系统 API。客户端使用 React Flow 做可视化流程编辑，并包含管理员与客户管理视图。",
+      "year": "2026",
+      "description": "一个用于电话通话的语音助手平台，以 Bun workspace 形式构建，包含服务端和 Next.js 客户端。服务端包括带音频重采样的 AudioSocket 电话接入层、会话队列、Gemini 集成、基于知识库的检索、使用 Drizzle 的 PostgreSQL schema 以及定时后台任务。集成涵盖 Google Calendar、通过 Netgsm 发送的短信、电子邮件和预约系统 API。客户端使用 React Flow 进行可视化流程编辑，并提供管理员和客户管理视图。",
       "tags": ["Bun", "Gemini", "Telephony", "RAG", "Next.js", "PostgreSQL"],
       "imageUrl": "/images/projects/voiceai.webp",
-      "year": "2026",
       "layer": "ai"
     },
     {
       "title": "单服务器自托管平台",
-      "description": "一台服务器运行多个应用和一个邮件服务器，且不向互联网开放任何 Web 端口。Web 流量通过服务器主动向外建立的 Cloudflare Tunnel 到达，管理面板放在邮件发送的一次性验证码之后，管理操作只能通过使用密钥的 Tailscale 进行。Coolify 在每次推送到 GitHub 时部署，并为每个项目分配独立的 Docker 网络。Restic 把加密的夜间备份发送到 R2，并在每周日恢复一份样本来验证备份。健康检查脚本向 Uptime Kuma 和外部监控报告，告警通过 ntfy 送达。",
+      "year": "2026",
+      "description": "一台服务器运行多个应用和一个邮件服务器，且不对互联网开放任何 Web 端口。Web 流量经由服务器主动向外建立的 Cloudflare Tunnel 进入，管理面板需要通过邮件发送的一次性验证码才能访问，服务器管理只能通过基于密钥的 Tailscale 进行。每次推送到 GitHub，Coolify 都会自动部署，并为每个项目分配独立的 Docker 网络。Restic 每晚将加密备份发送到 R2，并在每周日抽样恢复以验证备份。健康检查脚本向 Uptime Kuma 和一个外部监控服务上报状态，告警通过 ntfy 推送。",
       "tags": ["Coolify", "Cloudflare Tunnel", "Tailscale", "restic", "DevOps"],
       "imageUrl": "/images/projects/self-hosted-platform.webp",
-      "year": "2026",
       "projectUrl": "/en/blog/after-code-got-cheap",
       "layer": "platform"
     },
     {
       "title": "Kefken Ahşap",
-      "description": "一家木工与装饰公司的多语言作品集与报价请求网站，已上线五种语言，包括从右向左书写的阿拉伯语。基于 Next.js 16 和 Payload CMS 3 构建，具备翻译后的 URL、hreflang、分类照片图库，以及管理项目、指南和咨询的后台。访客可通过 WhatsApp 或支持上传照片的表单联系公司，AI 会为媒体草拟标签、替代文本和翻译。配套工具包括浏览器内的 DWG 与 DXF 图纸查看器、L 形凉棚的 3D 配置器，以及一条对约 16,000 张原始照片去重并分类的 Python 流水线。",
+      "year": "2025",
+      "description": "为一家木作与装饰企业打造的多语言作品展示和报价申请网站，已上线五种语言，其中包括从右到左书写的阿拉伯语。基于 Next.js 16 和 Payload CMS 3 构建，支持翻译后的 URL、hreflang、分类照片图库，以及用于管理项目、指南和咨询的后台。访客可以通过 WhatsApp 或带照片上传的表单联系商家，AI 会为媒体文件起草标签、替代文本和翻译。配套工具包括浏览器内的 DWG 和 DXF 图纸查看器、L 形凉亭 3D 配置器，以及一条对约 16,000 张原始照片进行去重和分类的 Python 处理流程。",
       "projectUrl": "https://www.kefkenahsap.com",
       "tags": [
         "Next.js",
@@ -399,32 +420,31 @@
         "Client"
       ],
       "imageUrl": "/images/projects/kefken-ahsap.webp",
-      "year": "2025",
       "layer": "products"
     },
     {
       "title": "Sheprd（开源贡献）",
-      "description": "对 Sheprd 的贡献。Sheprd 是 Herdr 终端复用器在 macOS、Linux 和 Windows 上的 Rust 与 GPUI 原生客户端，用于显示终端会话、工作区、Git 工作树和智能体活动。2026 年 10 月到 11 月间合并了 21 个拉取请求。它们新增了 Equalize Splits 命令、可绑定快捷键的新命令、Devices 选择器中的会话列表、重启后仍保持已查看标记的评审文件、保持唤醒范围设置和 TestFlight 页面。修复内容包括用量报告（含不再未经询问读取其他应用的数据）、侧边栏控件的屏幕阅读器标签，以及 SSH 主机上 Windows 路径与换行符的处理。",
+      "year": "2026",
+      "description": "为 Sheprd 所做的贡献。Sheprd 是 Herdr 终端复用器的原生 Rust 和 GPUI 客户端，支持 macOS、Linux 和 Windows，可展示终端会话、工作区、Git worktree 和智能体活动。2026 年 10 月至 11 月间共合并了 21 个拉取请求。这些贡献新增了 Equalize Splits 命令、新的可绑定命令、Devices 选择器中的会话列表、重启后仍保持“已查看”标记的审查文件、防休眠范围设置以及 TestFlight 页面。修复内容涵盖用量统计（包括不再未经询问读取其他应用的数据）、侧边栏控件的屏幕阅读器标签，以及 SSH 主机上的 Windows 路径和换行符处理。",
       "projectUrl": "https://github.com/sheprd-labs/sheprd/pulls?q=author:senrecep",
       "tags": ["Rust", "GPUI", "Open Source", "Terminal", "Accessibility"],
       "imageUrl": "/images/projects/sheprd-contrib.png",
-      "year": "2026",
       "layer": "oss"
     },
     {
       "title": "GeaStack geatsc（开源贡献）",
-      "description": "对 geatsc 的贡献。geatsc 是 GeaStack 的编译器，把 TypeScript 提前编译成 C++，输出中不含 JavaScript 引擎，目标平台包括 ESP32 和 RP2350 固件、桌面与移动应用以及服务器。已合并六个拉取请求，另有五个仍在审核中。已合并的工作大多是运行时性能优化：重复追加字符串时的几何级扩容、不拷贝地搜索稠密数组、从头部清空 Map 和 Set，以及把类型化视图的长度提到循环之外。未合并的拉取请求则关注语言正确性，例如 UTF-16 字符串比较、toJSON 处理，以及对不支持的装饰器给出明确错误。",
+      "year": "2026",
+      "description": "为 geatsc 所做的贡献。geatsc 是 GeaStack 的编译器，能将 TypeScript 预先编译为 C++，输出中不含任何 JavaScript 引擎，目标平台包括 ESP32 和 RP2350 固件、桌面与移动应用以及服务器。已有六个拉取请求被合并，另有五个仍在审核中。已合并的工作主要集中在运行时性能：重复追加字符串时的几何级扩容、无需复制即可搜索稠密数组、从头部清空 Map 和 Set，以及将类型化视图的长度计算提到循环之外。待合并的拉取请求则涉及语言正确性，例如 UTF-16 字符串比较、toJSON 处理，以及对不支持的装饰器给出清晰的错误提示。",
       "projectUrl": "https://github.com/geastack/compiler/pulls?q=author:senrecep",
       "tags": ["TypeScript", "C++", "Compiler", "Performance", "Open Source"],
       "imageUrl": "/images/projects/geastack-compiler-contrib.png",
-      "year": "2026",
       "layer": "oss"
     }
   ],
   "gists": [
     {
       "title": "Claude Code 配置：精简且贴合套餐",
-      "description": "一份交给 Claude Code 代理执行的 runbook。它会询问你使用的套餐，把每项改动以 diff 形式展示，只安装你批准的内容：claude-model-advisor 路由 skill（本页同样收录）、工作规则、LSP 插件、我的 ccpulse 状态栏以及按仓库配置的 git hooks。它还涵盖 sandbox 和权限的默认设置，并记录哪些热门插件被排除及原因。",
+      "description": "一份交给 Claude Code 智能体执行的操作手册。它会先询问你使用的是哪个套餐，再以 diff 形式展示每项改动，只安装你批准的内容：claude-model-advisor 路由技能（本页也有收录）、工作规则、LSP 插件、我的 ccpulse 状态栏以及按仓库配置的 git hook。它还涵盖沙箱和权限默认设置，并记录了哪些热门插件没有被采用以及原因。",
       "projectUrl": "https://gist.github.com/senrecep/35c9b646175631abaf664be39dcc5938",
       "tags": [
         "Claude Code",
@@ -437,8 +457,8 @@
       "year": "2026"
     },
     {
-      "title": "claude-model-advisor skill",
-      "description": "一个 Claude Code skill，为每个子代理任务选择能完成任务的最便宜的模型和 effort 级别，按完成的任务而非单次调用计算成本。它会根据套餐调整：Pro 上以 opus 为上限，Max 或 API 上由运行在 fable 上的 consultant 代理提供第二意见。gist 包含该 skill、consultant 和 Explore 代理、路由规则文件、安装指南以及带版本的 changelog。Claude Code 配置 gist 会把它安装为路由 skill。",
+      "title": "claude-model-advisor 技能",
+      "description": "一个 Claude Code 技能，为每个子智能体任务挑选能完成任务的最便宜模型和推理强度，按每个完成的任务而非每次调用来计算成本。它会根据套餐调整：Pro 套餐以 opus 为上限，Max 或 API 套餐则由 fable 顾问智能体提供第二意见。该 gist 包含技能本身、顾问和 Explore 智能体、路由规则文件、安装指南以及带版本号的更新日志。Claude Code 配置 gist 会将它安装为路由技能。",
       "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
       "tags": ["Claude Code", "Skill", "Subagents", "Model routing"],
       "imageUrl": "/images/gists/claude-model-advisor.webp",
@@ -446,7 +466,7 @@
     },
     {
       "title": "三台机器，一个 tailnet",
-      "description": "一份在 Windows、macOS 和 Linux 之间通过同一个 Tailscale 网络实现低延迟远程桌面的指南，以 Apollo、Sunshine 和 Lumen 作为主机端，Moonlight 作为客户端。它说明如何区分直连路径和中继，哪些 GPU 编码器能输出 4:4:4 色度以获得清晰文字，以及局域网游戏、远程游戏和编程各适合什么设置。还介绍了如何封闭暴露的端口，以及何时 SSH 比串流更合适。",
+      "description": "一份在同一个 Tailscale 网络中实现 Windows、macOS 和 Linux 之间低延迟远程桌面的指南，以 Apollo、Sunshine 和 Lumen 作为主机端，Moonlight 作为客户端。它介绍了如何区分直连路径和中继，哪些 GPU 编码器能输出 4:4:4 色度以获得清晰文字，以及适合局域网游戏、远程游戏和编程的设置。它还讲解了如何封锁暴露的端口，以及何时 SSH 比串流更合适。",
       "projectUrl": "https://gist.github.com/senrecep/eea579fdb51233dc6e44ad6b5dd5e58b",
       "tags": [
         "Tailscale",
@@ -460,7 +480,7 @@
     },
     {
       "title": "用 Mailu 自建邮件服务",
-      "description": "在单台服务器上用普通 Docker Compose 运行 Mailu 2024.06 的 runbook。邮件端口对互联网开放，Web 界面则位于带 Access 的 Cloudflare Tunnel 之后。内容包括 DOCKER-USER 防火墙规则、关闭经由 Docker 网关形成的开放中继、DNSSEC 解析器修复、带 deploy hook 的 Let's Encrypt DNS-01 续期、DNS 记录、每晚用 restic 备份到 R2，以及添加域名和用户的脚本。安装脚本会询问每一个服务器相关的值。",
+      "description": "一份在单台服务器上用纯 Docker Compose 部署 Mailu 2024.06 的操作手册。邮件端口对互联网开放，Web 界面则位于带 Access 的 Cloudflare Tunnel 之后。内容涵盖 DOCKER-USER 防火墙规则、关闭经由 Docker 网关形成的开放中继、DNSSEC 解析器修复、借助部署 hook 的 Let's Encrypt DNS-01 续期、DNS 记录、每晚通过 restic 备份到 R2，以及添加域名和用户的脚本。安装脚本会逐一询问每个与服务器相关的配置值。",
       "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
       "tags": [
         "Mailu",
@@ -474,16 +494,16 @@
       "year": "2026"
     },
     {
-      "title": "Go 中的 UUIDv7，三种实现",
-      "description": "在 Go 中生成 RFC 9562 UUIDv7 的三种方式，放在一个可运行的文件里：无状态、基于 mutex 的单调递增以及 lock-free。并发测试在 race detector 下运行，并附带基准测试。结果表明，对随机字节做池化带来了最大的提升，而在高争用下 lock-free 版本比 mutex 更慢。",
+      "title": "在 Go 中实现 UUIDv7 的三种方式",
+      "description": "在一个可运行的文件中用三种方式在 Go 里生成 RFC 9562 UUIDv7：无状态、互斥锁单调递增和无锁。并发测试在竞态检测器下运行，并附带基准测试。结果表明，对随机字节进行池化带来了最大收益，而在高争用下无锁版本反而比互斥锁版本更慢。",
       "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
       "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
       "imageUrl": "/images/gists/uuidv7-go.webp",
       "year": "2026"
     },
     {
-      "title": "把自己的数据接入聊天机器人",
-      "description": "一份土耳其语指南，介绍如何把业务数据和文档接入聊天机器人。内容涵盖 tool calling、text-to-SQL、RAG、全文搜索、embedding 和模型 fallback，并比较了三个生产项目中采用的方案。核心原则是 tenant 或用户 ID 由后端添加，绝不交给模型；在此基础上，指南还加入了审计日志、eval 和成本跟踪。",
+      "title": "将自有数据接入聊天机器人",
+      "description": "一份关于将业务数据和文档接入聊天机器人的土耳其语指南。内容涵盖工具调用、text-to-SQL、RAG、全文搜索、嵌入和模型回退，并比较了三个生产项目中采用的方法。核心原则是由后端而不是模型添加租户或用户 ID，在此基础上，指南还加入了审计日志、评估和成本跟踪。",
       "projectUrl": "https://gist.github.com/senrecep/7f91c63ae9069336c303d770a44c00b5",
       "tags": [
         "LLM",
@@ -497,7 +517,7 @@
     },
     {
       "title": "网页抓取服务对比",
-      "description": "Cloudflare Browser Run（原 Browser Rendering）、Firecrawl 与 Scrapling 在爬取和抓取方面的并列对比。涵盖功能、定价、在 Google Cloud 上自托管的成本、三种规模下的总成本以及决策矩阵。每个服务都附有代码示例，同一个 gist 里还有土耳其语版本。",
+      "description": "对 Cloudflare Browser Run（原 Browser Rendering）、Firecrawl 和 Scrapling 在爬取和抓取方面的并列对比。内容涵盖功能、定价、在 Google Cloud 上自托管的成本、三种用量下的总成本以及决策矩阵。每项服务都附有代码示例，同一个 gist 中还有土耳其语版本。",
       "projectUrl": "https://gist.github.com/senrecep/2aff258a6978347e962b843eff247155",
       "tags": [
         "Web Scraping",
@@ -510,8 +530,8 @@
       "year": "2026"
     },
     {
-      "title": "在 Aspire Dashboard 中查看 Claude Code 遥测",
-      "description": "一个脚本，把 Claude Code 的 OpenTelemetry 日志、指标和 trace 发送到本地 Aspire Dashboard，让你看到每个会话中每条消息的延迟、首个 token 的时间、token 数量和成本。它只启动一个仅限 localhost 访问的容器，把设置合并到用户设置文件中，并且两者都可以撤销。你也可以直接把 gist 链接交给 Claude Code，让它自己完成安装。",
+      "title": "在 Aspire Dashboard 中查看 Claude Code 遥测数据",
+      "description": "一个将 Claude Code 的 OpenTelemetry 日志、指标和追踪数据发送到本地 Aspire Dashboard 的脚本，让你能看到每个会话中每条消息的延迟、首个 token 耗时、token 数量和成本。它启动一个仅监听 localhost 的容器，把设置合并到用户设置文件中，并且两者都可以撤销。你也可以直接把 gist 链接交给 Claude Code，让它自行完成配置。",
       "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
       "tags": [
         "OpenTelemetry",
@@ -525,8 +545,8 @@
       "year": "2026"
     },
     {
-      "title": "ui-library-picker Claude Code skill",
-      "description": "一个 Claude Code skill：对于有真实交互行为的 UI（toast、drawer、菜单、命令面板、长列表），它会选择成熟的库而不是手写组件，然后按项目的 design tokens 重新设计样式。它会先检查已安装的内容，并分别为 Web React、React Native（Expo 或 bare，含原生代码检查）和纯 HTML 提供指南。",
+      "title": "ui-library-picker Claude Code 技能",
+      "description": "一个 Claude Code 技能，对于具有真实交互行为的 UI（toast、抽屉、菜单、命令面板、长列表），它会选择一个成熟的库而不是手写组件，然后按项目的设计 token 重新设置样式。它会先检查项目中已安装的内容，并分别为 Web React、React Native（Expo 或裸项目，含原生代码检查）和纯 HTML 提供指南。",
       "projectUrl": "https://gist.github.com/senrecep/0f83c96aac1700f4bc861a0ddb7d9969",
       "tags": ["Claude Code", "Skill", "React", "React Native", "UI"],
       "imageUrl": "/images/gists/ui-library-picker.webp",
@@ -536,47 +556,47 @@
   "blogPosts": [
     {
       "title": "代码变便宜之后：系统、控制与被使用",
-      "description": "开发软件对每个人来说都变便宜了。依然稀缺的是：能稳定产出的系统、让人始终承担责任的控制层，以及让人们真正使用你做出的东西。从一台服务器到审批级别，我来讲讲如何构建每一项。",
+      "description": "开发软件对所有人来说都变便宜了。依然稀缺的是：一个能稳定产出的系统，一个让人始终承担责任的控制层，以及让别人真正用上你做的东西。下面介绍我如何构建这三者，从单台服务器到审批层级。",
       "blogUrl": "",
       "date": "2026-12-20",
       "imageUrl": "/images/after-code-got-cheap.webp",
       "slug": "after-code-got-cheap"
     },
     {
-      "title": "你的函数签名在撒谎：在TypeScript中将错误作为值管理",
-      "description": "了解TypeScript中try/catch为何不足、使用Railway Oriented Programming将错误作为值管理的优势，以及通过tsentials的Result<T>、Maybe<T>、RuleEngine等工具进行实用函数式编程。",
+      "title": "你的函数签名在撒谎：在 TypeScript 中把错误当作值来管理",
+      "description": "为什么 try/catch 在 TypeScript 中力有不逮，借助 Railway Oriented Programming 把错误当作值来管理有哪些优势，以及如何用 tsentials 的 Result<T>、Maybe<T>、RuleEngine 等工具实践务实的函数式编程。",
       "blogUrl": "",
       "date": "2026-05-16",
       "imageUrl": "/images/your-function-signature-is-lying.webp",
       "slug": "your-function-signature-is-lying"
     },
     {
-      "title": "停止编写代码，开始管理系统：AI驱动开发的真正潜力",
-      "description": "停止将AI视为自动补全工具，开始像CTO一样思考。这是一份全面的Claude Code指南，涵盖CLAUDE.md策略、上下文管理、钩子、自定义代理、多代理编排、模型路由和自学习系统。",
+      "title": "别再只写代码，开始管理系统：AI 驱动开发的真正潜力",
+      "description": "别再把 AI 当作自动补全工具，开始像 CTO 一样思考。这是一份全面的 Claude Code 指南，涵盖 CLAUDE.md 策略、上下文管理、hook、自定义智能体、多智能体编排、模型路由以及自我学习系统。",
       "blogUrl": "https://senrecep.medium.com/stop-writing-code-start-managing-systems-the-real-potential-of-ai-powered-development-71fafeb144de",
       "date": "2026-02-28",
       "imageUrl": "/images/stop-writing-code-start-managing-systems.webp",
       "slug": "stop-writing-code-start-managing-systems"
     },
     {
-      "title": "C# 参数传递方法的性能分析",
-      "description": "深入分析 C# 参数传递：通过基准测试比较 struct、class、record 和 ref 类型。学习优化最佳实践。",
+      "title": "C# 参数传递方式的性能分析",
+      "description": "对比 C# 中的参数传递方式：通过基准测试比较 struct、class、record 和 ref 类型，并给出优化最佳实践。",
       "blogUrl": "https://senrecep.medium.com/performance-analysis-of-parameter-passing-methods-in-c-ceeffcefd624",
       "date": "2025-02-20",
       "imageUrl": "/images/parameters.webp",
       "slug": "performance-analysis-parameter-passing-csharp"
     },
     {
-      "title": "The Modern Way to Manage C# Business Rules: Rule Engine Pattern",
-      "description": "一种现代 C# 模式，用于管理业务规则，通过 Result Pattern 提供集中控制、高可测试性和最佳性能。",
+      "title": "管理 C# 业务规则的现代方式：Rule Engine 模式",
+      "description": "一种管理业务规则的现代 C# 模式，借助 Result Pattern 实现集中控制、高可测试性和最佳性能",
       "blogUrl": "https://medium.com/@senrecep/the-modern-way-to-manage-c-business-rules-rule-engine-pattern-14bb1c72d700",
       "date": "2025-02-04",
       "imageUrl": "/images/rule-engine.webp",
       "slug": "modern-way-manage-csharp-business-rules"
     },
     {
-      "title": "Blockchain Based E-Voting System",
-      "description": "本研究提出使用区块链技术开发安全快速的在线投票系统。该系统提供低处理延迟、高安全级别，并简化数据完整性验证。",
+      "title": "基于区块链的电子投票系统",
+      "description": "本研究提出利用区块链技术开发一个安全、快速的在线投票系统。该系统处理延迟低、安全级别高，并能简化多个投票站之间的数据完整性验证。",
       "blogUrl": "https://www.researchgate.net/publication/365993522_4_International_New_York_Academic_Research_Congress_Full-Text_Book",
       "date": "2022-01-23",
       "imageUrl": "/images/blockchain-research.webp"

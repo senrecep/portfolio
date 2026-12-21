@@ -16,7 +16,7 @@ faq:
   - q: "What is oh-my-claudecode and why should I use it?"
     a: "oh-my-claudecode (OMC) is a multi-agent orchestration plugin for Claude Code that adds specialist agents (executor, planner, architect, reviewer), team workflows, task tracking, and skill management. It transforms Claude Code from a solo assistant into a coordinated AI team that can parallelize work and maintain state across sessions."
   - q: "How do hooks make Claude Code development more reliable?"
-    a: "Hooks run deterministic shell commands at specific lifecycle points (before/after tool use, session start, prompt submit). They act as safety nets that automatically lint code after edits, scan for secrets, enforce architecture rules, or run tests — ensuring consistent quality without relying on the AI to remember to do these steps."
+    a: "Hooks run deterministic shell commands at specific lifecycle points (before/after tool use, session start, prompt submit). They act as safety nets that automatically lint code after edits, scan for secrets, enforce architecture rules, or run tests. This ensures consistent quality without relying on the AI to remember to do these steps."
 ---
 
 The Claude Code ecosystem: A development environment powered by Plugins, Skills, Hooks, MCP, and Prompts
@@ -25,16 +25,16 @@ The Claude Code ecosystem: A development environment powered by Plugins, Skills,
 
 Claude Code, Anthropic’s terminal-based AI assistant, is changing how software gets built. Yet most developers treat Claude Code as a simple Q&A tool and use only a small part of what it offers.
 
-In this article, I’ll share how I transformed Claude Code into a professional-grade development environment across two production projects — a .NET microservices ecosystem and an NX monorepo-based React Native mobile application.
+In this article, I’ll share how I transformed Claude Code into a professional-grade development environment across two production projects: a .NET microservices ecosystem and an NX monorepo-based React Native mobile application.
 
 ### **Tools that supercharge Claude Code:**
 
--   **Plugins** — From LSP support to browser automation
--   **Custom Agents** — Project and domain-specific AI assistants
--   **Skills** — Reusable knowledge and workflows
--   **MCP Servers** — External tool and service integrations
--   **Hooks** — Automation and continuous learning mechanisms
--   **Community Resources** — [aitmpl.com](https://www.aitmpl.com/) for templates, [skills.sh](https://skills.sh/) for skills
+-   **Plugins**: From LSP support to browser automation
+-   **Custom Agents**: Project and domain-specific AI assistants
+-   **Skills**: Reusable knowledge and workflows
+-   **MCP Servers**: External tool and service integrations
+-   **Hooks**: Automation and continuous learning mechanisms
+-   **Community Resources**: [aitmpl.com](https://www.aitmpl.com/) for templates, [skills.sh](https://skills.sh/) for skills
 
 ### **What you’ll learn in this article:**
 
@@ -57,11 +57,11 @@ Read this gist and set up my project: https://gist.github.com/senrecep/98d358371
 
 Claude will automatically configure everything based on your project. Come back to this article when you want to understand _why_ each piece matters.
 
-## Section 1: CLAUDE.md — Your Project’s Strategic Brain
+## Section 1: CLAUDE.md (Your Project’s Strategic Brain)
 
 ### The Role of CLAUDE.md
 
-`CLAUDE.md` is the project instructions file that Claude Code reads at the start of every conversation. Claude starts fresh each session, but this file helps it "know" your project — understanding architectural decisions, code style, and common pitfalls to avoid.
+`CLAUDE.md` is the project instructions file that Claude Code reads at the start of every conversation. Claude starts fresh each session, but this file helps it "know" your project, understanding architectural decisions, code style, and common pitfalls to avoid.
 
 ### Common Mistakes and Solutions
 
@@ -151,7 +151,7 @@ and easier testing.
 
 When Claude knows “why,” it makes better decisions even in edge cases. If you say “don’t use console.log,” it won’t use it even during debugging. But if you say “it causes performance issues in production,” it understands that temporary use during development is acceptable.
 
-### Global CLAUDE.md — Instructions That Apply to All Projects
+### Global CLAUDE.md: Instructions That Apply to All Projects
 
 The `~/.claude/CLAUDE.md` file contains global instructions that apply across all projects. For example, I define frequently used CLI tools here:
 
@@ -213,14 +213,14 @@ Through trial and error, I noticed that well-functioning CLAUDE.md files share a
 - 🚫 **Never:** Commit secrets, edit lock files, delete tests
 ```
 
-**The most important thing I learned:** Instead of writing three paragraphs _describing_ your style, include one code snippet _showing_ it. Claude learns far better from examples. Also, put commands at the top of your file — Claude references them frequently.
+**The most important thing I learned:** Instead of writing three paragraphs _describing_ your style, include one code snippet _showing_ it. Claude learns far better from examples. Also, put commands at the top of your file: Claude references them frequently.
 
-**How do we fit all this in 100 lines?** Write the _summary_ of each area in CLAUDE.md — detailed patterns, lengthy code examples, and comprehensive explanations live in separate files under `docs/claude/`. For example:
+**How do we fit all this in 100 lines?** Write the _summary_ of each area in CLAUDE.md: detailed patterns, lengthy code examples, and comprehensive explanations live in separate files under `docs/claude/`. For example:
 
 -   CLAUDE.md: “Code style: `_camelCase` for private fields, `sealed` on public classes"
 -   `docs/claude/code-style.md`: 20+ lines of detailed examples, edge cases, anti-patterns
 
-## Section 2: Context Window — The Most Critical Topic
+## Section 2: Context Window (The Most Critical Topic)
 
 ### The 20–40% Rule
 
@@ -265,7 +265,7 @@ When context bloats:
 "We're working on the auth system.- LoginScreen completed- authSlice exists in Redux store- Now we'll do error handlingLet's continue."
 ```
 
-### Red Flags — When to Clear?
+### Red Flags: When to Clear?
 
 | Signal                        | Action                        |
 | ----------------------------- | ----------------------------- |
@@ -278,7 +278,7 @@ When context bloats:
 
 Claude is stateless. Every conversation starts from scratch. So how do we carry information between sessions?
 
-### SCRATCHPAD.md — Inter-Session Memory
+### SCRATCHPAD.md: Inter-Session Memory
 
 A `SCRATCHPAD.md` file at the project root:
 
@@ -300,7 +300,7 @@ A `SCRATCHPAD.md` file at the project root:
 3.  At session end: Add notes
 4.  After `/clear`: "Read SCRATCHPAD.md"
 
-**Alternative: progress.txt Pattern** — A more minimal approach for autonomous loops (like Ralph):
+**Alternative: progress.txt Pattern**: A more minimal approach for autonomous loops (like Ralph):
 
 ```text
 # progress.txt
@@ -315,7 +315,7 @@ A `SCRATCHPAD.md` file at the project root:
 
 This pattern is especially powerful when combined with `git commit`: progress.txt is updated and committed at the end of each iteration. Future iterations have full context through the git history + progress.txt combination.
 
-### OpenContext — Persistent Memory Across Projects
+### OpenContext: Persistent Memory Across Projects
 
 OpenContext enables you to share knowledge across multiple projects.
 
@@ -338,25 +338,25 @@ My global MCP configuration (`~/.claude/mcp.json`):
 }
 ```
 
-### Claude Code Indexer — Persistent Memory That Understands Your Codebase
+### Claude Code Indexer: Persistent Memory That Understands Your Codebase
 
 Claude Code Indexer is a multi-language code indexing tool that works with a **graph database**. It supports **Python, JavaScript, TypeScript, Java, and AutoIt**.
 
 **Smart File Management:**
 
 -   Automatically ignores `node_modules/` and `.git/` directories
--   Respects `.gitignore` rules — doesn't index unnecessary files
+-   Respects `.gitignore` rules, doesn't index unnecessary files
 -   This enables fast and efficient operation even on large projects
 
 **Core Capabilities:**
 
 -   **Multi-keyword Search**: Search with multiple keywords
 -   **Semantic Indexing**: Understands code relationships through graph structure
--   **LLM Memory**: Stores Claude’s previous analyses — no need to re-analyze the same file
+-   **LLM Memory**: Stores Claude’s previous analyses, no need to re-analyze the same file
 -   **Coding Patterns & Best Practices**: Stores patterns and best practices you’ve established for the project
 -   **Critical Components**: Identifies and prioritizes critical components in the project
 
-**MCP Integration:** Works as a native MCP server with Claude Desktop. Installation is automated — no manual configuration needed.
+**MCP Integration:** Works as a native MCP server with Claude Desktop. Installation is automated. No manual configuration needed.
 
 **Why I use it:** Claude doesn’t need to rediscover the codebase every session. Analyses from previous sessions, established patterns, and architectural insights are preserved. This saves significant time, especially on large projects.
 
@@ -367,7 +367,7 @@ mcp__claude-code-indexer__get_coding_patterns
 mcp__claude-code-indexer__store_llm_memory
 ```
 
-## Section 4: Plugin Ecosystem — Supercharged Development
+## Section 4: Plugin Ecosystem (Supercharged Development)
 
 The real power of Claude Code lies in plugins. Here’s the distribution of plugins I use by category:
 
@@ -382,7 +382,7 @@ The real power of Claude Code lies in plugins. Here’s the distribution of plug
 | `kotlin-lsp`     | Kotlin     | Android native development           |
 | `lua-lsp`        | Lua        | Neovim config, game scripting        |
 
-**Without LSP** Claude sees code as just text. **With LSP** it detects type errors, missing imports, unused variables — everything.
+**Without LSP** Claude sees code as just text. **With LSP** it detects type errors, missing imports, unused variables, everything.
 
 ### Development Workflow Plugins
 
@@ -432,9 +432,9 @@ The real power of Claude Code lies in plugins. Here’s the distribution of plug
 | `design-and-refine`     | Iterative design workflow |
 | `claude-stt`            | Speech-to-text input      |
 
-## Section 5: Custom Agents — Project and Domain-Specific AI Assistants
+## Section 5: Custom Agents (Project and Domain-Specific AI Assistants)
 
-**Find Ready-Made Agents:** Browse community agents at [aitmpl.com/agents](https://www.aitmpl.com/agents) — pre-built agents for code review, debugging, architecture, and more.
+**Find Ready-Made Agents:** Browse community agents at [aitmpl.com/agents](https://www.aitmpl.com/agents): pre-built agents for code review, debugging, architecture, and more.
 
 ### What is an Agent?
 
@@ -454,40 +454,40 @@ An agent is a Claude instance specialized for a specific task. It’s defined by
 
 **Architecture & Design:**
 
--   `backend-architect` — API design, microservice boundaries, scalability
--   `database-architect` — Schema design, normalization, indexing strategies
--   `cloud-architect` — Cloud infrastructure, deployment patterns
+-   `backend-architect`: API design, microservice boundaries, scalability
+-   `database-architect`: Schema design, normalization, indexing strategies
+-   `cloud-architect`: Cloud infrastructure, deployment patterns
 
 **Code Quality:**
 
--   `c-sharp-pro` — Modern C# 12/13 features, async patterns, LINQ
--   `security-auditor` — OWASP Top 10, vulnerability detection
--   `code-reviewer` — Quality, maintainability, best practices
+-   `c-sharp-pro`: Modern C# 12/13 features, async patterns, LINQ
+-   `security-auditor`: OWASP Top 10, vulnerability detection
+-   `code-reviewer`: Quality, maintainability, best practices
 
 **Maintenance:**
 
--   `dotnet-upgrade` — .NET version migration
--   `unused-code-cleaner` — Dead code removal
--   `architecture-modernizer` — Legacy to modern architecture
+-   `dotnet-upgrade`: .NET version migration
+-   `unused-code-cleaner`: Dead code removal
+-   `architecture-modernizer`: Legacy to modern architecture
 
 ### Agent Categories in Mobile Project
 
 **Development:**
 
--   `typescript-pro` — Modern TypeScript, generics, utility types
--   `mobile-developer` — Cross-platform mobile patterns
--   `ios-developer` — iOS-specific development, Swift interop
+-   `typescript-pro`: Modern TypeScript, generics, utility types
+-   `mobile-developer`: Cross-platform mobile patterns
+-   `ios-developer`: iOS-specific development, Swift interop
 
 **Performance & Quality:**
 
--   `react-performance-optimization` — React Native performance, memoization
--   `debugger` — Root cause analysis, stack trace interpretation
--   `performance-engineer` — App performance, memory leaks, startup time
+-   `react-performance-optimization`: React Native performance, memoization
+-   `debugger`: Root cause analysis, stack trace interpretation
+-   `performance-engineer`: App performance, memory leaks, startup time
 
 **Process:**
 
--   `git-flow-manager` — Branch strategy, merge conflicts
--   `context-manager` — Multi-agent coordination
+-   `git-flow-manager`: Branch strategy, merge conflicts
+-   `context-manager`: Multi-agent coordination
 
 ### Agent File Structure
 
@@ -521,8 +521,8 @@ My first agents only had a “don’t do” list. But Claude sometimes became ov
 The advantage of this approach:
 
 -   **“Always do”** shows the agent where it can act confidently
--   **“Ask first”** defines gray areas — risky but sometimes necessary operations
--   **“Never do”** draws hard lines — critical for destructive actions
+-   **“Ask first”** defines gray areas: risky but sometimes necessary operations
+-   **“Never do”** draws hard lines: critical for destructive actions
 
 For example, here’s how I define boundaries for my `test-agent`:
 
@@ -559,9 +559,9 @@ You are an expert [role] for this project.
 - 🚫 **Never:** [destructive actions]
 ```
 
-## Section 6: Skills — Reusable Knowledge and Workflows
+## Section 6: Skills (Reusable Knowledge and Workflows)
 
-**Discover Skills:** Browse community skills at [skills.sh](https://skills.sh/) — 200+ installable skills with `npx skills add <owner/repo>`
+**Discover Skills:** Browse community skills at [skills.sh](https://skills.sh/): 200+ installable skills with `npx skills add <owner/repo>`
 
 **Cross-Platform Management:** [Context7 CLI](https://github.com/upstash/context7/tree/master/packages/cli) (ctx7) manages skills across Claude Code, Cursor, Codex, and other AI editors:
 
@@ -581,7 +581,7 @@ npx ctx7 skills install [skill]
 
 ### Why I Create Custom Skills
 
-**1\. Continuous Learning**: To prevent knowledge learned in each session from being lost. The Claudeception skill exists exactly for this purpose — it automatically extracts non-obvious debugging solutions and project-specific patterns.
+**1\. Continuous Learning**: To prevent knowledge learned in each session from being lost. The Claudeception skill exists exactly for this purpose: it automatically extracts non-obvious debugging solutions and project-specific patterns.
 
 **2\. Cross-Project Knowledge**: React Native performance patterns learned in one project apply to other projects too. Once saved as a skill, it becomes globally available.
 
@@ -593,24 +593,24 @@ npx ctx7 skills install [skill]
 
 **Learning & Knowledge Extraction:**
 
--   `claudeception` — Automatically extracts knowledge from conversations. Non-obvious debugging solutions and project-specific patterns are saved as skills.
+-   `claudeception`: Automatically extracts knowledge from conversations. Non-obvious debugging solutions and project-specific patterns are saved as skills.
 
 **Browser Automation:**
 
--   `agent-browser` — Provides standardized workflows for headless browser commands. Offers a consistent interface for operations like element selection, form filling, and taking screenshots.
+-   `agent-browser`: Provides standardized workflows for headless browser commands. Offers a consistent interface for operations like element selection, form filling, and taking screenshots.
 
 **Development Best Practices:**
 
--   `vercel-react-best-practices` — React and Next.js performance optimization patterns. Provides guidance on memoization, lazy loading, and bundle optimization.
--   `react-native-best-practices` (Callstack) — Production-tested optimization skills for React Native and Expo. Years of experience from the Callstack team: startup time, re-renders, list performance, memory management. Why I use this skill pack: Mobile performance issues typically fall into the same patterns — FlatList virtualization, memoization strategies, Hermes optimizations. Instead of doing the same research every time, I can quickly apply proven solutions.
+-   `vercel-react-best-practices`: React and Next.js performance optimization patterns. Provides guidance on memoization, lazy loading, and bundle optimization.
+-   `react-native-best-practices` (Callstack): Production-tested optimization skills for React Native and Expo. Years of experience from the Callstack team: startup time, re-renders, list performance, memory management. Why I use this skill pack: Mobile performance issues typically fall into the same patterns: FlatList virtualization, memoization strategies, Hermes optimizations. Instead of doing the same research every time, I can quickly apply proven solutions.
 
 **UI/UX:**
 
--   `web-design-guidelines` — Accessibility, responsive design, UX best practices. Used in UI code reviews.
+-   `web-design-guidelines`: Accessibility, responsive design, UX best practices. Used in UI code reviews.
 
 **External Integration:**
 
--   `opencontext-*` — Persistent memory integration across projects. Context loading, search, and new doc creation workflows.
+-   `opencontext-*`: Persistent memory integration across projects. Context loading, search, and new doc creation workflows.
 
 ### Claudeception: The Continuous Learning System
 
@@ -630,11 +630,11 @@ The main reason I use Claudeception: **Claude starts fresh every session**. A no
 -   Can specific trigger conditions be defined?
 -   Did the solution actually work?
 
-## Section 7: MCP Servers — External Tool Integration
+## Section 7: MCP Servers (External Tool Integration)
 
 ### What is MCP?
 
-Model Context Protocol — A protocol that adds external tools to Claude.
+Model Context Protocol: A protocol that adds external tools to Claude.
 
 ### Project-Local MCP
 
@@ -695,7 +695,7 @@ Model Context Protocol — A protocol that adds external tools to Claude.
 | `nx-mcp`      | NX workspace analysis                    |
 | `opencontext` | Cross-project knowledge base             |
 
-## Section 8: Hooks — Automation and Continuous Learning
+## Section 8: Hooks (Automation and Continuous Learning)
 
 ### Hook Types
 
@@ -758,7 +758,7 @@ Running ESLint after every file edit:
 }
 ```
 
-## Section 9: Browser Automation — Testing and Verification
+## Section 9: Browser Automation (Testing and Verification)
 
 ### Dev-Browser Plugin
 
@@ -799,15 +799,15 @@ agent-browser close
 
 ### Security: Docker Sandbox
 
-When coding AFK (Away From Keyboard) — especially in autonomous loops like Ralph — having Claude with full access to your system can be risky. Isolated operation with Docker sandbox:
+When coding AFK (Away From Keyboard), especially in autonomous loops like Ralph, having Claude with full access to your system can be risky. Isolated operation with Docker sandbox:
 
 ```bash
 docker sandbox run claude
 ```
 
-This command runs Claude Code inside a container — your project files are mounted but access to home directory, SSH keys, and system files is blocked. Optional for HITL (Human-in-the-loop) coding, but a critical security layer for autonomous loops running overnight.
+This command runs Claude Code inside a container: your project files are mounted but access to home directory, SSH keys, and system files is blocked. Optional for HITL (Human-in-the-loop) coding, but a critical security layer for autonomous loops running overnight.
 
-## Section 10: Speckit — Structured Feature Development
+## Section 10: Speckit (Structured Feature Development)
 
 A 5-step workflow for complex features:
 
@@ -821,7 +821,7 @@ A 5-step workflow for complex features:
 
 ### Constitution
 
-A file that defines project principles — non-negotiable rules:
+A file that defines project principles: non-negotiable rules:
 
 ```text
 # .specify/memory/constitution.md
@@ -860,7 +860,7 @@ No code changes may be committed without passing verification:
 
 Define frequently used workflows as commands.
 
-**/git-pr — Commit, Push, PR**
+**/git-pr: Commit, Push, PR**
 
 ```text
 # .claude/commands/git-pr.mdCommit staged changes, push to remote, and create a pull request.
@@ -874,7 +874,7 @@ Define frequently used workflows as commands.
 ## Commit Formattype(scope): descriptionCo-Authored-By: Claude <noreply@anthropic.com>
 ```
 
-**/git-fix-issue — Fetch and Fix Issue**
+**/git-fix-issue: Fetch and Fix Issue**
 
 ```text
 # .claude/commands/git-fix-issue.md---args: issue_number---Fetch GitHub issue and implement the fix.
@@ -928,17 +928,17 @@ echo "Claude Code setup complete!"
 
 For a new developer:
 
-1.  **Clone repo** — project-local configs come with it
+1.  **Clone repo**: project-local configs come with it
 2.  **Run setup script**: `./scripts/setup-claude.sh`
-3.  **Restart Claude** — plugins become active
+3.  **Restart Claude**: plugins become active
 4.  **Read onboarding doc**: `docs/AI_SETUP.md`
 5.  **Load context**: `/opencontext-context` (if available)
 
 ## Section 13: Advanced Tools That Extend the Ecosystem
 
-So far we’ve covered the basic configuration of Claude Code. In this section, I’m introducing community tools that take the ecosystem to the next level — for autonomous coding, persistent memory, and visual workflow design:
+So far we’ve covered the basic configuration of Claude Code. In this section, I’m introducing community tools that take the ecosystem to the next level: for autonomous coding, persistent memory, and visual workflow design:
 
-### Auto-Claude — Autonomous Multi-Agent Framework
+### Auto-Claude: Autonomous Multi-Agent Framework
 
 [github.com/AndyMik90/Auto-Claude](https://github.com/AndyMik90/Auto-Claude)
 
@@ -953,7 +953,7 @@ So far we’ve covered the basic configuration of Claude Code. In this section, 
 
 **Why it matters:** Transforms Claude Code from a single-task tool into a production-grade autonomous development system. Visualizes project management with a desktop application and Kanban board visualization.
 
-### Claude OS — AI Memory System
+### Claude OS: AI Memory System
 
 [github.com/brobertsaz/claude-os](https://github.com/brobertsaz/claude-os)
 
@@ -963,13 +963,13 @@ So far we’ve covered the basic configuration of Claude Code. In this section, 
 -   Remembers architectural decisions, coding patterns, project preferences
 -   Natural language memory saving (“remember this…”)
 -   **Hybrid indexing**: tree-sitter + semantic embeddings
--   Phase 2 selective semantic embedding — top 20% important files
+-   Phase 2 selective semantic embedding: top 20% important files
 -   One-click setup with community skills
 -   4 knowledge bases per project: memories, profile, index, docs
 
 **Why it matters:** Instead of starting from scratch every session, Claude begins to accumulate institutional knowledge. Achieves the same search quality with fewer embedding chunks.
 
-### CC-WF-Studio — Visual Workflow Editor
+### CC-WF-Studio: Visual Workflow Editor
 
 [github.com/0xSojalSec/cc-wf-studio](https://github.com/0xSojalSec/cc-wf-studio)
 
@@ -985,7 +985,7 @@ So far we’ve covered the basic configuration of Claude Code. In this section, 
 -   **Skill Nodes**: Integration with existing skills
 -   **MCP Tools**: External service connections
 -   **Control Flow**: IfElse, Switch, AskUserQuestion
--   **AI-assisted workflow refinement** — improve workflows with natural language
+-   **AI-assisted workflow refinement**: improve workflows with natural language
 -   One-click export to `.claude/agents/` and `.claude/commands/`
 -   Multi-language support (EN, JP, KR, CN)
 
@@ -1007,13 +1007,13 @@ So far we’ve covered the basic configuration of Claude Code. In this section, 
 -   LLM-optimized DOM snapshots
 -   Chrome extension for logged-in sessions
 
-## Section 14: Community Ecosystem — Don’t Build Everything From Scratch
+## Section 14: Community Ecosystem (Don’t Build Everything From Scratch)
 
 One of the biggest productivity gains comes from using community resources. Two platforms have become essential for Claude Code users:
 
 ### AI Templates (aitmpl.com)
 
-[**aitmpl.com**](https://www.aitmpl.com/) — The complete Claude Code template marketplace.
+[**aitmpl.com**](https://www.aitmpl.com/): The complete Claude Code template marketplace.
 
 | Category      | What You'll Find                                          |
 | ------------- | --------------------------------------------------------- |
@@ -1025,7 +1025,7 @@ One of the biggest productivity gains comes from using community resources. Two 
 | **Skills**    | Reusable knowledge modules                                |
 | **Templates** | Complete project setups (React, Next.js, .NET, etc.)      |
 
-**Why it matters:** Instead of writing every agent and command from scratch, start with battle-tested templates. The platform includes 30+ company stacks (OpenAI, Stripe, AWS, GitHub) — configurations proven in production.
+**Why it matters:** Instead of writing every agent and command from scratch, start with battle-tested templates. The platform includes 30+ company stacks (OpenAI, Stripe, AWS, GitHub), configurations proven in production.
 
 **Additional tools:**
 
@@ -1033,9 +1033,9 @@ One of the biggest productivity gains comes from using community resources. Two 
 -   Health check diagnostics for optimization
 -   Conversation monitor for response analysis
 
-## Skills.sh — The Agent Skills Directory
+## Skills.sh: The Agent Skills Directory
 
-[**skills.sh**](https://skills.sh/) — 200+ installable skills for AI agents.
+[**skills.sh**](https://skills.sh/): 200+ installable skills for AI agents.
 
 ```bash
 npx skills add <owner/repo>
@@ -1099,11 +1099,11 @@ Now that you understand the WHY and HOW, here’s the fastest way to set everyth
 
 I’ve created a comprehensive gist that serves as both a knowledge base and setup guide. Simply share it with Claude Code, and it will:
 
-1.  **Detect your scenario** — New project or existing codebase
-2.  **Create a checklist** — Track what needs to be done
-3.  **Set up everything** — CLAUDE.md, agents, commands, directory structure
-4.  **Handle cross-platform issues** — Automatically adapts to macOS/Linux/Windows
-5.  **Install missing tools** — Detects and offers to install `uv`, `gh`, `node`, etc.
+1.  **Detect your scenario**: New project or existing codebase
+2.  **Create a checklist**: Track what needs to be done
+3.  **Set up everything**: CLAUDE.md, agents, commands, directory structure
+4.  **Handle cross-platform issues**: Automatically adapts to macOS/Linux/Windows
+5.  **Install missing tools**: Detects and offers to install `uv`, `gh`, `node`, etc.
 
 ### How to Use
 
@@ -1167,20 +1167,20 @@ The article explains WHY. The gist tells Claude WHAT to do. Together, they give 
 
 ## Conclusion
 
-When properly configured, Claude Code can radically transform your software development process. The configuration I’ve shared in this article — plugins, custom agents, hooks, MCP servers, skills — evolved iteratively over months.
+When properly configured, Claude Code can radically transform your software development process. The configuration I’ve shared in this article (plugins, custom agents, hooks, MCP servers, skills) evolved iteratively over months.
 
 **Key takeaways:**
 
-1.  **CLAUDE.md should be short and concise** — supported with WHY
-2.  **Context management is critical** — quality starts degrading at 20–40%
-3.  **External memory is essential** — use SCRATCHPAD and OpenContext
-4.  **The plugin ecosystem is powerful** — LSP + workflow + integration
-5.  **Custom agents are valuable** — domain-specific expertise
-6.  **Hooks enable automation** — continuous learning is possible
-7.  **Browser automation is necessary for testing** — Dev-browser, agent-browser
-8.  **Speckit for complex features** — structured development
+1.  **CLAUDE.md should be short and concise**: supported with WHY
+2.  **Context management is critical**: quality starts degrading at 20–40%
+3.  **External memory is essential**: use SCRATCHPAD and OpenContext
+4.  **The plugin ecosystem is powerful**: LSP + workflow + integration
+5.  **Custom agents are valuable**: domain-specific expertise
+6.  **Hooks enable automation**: continuous learning is possible
+7.  **Browser automation is necessary for testing**: Dev-browser, agent-browser
+8.  **Speckit for complex features**: structured development
 
-Adapt this configuration to your own projects. Every project is different — the important thing is to understand the patterns and customize them to your needs.
+Adapt this configuration to your own projects. Every project is different: the important thing is to understand the patterns and customize them to your needs.
 
 ## Resources
 
@@ -1195,10 +1195,10 @@ Adapt this configuration to your own projects. Every project is different — th
 
 ### Community Resources
 
--   [AI Templates (aitmpl.com/agents)](https://www.aitmpl.com/agents) — Community-driven platform for Claude Code templates. Find agents, commands, settings, hooks, MCPs, plugins, skills, and complete project templates. A constantly growing ecosystem with community contributions.
--   [Skills.sh](https://skills.sh/) — The Open Agent Skills Ecosystem. 200+ installable skills for Claude Code and other AI agents. Install with `npx skills add <owner/repo>`. Includes skills from Vercel, Anthropic, Expo, and community contributors.
--   [Context7 CLI (Upstash)](https://github.com/upstash/context7/tree/master/packages/cli) — Cross-platform skills registry. Manage AI coding skills across Claude Code, Cursor, Codex, OpenCode, and other editors with `npx ctx7 skills install`.
--   [Awesome Claude Skills (VoltAgent)](https://github.com/VoltAgent/awesome-claude-skills) — Curated skill collection. Includes official Anthropic skills, partner skills, and community contributions. A great resource to start when looking for new skills.
+-   [AI Templates (aitmpl.com/agents)](https://www.aitmpl.com/agents): Community-driven platform for Claude Code templates. Find agents, commands, settings, hooks, MCPs, plugins, skills, and complete project templates. A constantly growing ecosystem with community contributions.
+-   [Skills.sh](https://skills.sh/): The Open Agent Skills Ecosystem. 200+ installable skills for Claude Code and other AI agents. Install with `npx skills add <owner/repo>`. Includes skills from Vercel, Anthropic, Expo, and community contributors.
+-   [Context7 CLI (Upstash)](https://github.com/upstash/context7/tree/master/packages/cli): Cross-platform skills registry. Manage AI coding skills across Claude Code, Cursor, Codex, OpenCode, and other editors with `npx ctx7 skills install`.
+-   [Awesome Claude Skills (VoltAgent)](https://github.com/VoltAgent/awesome-claude-skills): Curated skill collection. Includes official Anthropic skills, partner skills, and community contributions. A great resource to start when looking for new skills.
 
 ### Tools and Projects
 

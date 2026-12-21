@@ -1,6 +1,6 @@
 {
   "title": "Recep ŞEN - 软件工程师",
-  "description": "在Taptoweb，我设计Easyapp.ai背后的架构，主要做分布式系统和AI智能体。",
+  "description": "我在 Taptoweb 负责 Easyapp.ai 背后的架构设计，专注于分布式系统和 AI 智能体。",
   "callsign": "TB1REC",
   "keywords": [
     "软件工程师",
@@ -14,18 +14,19 @@
     "无代码平台开发者",
     "作品集",
     "TB1REC",
-    "业余无线电"
+    "业余无线电",
+    "HAM 无线电"
   ],
   "openGraph": {
     "title": "Recep ŞEN - 软件工程师",
-    "description": "在Taptoweb，我设计Easyapp.ai背后的架构，主要做分布式系统和AI智能体。",
+    "description": "我在 Taptoweb 负责 Easyapp.ai 背后的架构设计，专注于分布式系统和 AI 智能体。",
     "siteName": "Recep ŞEN 作品集",
     "images": [
       {
         "url": "/images/og-banner.zh.webp",
         "width": 1200,
         "height": 630,
-        "alt": "Recep ŞEN - 软件工程师 | 作品集预览图"
+        "alt": "Recep ŞEN - 软件工程师 | 作品集预览横幅"
       }
     ]
   },
@@ -35,7 +36,7 @@
     "creator": "@senrecep0",
     "images": {
       "url": "/images/og-banner.zh.webp",
-      "alt": "Recep ŞEN - 软件工程师 | 作品集预览图"
+      "alt": "Recep ŞEN - 软件工程师 | 作品集预览横幅"
     }
   }
 }

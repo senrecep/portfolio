@@ -1,6 +1,6 @@
 {
-  "title": "Recep ŞEN - Ingénieur Logiciel",
-  "description": "Chez Taptoweb, je conçois l'architecture derrière Easyapp.ai et je travaille sur les systèmes distribués et les agents IA.",
+  "title": "Recep ŞEN - Ingénieur logiciel",
+  "description": "Chez Taptoweb, je conçois l'architecture d'Easyapp.ai et je travaille sur les systèmes distribués et les agents IA.",
   "callsign": "TB1REC",
   "keywords": [
     "ingénieur logiciel",
@@ -11,21 +11,22 @@
     "taptoweb",
     "dotnet",
     "microservices",
-    "développeur plateforme no code",
+    "développeur de plateforme no-code",
     "portfolio",
     "TB1REC",
+    "radioamateur",
     "radio amateur"
   ],
   "openGraph": {
-    "title": "Recep ŞEN - Ingénieur Logiciel",
-    "description": "Chez Taptoweb, je conçois l'architecture derrière Easyapp.ai et je travaille sur les systèmes distribués et les agents IA.",
-    "siteName": "Portfolio Recep ŞEN",
+    "title": "Recep ŞEN - Ingénieur logiciel",
+    "description": "Chez Taptoweb, je conçois l'architecture d'Easyapp.ai et je travaille sur les systèmes distribués et les agents IA.",
+    "siteName": "Portfolio de Recep ŞEN",
     "images": [
       {
         "url": "/images/og-banner.fr.webp",
         "width": 1200,
         "height": 630,
-        "alt": "Recep ŞEN - Ingénieur Logiciel | Aperçu du portfolio"
+        "alt": "Recep ŞEN - Ingénieur logiciel | Aperçu du portfolio"
       }
     ]
   },
@@ -35,7 +36,7 @@
     "creator": "@senrecep0",
     "images": {
       "url": "/images/og-banner.fr.webp",
-      "alt": "Recep ŞEN - Ingénieur Logiciel | Aperçu du portfolio"
+      "alt": "Recep ŞEN - Ingénieur logiciel | Aperçu du portfolio"
     }
   }
 }
