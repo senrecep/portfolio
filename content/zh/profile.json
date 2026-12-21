@@ -387,6 +387,7 @@
       "description": "一个私有、可自托管的多租户 AI 中枢，为 Claude、ChatGPT、Claude Code 和 Codex 等客户端提供单一的、受 OAuth 2.1 保护的远程 MCP 端点。设计涵盖：带默认拒绝策略引擎和审计日志的 MCP 网关、让令牌远离客户端的连接保险库、可搜索的技能目录、分作用域的记忆与知识、确定性工作流以及后台任务。计划采用基于 Postgres 和 pg-boss 的 TypeScript monorepo，架构决策记录在编号的决策文档中。",
       "tags": ["TypeScript", "MCP", "OAuth 2.1", "Postgres", "Architecture"],
       "imageUrl": "/images/projects/pontri.svg",
+      "projectUrl": "https://pontri.senrecep.com/",
       "layer": "ai"
     },
     {

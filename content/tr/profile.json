@@ -356,6 +356,7 @@
       "description": "Claude, ChatGPT, Claude Code ve Codex gibi istemcilere OAuth 2.1 korumalı tek bir uzak MCP uç noktası sunan, kendi sunucunuzda çalışan ve çok kiracılı özel bir yapay zekâ merkezi. Tasarımın merkezinde, varsayılan olarak reddeden bir politika motoru ve denetim kaydı içeren MCP geçidi var. Token'ları istemcilerden uzak tutan bağlantı kasası, aranabilir skill kataloğu, kapsamlı bellek ve bilgi katmanı, deterministik iş akışları ve arka plan işleri de tasarıma dâhildir. Postgres ve pg-boss üzerinde bir TypeScript monorepo olarak planlandı. Mimari kararlar numaralı karar kayıtlarında tutulur.",
       "tags": ["TypeScript", "MCP", "OAuth 2.1", "Postgres", "Architecture"],
       "imageUrl": "/images/projects/pontri.svg",
+      "projectUrl": "https://pontri.senrecep.com/",
       "layer": "ai"
     },
     {

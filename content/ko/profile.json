@@ -387,6 +387,7 @@
       "description": "Claude, ChatGPT, Claude Code, Codex 같은 클라이언트에 OAuth 2.1로 보호되는 원격 MCP 엔드포인트 하나를 제공하는 비공개 자체 호스팅 멀티 테넌트 AI 허브입니다. 설계에는 기본 거부 정책 엔진과 감사 로그를 갖춘 MCP 게이트웨이, 토큰을 클라이언트로부터 격리하는 연결 볼트, 검색 가능한 스킬 카탈로그, 범위가 지정된 메모리와 지식, 결정론적 워크플로, 백그라운드 작업이 포함됩니다. Postgres와 pg-boss 기반의 TypeScript 모노레포로 계획되어 있으며, 아키텍처는 번호가 매겨진 결정 기록으로 남깁니다.",
       "tags": ["TypeScript", "MCP", "OAuth 2.1", "Postgres", "Architecture"],
       "imageUrl": "/images/projects/pontri.svg",
+      "projectUrl": "https://pontri.senrecep.com/",
       "layer": "ai"
     },
     {

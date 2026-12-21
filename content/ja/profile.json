@@ -387,6 +387,7 @@
       "description": "Claude、ChatGPT、Claude Code、Codexなどのクライアントに、OAuth 2.1で保護された単一のリモートMCPエンドポイントを公開する、プライベートでセルフホスト型のマルチテナントAIハブ。設計には、デフォルト拒否のポリシーエンジンと監査ログを備えたMCPゲートウェイ、トークンをクライアントから切り離す接続ボールト、検索可能なスキルカタログ、スコープ付きのメモリとナレッジ、決定論的なワークフロー、バックグラウンドジョブが含まれます。Postgresとpg-bossを使うTypeScriptのモノレポとして計画しており、アーキテクチャは番号付きの意思決定記録に残しています。",
       "tags": ["TypeScript", "MCP", "OAuth 2.1", "Postgres", "Architecture"],
       "imageUrl": "/images/projects/pontri.svg",
+      "projectUrl": "https://pontri.senrecep.com/",
       "layer": "ai"
     },
     {

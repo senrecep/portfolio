@@ -387,6 +387,7 @@
       "description": "Un hub de IA privado, autoalojado y multiinquilino que expone un único endpoint MCP remoto protegido con OAuth 2.1 para clientes como Claude, ChatGPT, Claude Code y Codex. El diseño incluye una pasarela MCP con motor de políticas de denegación por defecto y registro de auditoría, una bóveda de conexiones que mantiene los tokens lejos de los clientes, un catálogo de skills con búsqueda, memoria y conocimiento con ámbitos, flujos de trabajo deterministas y tareas en segundo plano. Planeado como monorepo de TypeScript sobre Postgres con pg-boss, con la arquitectura recogida en registros de decisión numerados.",
       "tags": ["TypeScript", "MCP", "OAuth 2.1", "Postgres", "Architecture"],
       "imageUrl": "/images/projects/pontri.svg",
+      "projectUrl": "https://pontri.senrecep.com/",
       "layer": "ai"
     },
     {
