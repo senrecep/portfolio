@@ -37,7 +37,7 @@
 - Mobile-first design - *most visitors are mobile*
 
 ## Boundaries
-- ✅ **Always**: Run `npm run check:fix`, follow existing patterns
+- ✅ **Always**: Follow existing patterns
 - ⚠️ **Ask first**: New dependencies, i18n config, routing changes
 - 🚫 **Never**: Commit secrets, edit `node_modules/`, remove translations
 
@@ -51,7 +51,11 @@
 | Type | Command | Notes |
 |------|---------|-------|
 | Build | `npm run build` | Must pass |
-| Lint | `npm run check:fix` | Biome |
+| Lint | `npm run check` | Biome, read-only |
+
+- No test suite. Per changed file: `npx biome check <file>`; once at the end: `npm run check && npm run build`.
+- Check more deeply: `lib/i18n/` and `content/{lang}/` changes (they reach all 13 locales).
+- For UI changes, look at the page via `npm run dev` + `agent-browser`, at mobile width first.
 
 ## Git Workflow
 - **Branch**: `[type]/[description]` (e.g., `feat/contact-form`)
