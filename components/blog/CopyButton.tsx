@@ -2,6 +2,7 @@
 
 import { Check, Copy, Link as LinkIcon } from "lucide-react";
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 interface CopyButtonProps {
@@ -29,6 +30,7 @@ export function CopyButton({
       history.replaceState(null, "", `#${anchorId}`);
     }
     navigator.clipboard?.writeText(text).catch(() => {});
+    trackEvent("content_copy", { method: anchorId ? "link" : "code" });
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

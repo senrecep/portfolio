@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { translations } from "@/lib/i18n/translations";
 
 interface BlogCopyLLMProps {
@@ -39,6 +40,7 @@ export function BlogCopyLLM({
     const payload = `${header}\n\n---\n\n${content}`;
 
     navigator.clipboard?.writeText(payload).catch(() => {});
+    trackEvent("content_copy", { method: "llm" });
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

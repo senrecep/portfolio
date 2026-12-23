@@ -6,6 +6,7 @@ declare global {
       config?: Record<string, unknown>,
     ) => void;
     dataLayer?: Array<Record<string, unknown>>;
+    clarity?: (command: string, ...args: unknown[]) => void;
   }
 }
 
@@ -24,6 +25,8 @@ export const trackEvent = (
         ...eventParams,
       });
     }
+
+    window.clarity?.("event", eventName);
   }
 };
 
