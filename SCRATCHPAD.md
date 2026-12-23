@@ -75,3 +75,12 @@
 - Mailu runbook gist f23017f8 (secret): setup.sh değerleri sorar, AGENTS.md, IP yok.
 - middleware matcher icons/ hariç tutuyor (lottie 404 fix).
 - Commit edilmedi.
+
+## 2026-12-23 · Analytics: Clarity + GA4 fixed (d032b67, c9ee41d)
+- Clarity showed 0 sessions because the CSP in `middleware.ts` only allowed `www.clarity.ms`; the tag loads from `scripts.clarity.ms` and posts to `<x>.clarity.ms/collect`. Now `https://*.clarity.ms`.
+- GA4 had not loaded since `a10da7a` (2026-02-15); the GTM container had no GA4 tag. GA4 now loads from `CookieBanner` after consent. Do not add a GA4 tag in GTM too, it would double count.
+- Everything loads only after Accept. Clarity `consentv2` = analytics granted, ads denied, to match the banner and privacy text.
+- `trackEvent` (`lib/analytics.ts`) sends to GA4 and Clarity. Events: `contact_click` (email/whatsapp), `content_copy` (llm/link/code), `external_link_click`, `cv_download`.
+- GA panel (property `senrecep.com` 476713141) set on 2026-12-23: event data retention 14 months, key events `cv_download` + `contact_click`, event-scoped dimension "Event label" (`event_label`), Search Console link to the `senrecep.com` domain property. Clarity-GA integration was already connected.
+- The duplicate Clarity tag was removed from GTM (version 4, live). The container is now empty; the site loads Clarity itself. Version 3 has the old tag if it is ever needed.
+- Search Console reports already show in the GA menu.
