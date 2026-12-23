@@ -26,7 +26,7 @@ export function BlogCopyLLM({
     translations[lang]?.sections.blog ?? translations.en.sections.blog;
 
   const handleCopy = () => {
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://senrecep.dev";
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://senrecep.com";
     const url = `${siteUrl}/${lang}/blog/${slug}`;
     const header = [
       `Title: ${title}`,

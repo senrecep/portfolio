@@ -1,4 +1,4 @@
-# Portfolio - senrecep.dev
+# Portfolio - senrecep.com
 
 ## Commands
 | Command | Description |
