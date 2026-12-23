@@ -86,6 +86,7 @@ export default async function Layout({ children, params }: LayoutProps) {
       <ContactMenuWrapper lang={lang} />
       <CookieBanner
         gtmId={process.env.NEXT_PUBLIC_GTM_ID}
+        gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}
         clarityId={process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID}
         lang={lang}
         labels={{ ...t.ui.cookie, privacyPolicy: t.ui.privacyPolicy }}
