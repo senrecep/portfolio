@@ -137,7 +137,7 @@ The headline result from these benchmarks is how dramatically struct-based types
 
 ## Reference Types
 
-The story for reference types is simpler and less exciting from a performance standpoint. Every class-based variant hovered in the 3.4–4.2 ns range regardless of parameter count, and every call allocated 32–48 bytes on the heap. That allocation cost is what matters in tight loops. It's not the 4 ns per call, it's the GC pressure that accumulates.
+The story for reference types is simpler and less exciting from a performance standpoint. Every class-based variant hovered in the 3.4–4.2 ns range regardless of parameter count, and every call allocated 32–48 bytes on the heap. That allocation cost is what matters in tight loops: not the 4 ns per call, but the GC pressure that accumulates.
 
 **`class` and `sealed class`** are essentially the same story. `sealed class` is 1–3% faster, which tracks with the fact that sealing a class allows the JIT to devirtualize certain call patterns. In practice, you'd never choose `sealed` purely for this gain, but it's good to know the ceiling.
 

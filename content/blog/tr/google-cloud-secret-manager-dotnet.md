@@ -59,7 +59,7 @@ builder.Configuration.AddGcpSecretManager();
 }
 ```
 
-Bu en hızlı yoldur. Proje ID'sini `appsettings.json` dosyasında tanımlarsınız, `AddGcpSecretManager()` çağrısını yaparsınız ve o projedeki her secret `IConfiguration` üzerinden erişilebilir hâle gelir. Tek bir uygulamanız ve tek bir GCP projeniz varsa ve secret'larınızı herhangi bir tören olmadan merkezileştirmek istiyorsanız gayet iyi çalışır.
+Bu en hızlı yoldur. Proje ID'sini `appsettings.json` dosyasında tanımlarsınız, `AddGcpSecretManager()` çağrısını yaparsınız ve o projedeki her secret `IConfiguration` üzerinden erişilebilir hâle gelir. Tek bir uygulamanız ve tek bir GCP projeniz varsa ve secret'larınızı fazladan uğraşmadan merkezileştirmek istiyorsanız gayet iyi çalışır.
 
 ### Microservice Mimarisi
 
@@ -168,11 +168,11 @@ Dikkat edilmesi gereken bir nokta: `RawSecretIds` ve `RawSecretPrefixes` içinde
 
 ## Performans İpuçları
 
-Başlangıç sürelerini düşük tutmak için çevirebileceğiniz birkaç düğme var. Çok sayıda secret'ınız olduğunda `BatchSize` değerini artırın (20'yi deneyin), büyük projeler için `PageSize` değerini artırın (500'ü deneyin). Gereksiz bölgeler arası çağrıları önlemek için her zaman `Region` belirtin. Yalnızca ihtiyacınız olanı yüklediğinizden emin olmak için `PrefixFilters` seçeneğini agresif kullanın. Ve bilinen belirli secret'lar için `SecretIds`, listeleme adımını tamamen atlayıp doğrudan getirmenizi sağlar.
+Başlangıç sürelerini düşük tutmak için ayarlayabileceğiniz birkaç seçenek var. Çok sayıda secret'ınız olduğunda `BatchSize` değerini artırın (20'yi deneyin), büyük projeler için `PageSize` değerini artırın (500'ü deneyin). Gereksiz bölgeler arası çağrıları önlemek için her zaman `Region` belirtin. Yalnızca ihtiyacınız olanı yüklediğinizden emin olmak için `PrefixFilters` seçeneğini agresif kullanın. Ve bilinen belirli secret'lar için `SecretIds`, listeleme adımını tamamen atlayıp doğrudan getirmenizi sağlar.
 
 ## Güvenlik İpuçları
 
-Güvenlik tarafında, minimum izinlere sahip service account'lar kullanın, genellikle `secretmanager.secretAccessor` yeterlidir. Ortam başına ayrı service account'lar oluşturun ki ele geçirilmiş bir dev kimlik bilgisi production secret'larını okuyamasın. Secret isimlerinizi ortam tabanlı prefix'lerle (`prod_`, `staging_`, `dev_`) ve servis tabanlı prefix'lerle (`auth_`, `payment_`, `email_`) düzenleyin. Böylece secret sayınız arttıkça işleri yönetilebilir tutarsınız.
+Güvenlik tarafında, minimum izinlere sahip service account'lar kullanın. Genellikle `secretmanager.secretAccessor` yeterlidir. Ortam başına ayrı service account'lar oluşturun ki ele geçirilmiş bir dev kimlik bilgisi production secret'larını okuyamasın. Secret isimlerinizi ortam tabanlı prefix'lerle (`prod_`, `staging_`, `dev_`) ve servis tabanlı prefix'lerle (`auth_`, `payment_`, `email_`) düzenleyin. Böylece secret sayınız arttıkça işleri yönetilebilir tutarsınız.
 
 ## Sonuç
 

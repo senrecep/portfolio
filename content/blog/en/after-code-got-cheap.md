@@ -94,7 +94,7 @@ Four things I'd do the same way again:
 | Lesson | What I do now | Why |
 |---|---|---|
 | Set limits, or the kernel picks the victim | Memory cap on every heavy container. The browser's swap cap equals its memory cap | A browser automation container and a notes app once filled the RAM |
-| Share MCP servers over HTTP | Every Claude window connects to shared HTTP services | About 10 windows had started about 80 processes and about 3 GB. Now it's half |
+| Share MCP servers over HTTP | Every Claude window connects to shared HTTP services | About 10 windows had started about 80 processes using about 3 GB. Now it's half |
 | Don't wake the agent every time | Scripts collect first, a watch mode wakes the model, light jobs use a cheap model | A model call is the most expensive step |
 | Notifications and backups first | Set up before any service. Every phase ends with a verification command | Each later service is monitored and backed up from its first night |
 
@@ -135,7 +135,7 @@ The shortest summary I have: AI produces, rules check, a human decides. The firs
 
 ## The Control Layer
 
-Everything above is machinery. What keeps me accountable inside it is a set of habits and decisions I call the control layer. A default setup doesn't build it for you, so you put it into your day on purpose.
+Everything above is machinery. What keeps me accountable inside it is the control layer: a set of habits and decisions. A default setup doesn't build it for you, so you put it into your day on purpose.
 
 It's also my answer to the gap from the start: if verification can be handed off, the decisions around it have to stay with someone.
 

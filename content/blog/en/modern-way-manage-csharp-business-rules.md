@@ -32,7 +32,7 @@ On the technical side, validation code gets scattered and duplicated. Test cover
 
 On the business process side, there's no single place to look at all the rules governing a particular entity. When regulations change, you're grepping through the codebase hoping you found every spot that needs updating. Rule dependencies become implicit and fragile. New team members have no documentation to fall back on because the rules are encoded in imperative code that only makes sense with full context.
 
-The Rule Engine Pattern addresses all of these by giving each rule a dedicated, testable unit with a consistent interface. Rules become centralized, modular, and independently verifiable. The Result Pattern replaces exception-based error handling with explicit, type-safe return values, with no performance penalty, no invisible failure modes, and no inconsistent messages.
+The Rule Engine Pattern addresses all of these by giving each rule a dedicated, testable unit with a consistent interface. Rules become centralized, modular, and independently verifiable. The Result Pattern replaces exception-based error handling with explicit, type-safe return values: no performance penalty, no invisible failure modes, no inconsistent messages.
 
 ## Core components of the Rule Engine Pattern
 
@@ -57,7 +57,7 @@ I strongly recommend `readonly record struct` for most cases. Because it's a val
 
 The Rule Engine provides specialized interfaces for different validation scenarios, and choosing the right one matters.
 
-**Simple rules** perform a single validation. They're the building blocks: one rule, one check, one result:
+**Simple rules** perform a single validation. They're the building blocks. One rule, one check, one result:
 
 ```csharp
 IRule<TContext>
@@ -246,7 +246,7 @@ This approach centralizes error codes and messages, prevents duplication, keeps 
 
 The Rule Engine also supports a functional API for cases where you don't want to define separate rule classes. This is particularly useful for ad-hoc validations or when rules are simple enough that a full class would be overkill.
 
-**AND rules**: all must pass:
+**AND rules** require all to pass:
 
 ```csharp
 Result result = RuleEngine.And(
@@ -266,7 +266,7 @@ Result result = RuleEngine.And(
 
 ```
 
-**OR rules**: at least one must pass:
+**OR rules** require at least one to pass:
 
 ```csharp
 Result result = RuleEngine.Or(
@@ -284,7 +284,7 @@ Result result = RuleEngine.Or(
 
 ```
 
-**Linear rules**: sequential validation that stops at the first failure:
+**Linear rules** run in sequence and stop at the first failure:
 
 ```csharp
 Result result = RuleEngine.Linear(
@@ -322,7 +322,7 @@ Result result2 = RuleEngine.Linear(
 
 ```
 
-**Conditional rules**: branching based on evaluation:
+**Conditional rules** branch based on evaluation:
 
 ```csharp
 Result result = RuleEngine.If(

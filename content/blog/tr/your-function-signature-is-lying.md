@@ -13,7 +13,7 @@ faq:
   - q: "TypeScript'te try/catch yerine neden Result tipi kullanmalıyım?"
     a: "try/catch ile hatalar fonksiyon imzasında görünmez, catch bloğundaki tip unknown'dır ve async rejection'lar tip sistemine yansımaz. Result<T> tipi hataları dönüş değeri olarak modelleyerek tip güvenliği sağlar, birden fazla hatayı aynı anda toplayabilir ve exception fırlatmaya göre yaklaşık 300 kat daha hızlıdır."
   - q: "Railway Oriented Programming nedir ve TypeScript'te nasıl uygulanır?"
-    a: "Railway Oriented Programming, kodunuzu başarı ve hata rayları olan bir demiryolu hattı olarak modeller. Her fonksiyon bir makas gibi çalışır, başarılıysa sonraki adıma iletir, hata oluşursa hata rayına geçirir. tsentials kütüphanesi bu paradigmayı Result<T>, chain ve fromAsync API'leri ile TypeScript'e taşır."
+    a: "Railway Oriented Programming, kodunuzu başarı ve hata rayları olan bir demir yolu hattı olarak modeller. Her fonksiyon bir makas gibi çalışır: başarılıysa sonraki adıma iletir, hata oluşursa hata rayına geçirir. tsentials kütüphanesi bu paradigmayı Result<T>, chain ve fromAsync API'leri ile TypeScript'e taşır."
   - q: "tsentials ile neverthrow ve Effect-TS arasındaki fark nedir?"
     a: "neverthrow basit bir Result<T, E> tipi sunar ama çoklu hata toplama yoktur. Effect-TS kapsamlı bir efekt sistemidir ama öğrenme eğrisi yüksektir. tsentials ikisinin arasında pragmatik bir denge kurar: çoklu hata toplama, yapılandırılmış hatalar, kural motoru, DDD desteği ve üç farklı API stili sunar, kategori teorisi bilgisi gerektirmeden."
   - q: "tsentials'in RuleEngine'i ne işe yarar?"
@@ -131,7 +131,7 @@ Hayır. Scott Wlaschin'in kendisi de "Against Railway-Oriented Programming" baş
 - Tamamen geri dönülmez bir durumda (panic), exception fırlatmak doğrudur
 - I/O'nun her olası hatasını Result ile modellemek aşırıya kaçabilir
 
-ROP, **domain hataları** ve **iş mantığı validasyonu** için idealdir. Ağ bağlantısının kopması gibi altyapı hatalarına değil, "kullanıcı 18 yaşından küçük" gibi beklenen ve ele alınması gereken hatalara. tsentials bu ayrımı benimseyerek, domain katmanında tip güvenli hata yönetimi sunar, altyapı katmanına sirayet etmeye çalışmaz.
+ROP, **domain hataları** ve **iş mantığı validasyonu** için idealdir. Yani ağ bağlantısının kopması gibi altyapı hataları için değil, "kullanıcı 18 yaşından küçük" gibi beklenen ve ele alınması gereken hatalar için uygundur. tsentials bu ayrımı benimseyerek, domain katmanında tip güvenli hata yönetimi sunar, altyapı katmanına sirayet etmeye çalışmaz.
 
 ## tsentials: Pragmatik fonksiyonel programlama
 
@@ -382,7 +382,7 @@ fp-ts'in kategori teorisi jargonunu almadan, aynı gücü sunar. Yapısal eşitl
 
 tsentials'in her modülünde tutarlı olan birkaç tasarım prensibi var:
 
-**Immutable by default.** Sadece derleme zamanında değil, `Object.freeze` ile çalışma zamanında da. `Result.success(value)` döndürdüğü nesne doğrudan dondurulmuştur. Mutasyon mümkün değildir.
+**Immutable by default.** Sadece derleme zamanında değil, `Object.freeze` ile çalışma zamanında da. `Result.success(value)` çağrısının döndürdüğü nesne doğrudan dondurulmuştur. Mutasyon mümkün değildir.
 
 **Namespace merging.** `Result` hem bir tip hem bir değerdir:
 
@@ -404,11 +404,11 @@ Tek import, çift kullanım. TypeScript'in sunduğu bu özellik, API'yi temiz tu
 
 Piyasada alternatifler var. Her birinin yeri var:
 
-**neverthrow** tercih edin eğer: Tek ihtiyacınız basit bir `Result<T, E>` tipiyse, applicative validation gerekmiyorsa ve minimum API yüzey alanı istiyorsanız. Hafif, anlaşılır, hızlı başlangıç. Ancak son dönemde bakımsızlık sinyalleri var: PR'lar aylardır incelenmiyor.
+Şu durumda **neverthrow** tercih edin: Tek ihtiyacınız basit bir `Result<T, E>` tipiyse, applicative validation gerekmiyorsa ve minimum API yüzey alanı istiyorsanız. Hafif, anlaşılır, hızlı başlangıç. Ancak son dönemde bakımsızlık sinyalleri var: PR'lar aylardır incelenmiyor.
 
-**Effect-TS** tercih edin eğer: Fiber tabanlı eş zamanlılık, yerleşik dependency injection, retry/circuit breaker gibi dayanıklılık desenleri gerekiyorsa. Tam teşekküllü bir efekt sistemi. Öğrenme eğrisi yüksek, bundle boyutu büyük, ama karmaşık sistemlerde karşılığını verir.
+Şu durumda **Effect-TS** tercih edin: Fiber tabanlı eş zamanlılık, yerleşik dependency injection, retry/circuit breaker gibi dayanıklılık desenleri gerekiyorsa. Tam teşekküllü bir efekt sistemi. Öğrenme eğrisi yüksek, bundle boyutu büyük, ama karmaşık sistemlerde karşılığını verir.
 
-**tsentials** tercih edin eğer: Çoklu hata toplama, yapılandırılmış hatalar, iş kuralı kompozisyonu, DDD desteği ve pragmatik fonksiyonel programlama istiyorsanız. Kategori teorisi bilmenize gerek yok. Üç API stili ile ekibinizdeki herkes kendi tarzında kullanabilir. Bundle minimal, öğrenme eğrisi düşük, ama derinlik mevcut.
+Şu durumda **tsentials** tercih edin: Çoklu hata toplama, yapılandırılmış hatalar, iş kuralı kompozisyonu, DDD desteği ve pragmatik fonksiyonel programlama istiyorsanız. Kategori teorisi bilmenize gerek yok. Üç API stili ile ekibinizdeki herkes kendi tarzında kullanabilir. Bundle minimal, öğrenme eğrisi düşük, ama derinlik mevcut.
 
 |  | neverthrow | Effect-TS | tsentials |
 | --- | --- | --- | --- |

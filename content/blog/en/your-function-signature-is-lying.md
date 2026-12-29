@@ -261,7 +261,7 @@ const registrationRules = RuleEngine.and(isAdult, hasValidEmail, hasAcceptedTerm
 
 `RuleEngine.and` runs all rules and **collects all errors**. If the user is 16 years old and the email is wrong, they see both errors at once.
 
-`RuleEngine.linear` runs sequentially. It stops at the first error. It's ideal for dependent steps: first check the format, then look up in the database.
+`RuleEngine.linear` runs sequentially and stops at the first error. It's ideal for dependent steps: first check the format, then look up in the database.
 
 `RuleEngine.or` requires at least one to pass. `RuleEngine.if` provides conditional branching.
 

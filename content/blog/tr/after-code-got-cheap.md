@@ -141,7 +141,7 @@ Elimdeki en kısa özet şu: AI üretir, kurallar kontrol eder, insan karar veri
 
 ## Kontrol Katmanı
 
-Yukarıdaki her şey makine. Beni bunun içinde sorumlu tutan şey, kontrol katmanı dediğim bir dizi alışkanlık ve karar.
+Yukarıdaki her şey makine. Beni bunun içinde sorumlu tutan şey kontrol katmanı, yani bir dizi alışkanlık ve karar.
 
 Varsayılan bir kurulum bunu sizin için kurmuyor, gününüzün içine bilerek yerleştiriyorsunuz. Girişteki boşluğa cevabım da bu: doğrulama devredilebiliyorsa, etrafındaki kararların birinde kalması gerekiyor.
 

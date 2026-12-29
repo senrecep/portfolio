@@ -69,7 +69,7 @@ Sonraki bölümlerin çoğu bunun üzerine kurulu.
 
 Model hızlandıkça döngünün yavaş kısmı siz oluyorsunuz. Bir bug görüyorsunuz, terminale geçiyorsunuz, anlatıyorsunuz, ekran görüntüsü alıp yapıştırıyorsunuz, geri dönüyorsunuz. Her geçiş biraz odak götürüyor ve sonunda ne diyecektiniz, yarısını unutmuş oluyorsunuz.
 
-Bu yüzden aklıma geleni o anda modele iletebileceğim bir düzen kurdum. Konuşmayı metne çeviren araç bir kısayol tuşunda duruyor, çünkü konuşmak yazmaktan hızlı ve prompt'un dil bilgisi düzgün olmak zorunda değil. Bir pano yöneticisi son kopyaladığım her şeyi tutuyor. Görsel bug'ların ekran görüntüsü doğrudan konuşmaya gidiyor. Sonuçta yanınızda biriyle çalışıyormuş gibi oluyor: "bak, şurası bozuk, onu da düzelt, ha bir de şu var."
+Bu yüzden aklıma geleni o anda modele iletebileceğim bir düzen kurdum. Konuşmayı metne çeviren araç bir kısayol tuşuna bağlı, çünkü konuşmak yazmaktan hızlı ve prompt'un dil bilgisi düzgün olmak zorunda değil. Bir pano yöneticisi son kopyaladığım her şeyi tutuyor. Görsel bug'ların ekran görüntüsü doğrudan konuşmaya gidiyor. Sonuçta yanınızda biriyle çalışıyormuş gibi oluyor: "bak, şurası bozuk, onu da düzelt, ha bir de şu var."
 
 ## Bölüm 2: CLAUDE.md: Her Oturumun İlk Okuduğu Dosya
 
@@ -102,7 +102,7 @@ CLAUDE.md'yi üç parçaya ayırıyorum.
 
 **WHY**: Bu kararları neden aldık? Çoğu kişinin atladığı, ama sınır durumlarında en çok işe yarayan kısım bu. "PaymentClient wrapper'ını kullan" yerine "PaymentClient wrapper'ını kullan, çünkü idempotency key ekliyor ve çıplak bir HTTP retry müşteriden iki kez para çekebilir" yazın. Claude o zaman kuralın, kimsenin bahsetmediği yeni iade endpoint'ini de kapsadığını anlar.
 
-**HOW**: Nasıl çalışıyoruz? Komutlar, test pattern'leri, adlandırma kuralları. Burada örnek gösterin; iyi bir kod parçası bir convention'ı üç paragraf açıklamadan daha iyi anlatır.
+**HOW**: Nasıl çalışıyoruz? Komutlar, test pattern'leri, adlandırma kuralları. Burada örnek gösterin. İyi bir kod parçası bir convention'ı üç paragraf açıklamadan daha iyi anlatır.
 
 ### "Yapma" Bölümü ve Kuralların Asıl Yeri
 
@@ -112,11 +112,11 @@ Claude'un bilinen eğilimleri var ve bunları yazmanın alışılmış yeri CLAU
 - Çok fazla dosya oluşturma eğilimi (tek dosyada çözülebilecek şeyleri böler)
 - İmkânsız senaryolar için hata yönetimi ekleme eğilimi
 - Docstring ve yorum ekleme eğilimi (istenmediğinde bile)
-- Stub dosya oluşturma eğilimi (dosya var ama `return null`, `return {}`, `TODO`, `console.log` yer tutucularıyla dolu; dosyanın var olması gerçek implementasyon anlamına gelmez)
+- Stub dosya oluşturma eğilimi (dosya var ama `return null`, `return {}`, `TODO`, `console.log` yer tutucularıyla dolu, yani dosyanın var olması gerçek implementasyon anlamına gelmez)
 
-Bunları yazın, ama listeyi kısa tutun ve her maddenin gerçekte nereye ait olduğunu düşünün. Güncel modeller talimatlara sıkı, neredeyse harfiyen uyuyor; yazdığınız her "asla" ve "her zaman" aklınızda olmayan yerler dâhil her yerde uygulanıyor. Modele bir sayfa yasak verin, çekingen bir modelle karşılaşırsınız. Lafı dolandırır, ufak şeyler için izin ister ve tam fikir beklediğiniz işte riske girmez. Tasarımda, isimlendirmede, metin yazarken ya da yeni bir yaklaşım denerken uzun bir kural listesi çıktıyı çoğunlukla sadece sıkıcılaştırır.
+Bunları yazın, ama listeyi kısa tutun ve her maddenin gerçekte nereye ait olduğunu düşünün. Güncel modeller talimatlara sıkı, neredeyse harfiyen uyuyor. Yazdığınız her "asla" ve "her zaman" aklınızda olmayan yerler dâhil her yerde uygulanıyor. Modele bir sayfa yasak verin, çekingen bir modelle karşılaşırsınız. Lafı dolandırır, ufak şeyler için izin ister ve tam fikir beklediğiniz işte riske girmez. Tasarımda, isimlendirmede, metin yazarken ya da yeni bir yaklaşım denerken uzun bir kural listesi çıktıyı çoğunlukla sadece sıkıcılaştırır.
 
-O yüzden listeyi ayıklayın. Bir kural mekanik olarak kontrol edilebiliyorsa (stub dosyalar, unutulmuş `console.log`'lar, yasaklı bir import), onu prompt'tan çıkarıp bir hook'a ya da linter'a koyun (Bölüm 6); orada her seferinde çalışır ve context harcamaz. Zevk meselesiyse hedefi bir kez söyleyin, modele alan bırakın. Prompt'ta kural tutmanın anlamlı olduğu yer, hatanın pahalıya patladığı birkaç alan: migration'lar, para, güvenlik. Orada bile CLAUDE.md'deki satır sadece hatırlatma; asıl işi hook yapıyor.
+O yüzden listeyi ayıklayın. Bir kural mekanik olarak kontrol edilebiliyorsa (stub dosyalar, unutulmuş `console.log`'lar, yasaklı bir import), onu prompt'tan çıkarıp bir hook'a ya da linter'a koyun (Bölüm 6). Orada her seferinde çalışır ve context harcamaz. Zevk meselesiyse hedefi bir kez söyleyin, modele alan bırakın. Prompt'ta kural tutmanın anlamlı olduğu yer, hatanın pahalıya patladığı birkaç alan: migration'lar, para, güvenlik. Orada bile CLAUDE.md'deki satır sadece hatırlatma, asıl işi hook yapıyor.
 
 ### 3 Katmanlı Sınır Belirleme
 
@@ -126,11 +126,11 @@ Claude'a neyi kendi başına yapabileceğini, ne zaman sorması gerektiğini ve 
 - **Önce sor**: Veritabanı migration'ları, yeni dependency ekleme, büyük refactoring
 - **Asla yapma**: Secret'ları commit'leme, lock dosyalarını düzenleme, testleri silme
 
-Bu üç katmanla Claude nerede rahat hareket edebileceğini, nerede durup size danışması gerektiğini bilir. "Asla" listesi aynı zamanda iyi bir ilk hook aday listesi; içindekilerin neredeyse hepsi doğrudan engellenebilir (Bölüm 6).
+Bu üç katmanla Claude nerede rahat hareket edebileceğini, nerede durup size danışması gerektiğini bilir. "Asla" listesi aynı zamanda iyi bir ilk hook aday listesi, çünkü içindekilerin neredeyse hepsi doğrudan engellenebilir (Bölüm 6).
 
 ### Global CLAUDE.md
 
-`~/.claude/CLAUDE.md` bütün projeler için geçerli talimatları tutar. Benimkinde iletişim tercihlerim (özetler Türkçe, teknik terimler İngilizce), sık kullandığım CLI araçları ve birkaç genel çalışma ilkesi var; böylece bunları her projede tekrar yazmıyorum.
+`~/.claude/CLAUDE.md` bütün projeler için geçerli talimatları tutar. Benimkinde iletişim tercihlerim (özetler Türkçe, teknik terimler İngilizce), sık kullandığım CLI araçları ve birkaç genel çalışma ilkesi var. Böylece bunları her projede tekrar yazmıyorum.
 
 ### Yola Özel Kurallar: Doğru Kural, Doğru Dosya
 
@@ -154,11 +154,11 @@ Bu kurallar context'ten de tasarruf sağlar, çünkü yalnızca Claude eşleşen
 
 ### Nedir ve Neden Önemlidir
 
-Context window, Claude'un çalışma belleği. Her mesaj, okuduğu her dosya, her komut çıktısı aynı ortak bütçeye yazılır. Claude Code'daki güncel Claude modellerinde bu bütçe varsayılan olarak bir milyon token. Epey geniş bir alan. Ama pencere büyüdü diye modelin bozulma biçimi değişmiyor; bozulmanın yayılacağı alan büyüyor, o kadar.
+Context window, Claude'un çalışma belleği. Her mesaj, okuduğu her dosya, her komut çıktısı aynı ortak bütçeye yazılır. Claude Code'daki güncel Claude modellerinde bu bütçe varsayılan olarak bir milyon token. Epey geniş bir alan. Ama pencere büyüdü diye modelin bozulma biçimi değişmiyor, yalnızca bozulmaya daha çok yer açılıyor.
 
 Çoğu geliştirici, context %100'e gelene kadar her şeyin sorunsuz gideceğini varsayar.
 
-Oturum uzadıkça kalite gerçekten düşüyor, ama yeni modeller benim başladığım modellerden çok daha uzun dayanıyor. Belirtileri tanırsınız: Claude önceki talimatları unutur, yaptığı hataları tekrarlar, yanlış dosyaları düzenler. İlk kuralımı pencere 200k iken koymuştum: %40 civarında harekete geç, %60'ı asla bekleme. Bir milyon token'lık pencerede yüzde yanlış ölçü, çünkü %40 zaten 400k token'lık geçmiş demek ve güncel modeller çoğu zaman bunun epey ötesinde de stabil kalıyor. Modeli asıl bozan şey geçmişin ham büyüklüğü ve içinde ne kadar bayat ya da konu dışı içerik biriktiği. Artık ona bakıyorum. Biten alt görevler ve eski debug çıktıları context'in büyük kısmını kaplamaya başladıysa, çubuk ne gösterirse göstersin harekete geçiyorum.
+Pratikte oturum uzadıkça kalite düşüyor, ama yeni modeller benim başladığım modellerden çok daha uzun dayanıyor. Belirtileri tanırsınız: Claude önceki talimatları unutur, yaptığı hataları tekrarlar, yanlış dosyaları düzenler. İlk kuralımı pencere 200k iken koymuştum: %40 civarında harekete geç, %60'ı asla bekleme. Bir milyon token'lık pencerede yüzde yanlış ölçü, çünkü %40 zaten 400k token'lık geçmiş demek ve güncel modeller çoğu zaman bunun epey ötesinde de stabil kalıyor. Modeli asıl bozan şey geçmişin ham büyüklüğü ve içinde ne kadar bayat ya da konu dışı içerik biriktiği. Artık ona bakıyorum. Biten alt görevler ve eski debug çıktıları context'in büyük kısmını kaplamaya başladıysa, çubuk ne gösterirse göstersin harekete geçiyorum.
 
 Context doldukça bir de bozuluyor. Buna "context rot" deniyor.
 
@@ -176,7 +176,7 @@ Pencere ne kadar büyük olursa olsun geçerli bir alışkanlık var: bir konuş
 
 ### Oturumlar Arası Hafıza
 
-Claude stateless'tır, her konuşma sıfırdan başlar. Claude Code bunun bir kısmını artık kendisi karşılıyor. Auto memory ile Claude, düzeltmelerinizden ve tercihlerinizden çıkardığı notları repository'ye özel bir hafıza klasörüne yazıyor ve her oturumun başında bu klasörün dizini yükleniyor. Daha yapılandırılmış proje bilgisi için OMC (oh-my-claudecode) plugin'inin project-memory özelliğini de kullanıyorum. Bu, teknoloji yığınını, mimari kararları, convention'ları, notları ve direktifleri JSON olarak tutan projeye özel bir depo; her oturum onu otomatik okuyor.
+Claude stateless'tır, her konuşma sıfırdan başlar. Claude Code bunun bir kısmını artık kendisi karşılıyor. Auto memory ile Claude, düzeltmelerinizden ve tercihlerinizden çıkardığı notları repository'ye özel bir hafıza klasörüne yazıyor ve her oturumun başında bu klasörün dizini yükleniyor. Daha yapılandırılmış proje bilgisi için OMC (oh-my-claudecode) plugin'inin project-memory özelliğini de kullanıyorum. Bu, teknoloji yığınını, mimari kararları, convention'ları, notları ve direktifleri JSON olarak tutan projeye özel bir depo ve her oturum onu otomatik okuyor.
 
 Araçtan çok alışkanlık önemli: oturum biterken önemli olanı kaydedin, sonraki oturum başlarken okuyun.
 
@@ -191,7 +191,7 @@ Bu alışkanlığın kısa sürede karşılığını veren bir biçimi var. Bir 
 - Harcanan token sayısı
 - Mevcut maliyet ve saatlik maliyet oranı
 - Cache hit oranı
-- İzin modu; Shift+Tab ile modlar arasında dolaşılır
+- İzin modu (Shift+Tab ile modlar arasında dolaşılır)
 
 **Context doluluk çubuğu**: arada bir bakın, ama bir milyon token'lık pencerede yavaş yükselir ve tek başına pek bir şey söylemez. Yukarıdaki soruyla birlikte okuyun: içindekilerin ne kadarı hâlâ işe yarıyor?
 
@@ -276,7 +276,7 @@ Claude Code'da altı izin modu var ve `Shift+Tab` günlük kullanılanlar arası
 
 **Auto**: Her şeyi çalıştırır, ama her eylemi sizin yerinize ikinci bir model (bir sınıflandırıcı, classifier) inceler ve riskli olanları durdurur. Pro, Max ve Team planlarında artık yeni oturumların varsayılanı budur.
 
-**Bypass**: Hiçbir incelemeden geçirmeden her şeyi onaylar. Güvendiğiniz, iyi tanımlanmış işleri hızlandırır, ama yalnızca hook güvenlik ağınız (Bölüm 6) kuruluysa anlamlıdır; o zaman izleme işini deterministik korkuluklar üstlenir. Hook'lar yoksa Bypass, emniyeti çıkarılmış Manual moddan ibarettir.
+**Bypass**: Hiçbir incelemeden geçirmeden her şeyi onaylar. Güvendiğiniz, iyi tanımlanmış işleri hızlandırır, ama yalnızca hook güvenlik ağınız (Bölüm 6) kuruluysa anlamlıdır, çünkü o zaman izleme işini deterministik korkuluklar üstlenir. Hook'lar yoksa Bypass, emniyeti çıkarılmış Manual moddan ibarettir.
 
 Bu modları bir güven merdiveni gibi görüyorum. Kurulumunuz varsayılan olarak Auto'da açılsa bile yeni bir projeye Manual ile başlayın. Modelin kod tabanınızda nasıl çalıştığını izleyip nerede tökezlediğini gördükten sonra Accept Edits'e, sonra Auto'ya geçin. Auto iyi bir ara basamak: sınıflandırıcı her yerde tehlikeli olan eylemleri, hook'larınız da sizin projenizde tehlikeli olanları yakalar. Bypass'ı yalnızca bunu hak etmiş görev türlerine açın, riskli noktaları hook'lar korusun. İlk günden tam otonomi verenler genelde silinmiş dosyalar ve force-push'lanmış branch'lerle karşılaşıyor.
 
@@ -337,19 +337,19 @@ Bütün bir hook ekosistemini tek seferde kurmaya kalkmayın. Başlamak için ş
 
 **1. Tehlikeli Git Koruması (PreToolUse:Bash)**: `git push --force`, `git reset --hard`, `git checkout .` gibi yıkıcı git komutlarını engeller. Bu tek hook beni kaç kez kurtardı, saymayı bıraktım. Auto modun sınıflandırıcısı artık bunların çoğunu kendisi durduruyor, hook ise bunu garantiye alıyor.
 
-**2. Conventional Commits (PreToolUse:Bash)**: Commit mesajlarını `feat(scope): description` formatına uydurur. Bu hook olmadan Claude arada bir "fix stuff" gibi bir şey yazıp geçiyor.
+**2. Conventional Commits (PreToolUse:Bash)**: Commit mesajlarının `feat(scope): description` formatına uymasını zorunlu kılar. Bu hook olmadan Claude arada bir "fix stuff" gibi anlamsız bir mesaj yazıyor.
 
-**3. Convention Guard (PostToolUse:Edit|Write)**: Her dosya yazımında projenize özel kuralları kontrol eder. Bir TypeScript projesinde bu `any` tipleri, unutulmuş `console.log`'lar ya da `@ts-ignore` olabilir. İş bölümünü aklınızda tutun. Linter'ınız genel stil kurallarını zaten mekanik olarak yakalıyor; Biome'un ya da ESLint'in bedavaya uyguladığı şeyi Claude'a öğretmek için context harcamayın. Bu hook yalnızca sizin projenizin bildiği kurallar için.
+**3. Convention Guard (PostToolUse:Edit|Write)**: Her dosya yazımında projenize özel kuralları kontrol eder. Bir TypeScript projesinde bu `any` tipleri, unutulmuş `console.log`'lar ya da `@ts-ignore` olabilir. İş bölümünü aklınızda tutun. Linter'ınız genel stil kurallarını zaten mekanik olarak yakalıyor, o yüzden Biome'un ya da ESLint'in bedavaya uyguladığı şeyi Claude'a öğretmek için context harcamayın. Bu hook yalnızca sizin projenizin bildiği kurallar için.
 
 ### İleri Düzey: Architecture Guard
 
-Backend projemde tek bir hook tutabilseydim bunu tutardım. Her dosya değişikliğinde Clean Architecture katman ihlallerine bakıyor. Domain katmanında bir EF Core import'u ya da Application katmanında bir Infrastructure referansı yakalanıp engelleniyor.
+Backend projemde tek bir hook tutabilseydim bunu tutardım. Her dosya değişikliğinde Clean Architecture katman ihlallerine bakıyor. Domain katmanında bir EF Core import'u ya da Application katmanında bir Infrastructure referansı yakalanıp engelleniyor. Bunun gibi domain'e özel hook'lar projenin mimarisini AI'ın hatalarından korur.
 
 ## Bölüm 7: Custom Agent'lar: Bir Kez Tanımlanan Uzmanlar
 
 ### Agent Nedir?
 
-Agent, tek bir iş türü için ayarlanmış bir Claude instance'ı. `.claude/agents/` dizininde markdown dosyaları olarak dururlar; her birinin bir system prompt'u, izin verilen tool'ları ve bir modeli vardır.
+Agent, tek bir iş türü için ayarlanmış bir Claude instance'ı. `.claude/agents/` dizininde markdown dosyaları olarak dururlar. Her birinin bir system prompt'u, izin verilen tool'ları ve bir modeli vardır.
 
 ### Custom Agent'ları Neden Kullanmalısınız?
 
@@ -388,11 +388,11 @@ Görevin ortasında planla hiç ilgisi olmayan sorular çıkar. Bu kütüphane r
 Ben planı ve ana işi ana oturumda tutuyorum, plan dışı her şeyi başka bir yere gönderiyorum:
 
 - Hemen cevabına ihtiyacınız olan bir yan soru, size özet getiren bir subagent'a gider.
-- Mevcut oturumla ilgili hızlı bir soru `/btw`'ye gider; cevabı konuşma geçmişine eklemeden verir.
+- Mevcut oturumla ilgili hızlı bir soru `/btw`'ye gider, o da cevabı konuşma geçmişine eklemeden verir.
 - Daha sonra lazım olacak bir şey arka plandaki bir agent'a gider ve o çalışırken siz işinize devam edersiniz.
-- Riskli bir deney, kendi git worktree'sindeki bir agent'a gider; sonuç beğenilmezse komple çöpe atılır.
+- Riskli bir deney, kendi git worktree'sindeki bir agent'a gider, sonuç beğenilmezse komple çöpe atılır.
 
-Doğru gidip gitmediğinizi her an anlayabilirsiniz. Ana oturumun context'i büyük ölçüde onu açtığınız görevle ilgili olmalı. Yarısı bir sapmadan ibaretse, o sapmayı devretmeniz gerekirdi.
+Doğru gidip gitmediğinizi anlamanın kolay bir yolu var. Ana oturumun context'i büyük ölçüde onu açtığınız görevle ilgili olmalı. Yarısı bir sapmadan ibaretse, o sapmayı devretmeniz gerekirdi.
 
 Tek bir context'e sığmayacak kadar büyük işlerde, örneğin birkaç alana yayılan bir feature ya da uzun bir migration'da, bunu bir adım ileri götürüyorum. Ana oturum yalnızca koordine ediyor, hiçbir dosyayı düzenlemiyor. Kodu haritalamak için explorer subagent'lar gönderiyor, onların özetlerinden plan çıkarıyor, işi bağımsız alanlara göre yazar agent'lara bölüyor (Bölüm 14) ve sonucu kontrol etmeleri için ayrı doğrulayıcılar gönderiyor (Bölüm 11). Yazarlar değişen dosyalar ve test çıktısı gibi kanıtlar döndürüyor, çünkü yalnızca özet okuyan bir koordinatörü kandırmak kolay. Bu daha fazla token harcıyor, o yüzden yalnızca görev gerçekten tek oturuma sığmayacaksa kullanıyorum.
 
@@ -409,7 +409,7 @@ Agent Team'ler, birden fazla Claude Code instance'ını bir ekip olarak çalış
 
 - Kapsamlı PR incelemesi (güvenlik + kalite + performans + test kapsamı paralel olarak)
 - Büyük feature geliştirme (backend + frontend + test paralel olarak)
-- Karmaşık refactoring (yalnızca modüller gerçekten bağımsızsa; bkz. Bölüm 14)
+- Karmaşık refactoring (yalnızca modüller gerçekten bağımsızsa, bkz. Bölüm 14)
 
 ### Pratik Senaryo: Kapsamlı Kod İncelemesi
 
@@ -425,7 +425,7 @@ Teammate 4: Test coverage (missing tests, edge cases)
 
 4 agent paralel çalışıyor, her birinin kendi kontrol listesi ve kendi temiz context'i var. Sonuçları tek bir inceleme raporunda birleşiyor. Bulgu toplama kısmı bir öğleden sonra yerine birkaç dakika sürüyor.
 
-İşin bir de öbür yüzü var: dört agent dört rapor üretiyor ve birinin bunları uzlaştırması gerekiyor. Paralellik keşfi hızlandırırken inceleme çıktısını da katlıyor. Bir sentez adımı planlayın, daha iyisi bulgular size gelmeden bir agent'a birleştirip tekrarları ayıklatın. Verimliliğinizi neden bu uzlaştırmanın maliyetinin sınırladığını Bölüm 11 anlatıyor.
+İşin bir de öbür yüzü var: dört agent dört rapor üretiyor ve birinin bunları uzlaştırması gerekiyor. Paralellik keşfi hızlandırırken inceleme çıktısını da katlıyor. Bir sentez adımı planlayın, daha iyisi bulgular size gelmeden bir agent'a birleştirip tekrarları ayıklatın. Verimliliğinizi sınırlayan şeyin neden bu uzlaştırma maliyeti olduğunu Bölüm 11 anlatıyor.
 
 ## Bölüm 9: Model Routing: Doğru İş İçin Doğru Model
 
@@ -437,41 +437,41 @@ Teammate 4: Test coverage (missing tests, edge cases)
 
 **Opus**: Derin akıl yürütme. Karmaşık mimari kararlar, zor bug'lar, büyük refactoring, güvenlik denetimleri, code review. Sonnet'in kabaca iki katı fiyatında ve çalıştırmadan çalıştırmaya daha tutarlı.
 
-**Fable**: En pahalı katman, Opus'un iki buçuk katı; ama o fiyat en yüksek skorları getirmiyor. Anthropic'in kendi lansman tablosunda Opus 5.5, yayımlanan her benchmark'ta Fable 5.1'in önünde, bağımsız endeksler de ikisini birbirine yakın gösteriyor. Fable'ı bir yükseltme gibi görmüyorum. Opus'un yetersiz kaldığı uzun soluklu problemlerde ikinci görüş olarak elimde tutuyorum.
+**Fable**: En pahalı katman, Opus'un iki buçuk katı. Ama o fiyat en yüksek skorları getirmiyor. Anthropic'in kendi lansman tablosunda Opus 5.5, yayımlanan her benchmark'ta Fable 5.1'in önünde, bağımsız endeksler de ikisini birbirine yakın gösteriyor. Fable'ı bir yükseltme gibi görmüyorum. Opus'un yetersiz kaldığı uzun soluklu problemlerde ikinci görüş olarak elimde tutuyorum.
 
-İkinci ayar effort, yani modelin cevap vermeden önce ne kadar düşündüğü; low'dan max'e kadar gidiyor. Maliyeti neredeyse model seçimi kadar oynatıyor ve kaliteyi her zaman artırmıyor. Zor ve belirsiz bir problemde fazla effort işe yarar. Net, iyi tanımlanmış bir işte ise çoğunlukla aynı cevabın daha yavaş ve daha pahalı bir kopyasını alırsınız. İyi bir görev tanımı fazladan effort'tan daha çok iş görüyor: modele dosya yollarını, kabul kriterlerini ve çıktı formatını verin, low effort genelde max ile aynı sonucu çıkarır. Derlediğim uygulamalı bir karşılaştırmada Sonnet, bir grup günlük görevde low effort ile 1,60 dolara tam puan aldı; max effort ile aynı puan 10 dolara mal oldu.
+İkinci ayar effort, yani modelin cevap vermeden önce ne kadar düşündüğü. Low'dan max'e kadar gidiyor. Maliyeti neredeyse model seçimi kadar oynatıyor ve kaliteyi her zaman artırmıyor. Zor ve belirsiz bir problemde fazla effort işe yarar. Net, iyi tanımlanmış bir işte ise çoğunlukla aynı cevabın daha yavaş ve daha pahalı bir kopyasını alırsınız. İyi bir görev tanımı fazladan effort'tan daha çok iş görüyor: modele dosya yollarını, kabul kriterlerini ve çıktı formatını verin, low effort genelde max ile aynı sonucu çıkarır. Derlediğim uygulamalı bir karşılaştırmada Sonnet, bir grup günlük görevde low effort ile 1,60 dolara tam puan aldı, max effort ile aynı puan 10 dolara mal oldu.
 
 ### Strateji
 
-Bugün yönlendirmeyi şöyle yapıyorum. Oturumu Sonnet yürütüyor, Opus yanında advisor olarak duruyor, salt okunur aramaları Haiku yapıyor. Advisor bir Claude Code özelliği (`/advisor opus`); daha güçlü modele ne zaman danışacağına ana model karar veriyor. Ben ona karar noktalarında danışmasını söylüyorum: bir plana bağlanmadan önce, aynı hata geri geldiğinde ve işin bittiğini söylemeden önce. Yalnızca Anthropic API üzerinde çalışıyor, Bedrock ve Vertex'te bulamazsınız. Her danışma tüm transcript'i Opus fiyatından yeniden okuyor, yani bir maliyeti var. Karşılığında Opus seviyesindeki muhakemeyi gerektiği anlarda alıyorsunuz, yazma işini de Sonnet yapıyor; Bölüm 11'deki üretici/doğrulayıcı ayrımının oturuma gömülü hali bu. Oturum çoğunlukla muhakemeden ibaretse (mimari, zorlu bir kök neden) ana model olarak Opus'u çalıştırıyorum.
+Bugün yönlendirmeyi şöyle yapıyorum. Oturumu Sonnet yürütüyor, Opus yanında advisor olarak duruyor, salt okunur aramaları Haiku yapıyor. Advisor bir Claude Code özelliği (`/advisor opus`) ve daha güçlü modele ne zaman danışacağına ana model karar veriyor. Ben ona karar noktalarında danışmasını söylüyorum: bir plana bağlanmadan önce, aynı hata geri geldiğinde ve işin bittiğini söylemeden önce. Yalnızca Anthropic API üzerinde çalışıyor, Bedrock ve Vertex'te bulamazsınız. Her danışma tüm transcript'i Opus fiyatından yeniden okuyor, yani bir maliyeti var. Karşılığında Opus seviyesindeki muhakemeyi gerektiği anlarda alıyorsunuz, yazma işini de Sonnet yapıyor. Bölüm 11'deki üretici/doğrulayıcı ayrımının oturuma gömülü hali bu. Oturum çoğunlukla muhakemeden ibaretse (mimari, zorlu bir kök neden) ana model olarak Opus'u çalıştırıyorum.
 
 Subagent'lar işlerini görebilecek en ucuz katmanı alıyor. Mekanik taramalar (dosya tarama, rename, extraction) Haiku'ya, iyi tanımlanmış kod ve dokümantasyon Sonnet'e, belirsiz debugging ve review'lar Opus'a gidiyor. Bir varsayılanı da değiştiriyorum. Güncel sürümlerde yerleşik `Explore` agent'ı ana modelinizle çalışıyor, yani her kod tabanı araması ana model fiyatından faturalanıyor. Adı tam olarak `Explore` olan, Haiku ve salt okunur tool'larla tanımlanmış kullanıcı seviyesinde bir agent bu aramaları ucuz katmana taşıyor. Fiyatlar ve arkasındaki benchmark'larla birlikte kurulumun tamamı [claude-model-advisor skill'imde](https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c).
 
-Görevin uzunluğu da karmaşıklığı kadar önemli. Uzun otonom çalışmalarda bir modelin adım başına güvenilirliği ham zekâsından daha çok sayıyor; nedeninin hesabı Bölüm 13'te.
+Görevin uzunluğu da karmaşıklığı kadar önemli. Uzun otonom çalışmalarda bir modelin adım başına güvenilirliği ham zekâsından daha çok önem taşıyor. Nedeninin hesabı Bölüm 13'te.
 
-Bir de modelin ne kadar inisiyatif aldığı meselesi var. Derin akıl yürüten modeller girdilerini sorguluyor. Birine "test suite zaten çalıştı ve geçti, son kontrolü yap ve commit'le" deyin; önce iddianızı kontrol etmeye karar verebilir, zaten yaptığınız işi yeniden çalıştırır ve bazen saklamak istediğiniz sonuçların üzerine yazar. Açık uçlu bir problemde bu şüphecilik tam da parasını verdiğiniz şey. İyi tanımlanmış bir otomasyon adımında ise ayağınıza dolanıyor; orada istediğiniz model, kontrol listesini yazıldığı gibi uygulayan model.
+Bir de modelin ne kadar inisiyatif aldığı meselesi var. Derin akıl yürüten modeller girdilerini sorguluyor. Birine "test suite zaten çalıştı ve geçti, son kontrolü yap ve commit'le" deyin, önce iddianızı kontrol etmeye karar verebilir, zaten yaptığınız işi yeniden çalıştırır ve bazen saklamak istediğiniz sonuçların üzerine yazar. Açık uçlu bir problemde bu şüphecilik tam da parasını verdiğiniz şey. İyi tanımlanmış bir otomasyon adımında ise ayağınıza dolanıyor. Orada istediğiniz model, kontrol listesini yazıldığı gibi uygulayan model.
 
-Bunların hiçbirine sıkı sıkıya bağlanmazdım. Frontier modeller arasındaki farklar pazarlamanın ima ettiğinden küçük, her sürümde yer değiştiriyor ve bir iş türünde kazanan model başka birinde kaybediyor. Görev başına model seçmek mekanik bir dispatch işi, sizin yerinize harness'ın yapması gereken türden bir şey; oraya doğru da gidiyor: advisor ve agent'lara sabitlenen modeller bunun ilk halleri. O güne kadar basit bir kural yeterli. Kararsız kaldığınızda ucuz model çoğu zaman işi görür. Yalnız maliyeti istek başına değil biten iş başına ölçün, çünkü tekrar etmek zorunda kaldığınız ucuz bir çalıştırma sonunda daha pahalıya patlıyor.
+Bunların hiçbirine sıkı sıkıya bağlanmazdım. Frontier modeller arasındaki farklar pazarlamanın ima ettiğinden küçük, her sürümde yer değiştiriyor ve bir iş türünde kazanan model başka birinde kaybediyor. Görev başına model seçmek mekanik bir dispatch işi, sizin yerinize harness'ın yapması gereken türden bir şey ve oraya doğru da gidiyor: advisor ve agent'lara sabitlenen modeller bunun ilk halleri. O güne kadar basit bir kural yeterli. Kararsız kaldığınızda ucuz model çoğu zaman işi görür. Yalnız maliyeti istek başına değil biten iş başına ölçün, çünkü tekrar etmek zorunda kaldığınız ucuz bir çalıştırma sonunda daha pahalıya patlıyor.
 
 ### Tahmin Etmek Yerine Ölçün
 
-Her şeyi Opus'ta çalıştırmayı bıraktığımdan beri günlük harcamam kendi kaba tahminime göre yarı yarıya düştü. İzlenim kolay yanıltır, o yüzden gerçek sayılar görmek istedim. Claude Code log, metrik ve trace'leri OpenTelemetry üzerinden dışa aktarıyor; ben de bunları tek komutla yerel bir Aspire Dashboard'a gönderen [bir gist](https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2) yazdım. Gist'i Claude Code'a verip kurulumu ona yaptırabilirsiniz. Her istek için token sayılarını ve tahmini maliyeti, modele ve ana agent/subagent ayrımına göre görürsünüz. Her mesajın bir trace'i de oluyor: her API çağrısının ve tool'un ne kadar sürdüğü, Claude'un bir onay için sizi ne kadar beklediği. Bu son sayı, Bölüm 5'teki güven merdivenini kontrol etmek için iyi bir ölçü. Maliyet rakamları API liste fiyatlarıyla hesaplanıyor; abonelikte faturanızı değil kullanımınızı gösteriyor.
+Her şeyi Opus'ta çalıştırmayı bıraktığımdan beri günlük harcamam kendi kaba tahminime göre yarı yarıya düştü. İzlenim kolay yanıltır, o yüzden gerçek sayılar görmek istedim. Claude Code log, metrik ve trace'leri OpenTelemetry üzerinden dışa aktarıyor, ben de bunları tek komutla yerel bir Aspire Dashboard'a gönderen [bir gist](https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2) yazdım. Gist'i Claude Code'a verip kurulumu ona yaptırabilirsiniz. Her istek için token sayılarını ve tahmini maliyeti, modele ve ana agent/subagent ayrımına göre görürsünüz. Her mesajın bir trace'i de oluyor: her API çağrısının ve tool'un ne kadar sürdüğü, Claude'un bir onay için sizi ne kadar beklediği. Bu son sayı, Bölüm 5'teki güven merdivenini kontrol etmek için iyi bir ölçü. Maliyet rakamları API liste fiyatlarıyla hesaplanıyor, yani abonelikte faturanızı değil kullanımınızı gösteriyor.
 
 ## Bölüm 10: Çapraz Model Orkestrasyonu: Farklı AI'ları Birlikte Kullanmak
 
 ### Tek Bir Model Yetmez
 
-Farklı sağlayıcıların modellerini birlikte kullanmak beklediğimden çok daha fazla işe yaradı.
+Farklı sağlayıcıların modellerini birlikte kullanmak beklediğimden daha fazla işe yaradı.
 
-**Claude**: Ana üssüm. Günlük işi Sonnet yapar; muhakemeyi Opus getirir, advisor olarak ya da zor oturumlarda ana model olarak (Bölüm 9).
+**Claude**: Ana üssüm. Günlük işi Sonnet yapar, muhakemeyi Opus getirir: advisor olarak ya da zor oturumlarda ana model olarak (Bölüm 9).
 
 **OpenAI Codex/GPT**: Kod analizi, planları kontrol etme, itiraz etme. Bana en çok farklı bir bakış açısı olarak faydalı.
 
-**Google Gemini**: Üçüncü bir model ailesi; çok dosyaya yayılan büyük geçişlerde ikinci okuyucu olarak kullanışlı. Claude'da da artık bir milyon token var, yani Gemini'yi artık farklı kör noktaları için seçiyorum. Bir model kendi kör noktalarını göremez, başka bir aileden gelen model ise çoğu zaman onlara hemen takılır. (Bölüm 3'teki seçim kuralları iki tarafta da geçerli.)
+**Google Gemini**: Üçüncü bir model ailesi, çok dosyaya yayılan büyük taramalarda ikinci okuyucu olarak kullanışlı. Claude'da da artık bir milyon token var, yani Gemini'yi artık farklı kör noktaları için seçiyorum. Bir model kendi kör noktalarını göremez, başka bir aileden gelen model ise çoğu zaman onları hemen yakalar. (Bölüm 3'teki seçim kuralları iki tarafta da geçerli.)
 
 ### Nasıl Bağlıyorum
 
-Orkestratör Claude Code olarak kalıyor. Başka bir model ailesinin görüşünü istediğimde o sağlayıcının CLI'ını non-interactive modda çağırıyor, örneğin `codex exec "..."` ya da `gemini -p "..."`. Bunu bir subagent başlatır gibi yapıyor ve geriye yalnızca bir özet dönüyor. Bunu iki iş için kullanıyorum: Claude'un kör noktalarına takılan ikinci bir okuyucu ve Claude'da olmayan yetenekler, örneğin Codex üzerinden görsel üretmek. Entegrasyonu elle yazmıyorum. Claude'dan CLI'ın kurulu ve oturumun açık olduğunu kontrol etmesini, basit bir çağrı çalıştırmasını istiyorum; o çalışınca da az önce yaptığımızı bir skill'e dönüştürmesini (Bölüm 12).
+Orkestratör yine Claude Code. Başka bir model ailesinin görüşünü istediğimde o sağlayıcının CLI'ını non-interactive modda çağırıyor, örneğin `codex exec "..."` ya da `gemini -p "..."`. Bunu bir subagent başlatır gibi yapıyor ve geriye yalnızca bir özet dönüyor. İki iş için kullanıyorum: Claude'un kör noktalarını yakalayan ikinci bir okuyucu ve Claude'da olmayan yetenekler, örneğin Codex üzerinden görsel üretmek. Entegrasyonu elle yazmıyorum. Claude'dan CLI'ın kurulu ve oturumun açık olduğunu kontrol etmesini, basit bir çağrı çalıştırmasını istiyorum. O çalışınca da az önce yaptığımızı bir skill'e dönüştürtüyorum (Bölüm 12).
 
 ## Bölüm 11: Doğrulama Darboğazdır
 
@@ -481,7 +481,7 @@ AI'ı orkestre etmeye başladığımda kimse bana kod üretmenin darboğaz olmak
 
 Dikkat, agent'lar gibi ölçeklenmiyor. İnceleme üretimden pahalı hale geldiği anda göz gezdirmeye başlıyorsunuz, göz gezdirmek de zamanla güvenmeye dönüşüyor. Er geç bozuk bir şey production'a çıkıyor ve "bitti" denen işin hiç doğrulanmadığı anlaşılıyor.
 
-Bu açıdan bakınca önceki bölümlerin hepsi aslında doğrulamayla ilgili. Hook'lar (Bölüm 6) kendiliğinden çalışan doğrulama. Testler, dikkatiniz başka yerdeyken çalışan doğrulama. Bölüm 5'teki Plan-Execute-Verify döngüsü, Verify adımı bir rutin olduğu için işliyor; kimsenin kahramanlık yapması gerekmiyor. Sınır çoktandır üretim değil; tükenmeden ne kadarını doğrulayabildiğiniz.
+Bu açıdan bakınca önceki bölümlerin hepsi aslında doğrulamayla ilgili. Hook'lar (Bölüm 6) kendiliğinden çalışan doğrulama. Testler, dikkatiniz başka yerdeyken çalışan doğrulama. Bölüm 5'teki Plan-Execute-Verify döngüsü, Verify adımı bir rutin olduğu için işliyor, kimsenin kahramanlık yapması gerekmiyor. Sınırı çoktandır üretim belirlemiyor. Artık sizi sınırlayan, tükenmeden ne kadarını doğrulayabildiğiniz.
 
 ### Önce Sorulacak Soru: Oracle'ım Nerede?
 
@@ -497,7 +497,7 @@ Doğrulamada en önemli alışkanlığım şu: kodu yazan oturuma o kodu değerl
 
 Deneyin. Claude'a gerçekten karmaşık bir şey yazdırın, aynı anda birkaç alana dokunan bir değişiklik. Başarıyı ilan ettiğinde yeni bir oturum açın, aynı diff'i gösterin ve şunu söyleyin: "Bu değişikliği inceliyorsun. Görevin sorunları bulmak." Az önce her şeyin çalıştığını söyleyen model size gerçek sorunlardan oluşan bir liste verecek.
 
-Şirketlerin geliştiriciyle test uzmanını ayırmasının sebebi de aynı. Yazarın context'i işi bitirme niyetiyle dolu; temiz bir context'le başlayan reviewer'ın ise tek bir derdi var, yanlış olanı bulmak. Bu, ikinci bir modelden gelen bulguların onun daha iyi model olduğunu kanıtlamadığı anlamına da geliyor: işin çoğunu rol ve temiz context yapıyor, kör nokta sayılan da yalnızca aynı modelin temiz bir incelemede kaçırdığı şey.
+Şirketlerin geliştiriciyle test uzmanını ayırmasının sebebi de aynı. Yazarın context'i işi bitirme niyetiyle dolu, temiz bir context'le başlayan reviewer'ın ise tek bir derdi var, yanlış olanı bulmak. Bu yüzden ikinci bir modelin sorun bulması, onun daha iyi model olduğunu kanıtlamaz. İşin çoğunu rol ve temiz context yapıyor. Bir şeyin kör nokta sayılması için aynı modelin onu temiz bir incelemede de kaçırmış olması gerekir.
 
 Titizliği riske göre ölçeklendirin:
 
@@ -520,17 +520,17 @@ Kuralım basit: aynı hatayı ikinci kez gördüğümde onu kalıcı bir şeye �
 2. **Bir test**, regresyona uğrayabilecek bir davranışsa
 3. **Bir CLAUDE.md notu veya skill**, modelin sürekli kaçırdığı bir convention veya iş akışıysa
 
-Kendinizi iki kez anlatırken yakaladığınız her şey için de aynısı geçerli. Projeyi ayağa kaldırmak bir sıra gerektiriyorsa (önce bir container, sonra seed data, sonra watch modunda bir servis) ve ikinci bir oturum aynı anlatımı istiyorsa, henüz kimsenin yazmadığı bir skill bulmuşsunuz demektir. Onu sizin yazmanız da gerekmiyor. Sıranın işe yaradığı oturumun sonunda "az önce yaptığımızı bir skill'e dönüştür" deyin. Model, az önce uyguladığı bir prosedürü sizin hafızadan toparlayacağınızdan daha iyi belgeler; size maliyeti tek bir cümle.
+Kendinizi iki kez anlatırken yakaladığınız her şey için de aynısı geçerli. Projeyi ayağa kaldırmak bir sıra gerektiriyorsa (önce bir container, sonra seed data, sonra watch modunda bir servis) ve ikinci bir oturum aynı anlatımı istiyorsa, henüz kimsenin yazmadığı bir skill bulmuşsunuz demektir. Onu sizin yazmanız da gerekmiyor. Sıranın işe yaradığı oturumun sonunda "az önce yaptığımızı bir skill'e dönüştür" deyin. Model, az önce uyguladığı bir prosedürü sizin hafızadan toparlayacağınızdan daha iyi belgeler, size maliyeti de tek bir cümle.
 
 Bedeli bir kez ödüyorsunuz: ilk düzeltme ve kalıcı hale getirmek için on dakika kadar. Sonrasında o hata size hiçbir şeye mal olmuyor.
 
 Bunu atlarsanız tablo tersine döner. Kod tabanınızda her gün çalışan bir modelin onlarca tekrarlayan hata modu var. Her biri ara sıra bile geri gelse gününüz zaten düzelttiğiniz hataları yeniden düzeltmekle geçer ve durum hiç iyileşmez, çünkü o düzeltmelerin hiçbiri bir yere kaydedilmedi.
 
-Model oturumlar arasında öğrenmiyor. Hook'larınız, testleriniz ve CLAUDE.md'niz ise birikip keskinleşiyor; altı ay sonra kurulum neredeyse tanınmaz halde oluyor. Kendi kendine öğrenen sistemden pratikte kastedilen bu.
+Model oturumlar arasında öğrenmiyor. Hook'larınız, testleriniz ve CLAUDE.md'niz ise birikip keskinleşiyor, altı ay sonra kurulum neredeyse tanınmaz halde oluyor. Kendi kendine öğrenen sistemden pratikte kastedilen bu: akıllanan şey harness.
 
-Bu birikimi dengelemek de gerekiyor, çünkü prompt kuralları bayatlıyor. İki model sürümü önceki bir hatayı durdurmak için yazılmış bir CLAUDE.md satırı artık gürültü olabilir, ya da güncel modelin fazla harfiyen uyguladığı bir kısıta dönüşmüş olabilir. Birkaç ayda bir kurallarınızı baştan okuyun ve her biri için, yakın zamanda gördüğünüz bir şeyi hâlâ önleyip önlemediğini sorun. Önlemiyorsa silin ve hatanın geri gelip gelmediğine bakın. Hook'lar ve testler kalabilir, tetiklenmedikleri sürece maliyetleri yok; prompt kuralları ise her mesajda dikkat harcıyor.
+Bu birikimi dengelemek de gerekiyor, çünkü prompt kuralları bayatlıyor. İki model sürümü önceki bir hatayı durdurmak için yazılmış bir CLAUDE.md satırı artık gürültü olabilir, ya da güncel modelin fazla harfiyen uyguladığı bir kısıta dönüşmüş olabilir. Birkaç ayda bir kurallarınızı baştan okuyun ve her biri için, yakın zamanda gördüğünüz bir şeyi hâlâ önleyip önlemediğini sorun. Önlemiyorsa silin ve hatanın geri gelip gelmediğine bakın. Hook'lar ve testler kalabilir, tetiklenmedikleri sürece maliyetleri yok, prompt kuralları ise her mesajda dikkat harcıyor.
 
-Bütün bunun bir sınırı var: kurallar sizin kendi hatalarınızdan çıkmalı. Aynı faydayı hazır paket olarak vadeden bir sürü kural seti ve workflow koleksiyonu var ve işe yarayıp yaramadıklarını bilmenin bir yolu yok. Nadiren kanıtla geliyorlar; kendiniz dikkatle test etseniz bile sonuç net çıkmıyor, çünkü alttaki modeller ve araçlar sürekli değişiyor. Birini kurduktan sonra fark ettiğiniz iyileşme geçen haftaki model güncellemesiyle gelmiş olabilir. Bizzat izlediğiniz bir hatadan sonra yazdığınız kural ise kanıtını yanında getiriyor.
+Bütün bunun bir sınırı var: kurallar sizin kendi hatalarınızdan çıkmalı. Aynı faydayı hazır paket olarak vadeden bir sürü kural seti ve workflow koleksiyonu var ve işe yarayıp yaramadıklarını bilmenin bir yolu yok. Nadiren kanıtla geliyorlar. Kendiniz dikkatle test etseniz bile sonuç net çıkmıyor, çünkü alttaki modeller ve araçlar sürekli değişiyor. Birini kurduktan sonra fark ettiğiniz iyileşme geçen haftaki model güncellemesiyle gelmiş olabilir. Bizzat izlediğiniz bir hatadan sonra yazdığınız kural ise kanıtını yanında getiriyor.
 
 ## Bölüm 13: Uzun Süren Görevler: Hatalar Katlanarak Birikir
 
@@ -544,40 +544,40 @@ Adım başına %99,99 tutturan bir agent aynı bin adımda yaklaşık %90 temiz 
 
 Bunun pratikte iki sonucu var.
 
-**Model seçimi görev uzunluğuyla değişir.** 20 dakikalık bir iş için en akıllı modeli seçin. 10 saatlik bir çalıştırma için en tutarlı olanı, kendi adımlarını iki kez kontrol edeni seçin. Model-advisor skill'imin dayandığı karşılaştırmalarda Opus çalıştırmadan çalıştırmaya Sonnet'ten daha az oynuyor; Sonnet ise yüksek effort'ta ya çok iyi ya da başarısız bir sonuç verebiliyor.
+**Model seçimi görev uzunluğuyla değişir.** 20 dakikalık bir iş için en akıllı modeli seçin. 10 saatlik bir çalıştırma için en tutarlı olanı, kendi adımlarını iki kez kontrol edeni seçin. Model-advisor skill'imin dayandığı karşılaştırmalarda Opus çalıştırmadan çalıştırmaya Sonnet'ten daha az oynuyor, Sonnet ise yüksek effort'ta ya çok iyi ya da başarısız bir sonuç verebiliyor.
 
-**Checkpoint'ler bu birikimi keser.** Yukarıdaki hesap, tek bir hatanın bütün çalıştırmayı mahvettiğini varsayıyor; o yüzden hataları geri alınabilir hale getirin:
+**Checkpoint'ler bu birikimi keser.** Yukarıdaki hesap, tek bir hatanın bütün çalıştırmayı mahvettiğini varsayıyor, o yüzden hataları geri alınabilir hale getirin:
 
 - **Kilometre taşlarında commit'i zorunlu kılın.** Agent'a biten her parçadan sonra commit atmasını söyleyin. Bir hata o zaman size bütün çalıştırmayı değil, bir rollback'i kaybettirir.
 - **Bir çalıştırma günlüğü tutun.** Agent'a bir dosya tutturun: ne bitti, ne kaldı, ne ters gitti ve nasıl ele alındı. Çalıştırma yarıda kesilirse yeni bir agent sıfırdan başlamak yerine bu dosyadan devam edebilir.
 - **Önceden bütçe belirleyin.** Zaman, token, kapsam. "Aynı sorunda üç denemeden sonra testler hâlâ kırmızıysa dur ve bildiklerini yaz" gibi bir talimat, agent'ın çıkmaz bir yolda bütün gece debelenmesinden çok daha iyi.
 
-Uzun görevleri, yarı yolda bir şeylerin ters gideceğini varsayarak planlayın.
+Uzun görevleri, yarı yolda bir şeylerin ters gideceğini varsayarak planlayın ki ters gittiğinde çalıştırma bunu atlatabilsin.
 
 ## Bölüm 14: Doğru Yapılan Paralellik
 
 ### Agent Sayısı Bir Çarpan Değildir
 
-10 agent = 10x hız diye düşünmek cazip geliyor. 10 agent'ı kod tabanının aynı kısmına salın, olan başka. Her agent doğru bir değişiklik yapabilmek için kodun tutarlı bir resmine ihtiyaç duyuyor; o resmi kurarken başka bir agent kodu altından değiştiriyor. Birbirlerinin işinin üzerine yazıyor, birbirlerinin varsayımlarını bozuyorlar, siz de akşamı bu düğümü çözmekle geçiriyorsunuz. On agent'la tek agent'tan daha yavaş kalıyorsunuz.
+10 agent = 10x hız diye düşünmek cazip geliyor. 10 agent'ı kod tabanının aynı kısmına salın, olan başka. Her agent doğru bir değişiklik yapabilmek için kodun tutarlı bir resmine ihtiyaç duyuyor, ama o resmi kurarken başka bir agent kodu altından değiştiriyor. Birbirlerinin işinin üzerine yazıyor, birbirlerinin varsayımlarını bozuyorlar, siz de akşamı bu düğümü çözmekle geçiriyorsunuz. On agent, sıfır hızlanma.
 
 Paralellik, işin bağımlılık grafiğini izlediğinde işe yarıyor:
 
-- **Gerçekten bağımsız alanlara göre bölün.** Frontend ve backend ya da kod paylaşmayan iki servis; her biri kendi git worktree'sinde, sonunda merge edilir. Parçalar ne kadar bağımsızsa hızlanma da o kadar gerçek.
+- **Gerçekten bağımsız alanlara göre bölün.** Frontend ve backend ya da kod paylaşmayan iki servis. Her biri kendi git worktree'sinde, sonunda merge edilir. Parçalar ne kadar bağımsızsa hızlanma da o kadar gerçek.
 - **Bir yazar, çok okuyucu.** Değişiklikleri tek bir agent yaparken paralel subagent'lar ona araştırma taşır: dosya keşfi, doküman arama, pattern arama. Yazmalar sırayla, okumalar paralel ilerler ve hiçbir şey çakışmaz.
 
 ### En Güvenli Paralellik: Keşif
 
 Okumanın yan etkisi yok, o yüzden araştırma hiçbir hazırlık gerektirmeden paralelleştirebileceğiniz tek yer. Sürekli döndüğüm bir pattern var: aynı soruyu iki ya da üç agent'a ayrı ayrı verin, sonra başka bir agent'a raporlarını karşılaştırtın.
 
-Asıl öğrendiklerimin çoğu bu karşılaştırmadan çıkıyor. Raporlar çelişiyorsa orada muhtemelen belirsiz ya da bozuk bir şey var ve gidip kendim bakıyorum. Uyuşuyorlarsa bunu kesin kanıt değil, orta güçte bir işaret sayıyorum; benzer verilerle eğitilmiş modeller kör noktalarını paylaşıyor ve aynı şekilde, aynı kendinden emin tavırla yanılabiliyor.
+Asıl öğrendiklerimin çoğu bu karşılaştırmadan çıkıyor. Raporlar çelişiyorsa bu, orada belirsiz ya da bozuk bir şey olduğuna dair güçlü bir sinyal ve gidip kendim bakıyorum. Uyuşuyorlarsa bunu kesin kanıt değil, orta güçte bir işaret sayıyorum, çünkü benzer verilerle eğitilmiş modeller kör noktalarını paylaşıyor ve aynı şekilde, aynı kendinden emin tavırla yanılabiliyor.
 
-Bir de şu var: tek agent'lı döngü çalışmadan paralelleştirmeyin. Yön yanlışsa daha fazla agent sizi yanlış yere sadece daha erken götürür. Önce sistemi oturtun (context, doğrulama, checkpoint'ler); paralellik ancak ondan sonra zaten çalışan bir şeyi çoğaltır.
+Bir de şu var: tek agent'lı döngü çalışmadan paralelleştirmeyin. Yön yanlışsa daha fazla agent'la yanlış yere yalnızca daha çabuk varırsınız. Önce sistemi oturtun (context, doğrulama, checkpoint'ler), paralellik ancak ondan sonra zaten çalışan bir şeyi çoğaltır.
 
 ### Çıktının Çoğunu Çöpe Atmak Ne Zaman Normaldir
 
 Paralelliğin bir türü daha var ve Bölüm 11'deki soruya iyi bir cevabınız olduğunda açılıyor. Mekanik bir kontrol varsa üretilen kodu kıymetli bir şey gibi görmeyi bırakabilirsiniz: aynı probleme birkaç deneme başlatın, kontrolü geçeni tutun, gerisini silin. Çıktının çoğunu çöpe atmak bilinçli bir tercih: token artık ucuz, dikkatiniz değil.
 
-Her şey o kontrolün otomatik olmasına bağlı. Aynı yöntemi her denemeyi bir insanın incelediği bir düzende uygularsanız okuma yükünüzü deneme sayısıyla çarpmış olursunuz; bu da Bölüm 11'deki darboğazın başka bir kılıkta geri gelmesi.
+Her şey o kontrolün otomatik olmasına bağlı. Aynı yöntemi her denemeyi bir insanın incelediği bir düzende uygularsanız okuma yükünüzü deneme sayısıyla çarpmış olursunuz, bu da Bölüm 11'deki darboğazın başka bir kılıkta geri gelmesi.
 
 ## Bölüm 15: Test, Güvenlik ve Performans: CTO Kontrol Listesi
 
@@ -611,7 +611,7 @@ AI ile performans çalışmasının kendine has bir tuzağı var. Model, göster
 5. **Hook'larla güvenlik ağı örün.** En az 3 temel hook ile başlayın.
 6. **Ana hattı ana görevde tutun.** Araştırma, inceleme, arama ve plan dışı her şey subagent'lara gider (Bölüm 8).
 7. **Derin araştırma ile başlayın.** Karmaşık görevlerde önce araştırın, sonra implement edin.
-8. **Model routing uygulayın.** Her subagent işine yeten en ucuz katmanı alsın; üst katmanları ve yüksek effort'u gerçekten ihtiyaç duyan işlere saklayın.
+8. **Model routing uygulayın.** Her subagent işine yeten en ucuz katmanı alsın, üst katmanları ve yüksek effort'u gerçekten ihtiyaç duyan işlere saklayın.
 9. **Örnekle öğretin.** Üç paragraf açıklama yazmak yerine bir kod parçası gösterin.
 10. **Oturumları kısa tutun.** Bir konuşma = bir görev. Context şiştikçe kalite de düşüyor.
 11. **Tekrarlanan hataları sisteme dönüştürün.** Bir hata ikinci kez görüldüğünde ona bir hook, bir test ya da bir CLAUDE.md notu yazılır (Bölüm 12).
@@ -625,14 +625,14 @@ AI ile performans çalışmasının kendine has bir tuzağı var. Model, göster
 4. **Aşırı mühendislik yapmasına izin vermeyin.** CLAUDE.md'de bir kez söyleyin ("ekstra soyutlama yok, gereksiz interface yok") ve gerisini review'da yakalayın. Aynı kuralın on farklı versiyonu işe yaramaz.
 5. **Test yazmayı ertelemeyin.** Testi olmayan AI çıktısını kimse doğrulamamış demektir.
 6. **Sistem çalışmadan paralelleştirmeyin.** Bozuk bir döngüdeki on agent on kat hızlı başarısız olur (Bölüm 14).
-7. **Hazır kural paketleri kurup iyileşme beklemeyin.** Ödünç alınmış bir kural kanıtla gelmez; kendi tekrarlanan hatalarınızdan damıttığınız kural ise kanıtıyla gelir (Bölüm 12).
+7. **Hazır kural paketleri kurup iyileşme beklemeyin.** Ödünç alınmış bir kural kanıtla gelmez, kendi tekrarlanan hatalarınızdan damıttığınız kural ise kanıtıyla gelir (Bölüm 12).
 8. **Yaratıcı işi daha fazla kuralla düzeltmeye çalışmayın.** Açık uçlu görevlerde net bir hedef ve hareket alanı, uzun bir yasak listesinden daha iyi sonuç verir (Bölüm 2).
 
 ## Sonuç: Şimdilik Vardığım Yer
 
-Claude Code benim için "terminalde AI" olarak başladı, sonra geliştirme işimin çoğunu yaptığım yere dönüştü. CLAUDE.md stratejisi, context yönetimi, hook pipeline'ları, custom agent'lar, multi-agent orkestrasyon, birden fazla modeli birlikte kullanmak, kendi hatalarından öğrenen sistemler; bunların hepsini aylar içinde, yavaş yavaş öğrendim.
+Claude Code benim için "terminalde AI" olarak başladı, sonra geliştirme işimin çoğunu yaptığım yere dönüştü. CLAUDE.md stratejisi, context yönetimi, hook pipeline'ları, custom agent'lar, multi-agent orkestrasyon, birden fazla modeli birlikte kullanmak, kendi hatalarından öğrenen sistemler: bunların hepsini aylar içinde, yavaş yavaş öğrendim.
 
-Çoğu Bölüm 1'deki fikre, CTO gibi düşünmeye dayanıyor: işi sadece yazmıyor, planlıyor, test ediyor, güvenliğini sağlıyor ve ölçüyorsunuz; hem de her seferinde aynı şekilde.
+Çoğu Bölüm 1'deki fikre, CTO gibi düşünmeye dayanıyor: işi sadece yazmıyor, planlıyor, test ediyor, güvenliğini sağlıyor ve ölçüyorsunuz, hem de her seferinde aynı şekilde.
 
 Bunların hiçbiri oturmuş bir metodoloji değil. Yazılımın bu şekilde nasıl geliştirilmesi gerektiğini sektörde henüz kimse bilmiyor. Okuduklarınız, aylarca süren günlük kullanımımdan sağ çıkan pratikler ve bir kısmı bir yıl içinde naif görünecek. İşin tuhafı, bu bana cesaret veriyor. Yirmi yıllık deneyim burada hiç olmadığı kadar küçük bir avantaj sağlıyor, çünkü herkes bu çalışma biçimini aşağı yukarı aynı başlangıç çizgisinden öğreniyor.
 

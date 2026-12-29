@@ -21,7 +21,7 @@ faq:
 
 ## Introduction: The AI Coding Revolution
 
-If you're still copying code from ChatGPT or Claude.ai into your editor, you're missing a fundamental shift in software development. Modern AI coding tools don't just answer questions - they **directly interact with your codebase**, read your files, run commands, and write code for you.
+If you're still copying code from ChatGPT or Claude.ai into your editor, you're missing a fundamental shift in software development. Modern AI coding tools don't just answer questions: they **directly interact with your codebase**, read your files, run commands, and write code for you.
 
 This guide will take you from complete beginner to power user, covering:
 
@@ -66,7 +66,7 @@ Before diving in, understand what current AI coding tools cannot do perfectly:
 Most tools use one general-purpose AI for all tasks. It's like asking one person to be a doctor, lawyer, and architect simultaneously.
 
 **2. Hallucination Risk**
-AI can generate plausible but incorrect code - inventing APIs that don't exist or using deprecated patterns.
+AI can generate plausible but incorrect code, inventing APIs that don't exist or using deprecated patterns.
 
 **3. Context Loss**
 In long conversations, AI "forgets" earlier decisions. You'll find yourself repeating architectural choices.
@@ -79,17 +79,17 @@ Requirements -> coding -> testing -> documentation requires separate conversatio
 
 ## Part 2: Core Concepts
 
-### CLAUDE.md - Your Project's Brain
+### CLAUDE.md: Your Project's Brain
 
 A markdown file at your project root that gives AI context. **Both Claude Code and OpenCode read this file**.
 
 ### The Golden Rules
 
-1. **Keep under 100 lines** - Long files dilute attention
-2. **WHAT / WHY / HOW structure** - Clear organization
-3. **Explain WHY** - AI makes better decisions with context
-4. **Add NOT TO DO** - Prevent known AI tendencies
-5. **Link to detailed docs** - Progressive disclosure
+1. **Keep under 100 lines**: Long files dilute attention
+2. **WHAT / WHY / HOW structure**: Clear organization
+3. **Explain WHY**: AI makes better decisions with context
+4. **Add NOT TO DO**: Prevent known AI tendencies
+5. **Link to detailed docs**: Progressive disclosure
 
 ### Example CLAUDE.md
 
@@ -116,9 +116,9 @@ Library-first because parallel development needed.
 - Never: Commit secrets
 ```
 
-### Context Window - The Critical 20-40% Rule
+### Context Window: The Critical 20-40% Rule
 
-**Important insight**: Quality doesn't degrade at 100% context - it starts at **20-40%**.
+**Important insight**: Quality doesn't degrade at 100% context. It starts at **20-40%**.
 
 After 60% context usage, AI:
 
@@ -183,7 +183,7 @@ A standard for connecting AI tools to external services (databases, APIs, docume
 }
 ```
 
-### Skills - Reusable Knowledge
+### Skills: Reusable Knowledge
 
 Skills are instruction sets that extend AI capabilities. They're **shared between Claude Code and OpenCode**.
 
@@ -196,7 +196,7 @@ Skills are instruction sets that extend AI capabilities. They're **shared betwee
 | 3        | `~/.config/opencode/skills/` | No                       |
 | 4        | `~/.claude/skills/`          | Yes                      |
 
-**Key insight**: This is **provider-agnostic** - works the same whether you use Claude, GPT, Gemini, or GLM.
+**Key insight**: This is **provider-agnostic**. It works the same whether you use Claude, GPT, Gemini, or GLM.
 
 **Recommendation**: Use `~/.claude/skills/` for skills shared between both tools.
 
@@ -229,9 +229,9 @@ claude --version
 
 **Development Workflow:**
 
-- `commit-commands` - `/commit`, `/commit-push-pr`
-- `code-review` - Quality and security review
-- `pr-review-toolkit` - Silent failure hunting, type analysis
+- `commit-commands`: `/commit`, `/commit-push-pr`
+- `code-review`: Quality and security review
+- `pr-review-toolkit`: Silent failure hunting, type analysis
 
 **Integration:**
 
@@ -239,8 +239,8 @@ claude --version
 
 **Browser Automation:**
 
-- `playwright` - E2E testing
-- `dev-browser` - Claude-controlled browser for verification
+- `playwright`: E2E testing
+- `dev-browser`: Claude-controlled browser for verification
 
 ### Custom Agents
 
@@ -314,7 +314,7 @@ opencode auth login
 # - Google (if Gemini)
 ```
 
-### oh-my-opencode - Multi-Agent System
+### oh-my-opencode: Multi-Agent System
 
 oh-my-opencode transforms OpenCode into a multi-agent orchestration system.
 
@@ -345,7 +345,7 @@ Trigger parallel agent execution:
 ulw: implement authentication with tests and documentation
 ```
 
-**Warning**: "Token Furnace" - can cost $50-100 per session.
+**Warning**: It's a "Token Furnace" and can cost $50-100 per session.
 
 ## Part 5: Head-to-Head Comparison
 
@@ -400,7 +400,7 @@ Based on community benchmarks with Opus 4.5:
 
 ### Scenario-Based Recommendations
 
-**AI Coding Beginner** - Recommendation: OpenCode
+**AI Coding Beginner** (recommendation: OpenCode)
 
 Why:
 - Free to start
@@ -408,7 +408,7 @@ Why:
 - Learn without financial commitment
 - Large community for help
 
-**Professional Developer** - Recommendation: Claude Code
+**Professional Developer** (recommendation: Claude Code)
 
 Why:
 - Official support
@@ -416,14 +416,14 @@ Why:
 - Faster execution
 - Enterprise SLAs available
 
-**Cost-Conscious Team** - Recommendation: OpenCode + ChatGPT Plus
+**Cost-Conscious Team** (recommendation: OpenCode + ChatGPT Plus)
 
 Why:
 - $20/month per developer
 - Good quality with GPT-4.1
 - No vendor lock-in
 
-**Quality-Critical Project** - Recommendation: Claude Code
+**Quality-Critical Project** (recommendation: Claude Code)
 
 Why:
 - Best code quality
@@ -454,7 +454,7 @@ Why:
 
 ### Autonomous Mode (YOLO Mode)
 
-> **USE WITH EXTREME CAUTION** - These modes skip all permission prompts. Only use in trusted, isolated environments.
+> **USE WITH EXTREME CAUTION**: These modes skip all permission prompts. Only use in trusted, isolated environments.
 
 ### Claude Code
 
@@ -543,9 +543,9 @@ Claude Code supports event-based automation through hooks:
 
 **Templates & Skills**
 
-- [aitmpl.com](https://aitmpl.com/) - Agents, commands, templates
-- [skills.sh](https://skills.sh/) - 200+ installable skills
-- [Context7 CLI](https://github.com/upstash/context7) - Cross-platform skills
+- [aitmpl.com](https://aitmpl.com/): Agents, commands, templates
+- [skills.sh](https://skills.sh/): 200+ installable skills
+- [Context7 CLI](https://github.com/upstash/context7): Cross-platform skills
 
 **Installation:**
 

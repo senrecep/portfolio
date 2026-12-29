@@ -30,7 +30,7 @@ Karşılaştığım sorunlar bana özgü değildi. Belirli bir büyüklüğü a�
 
 Teknik tarafta, doğrulama kodu dağılıyor ve tekrarlanıyor. Kurallar izole edilmesi zor iş mantığıyla iç içe geçtiği için test kapsamı düşüyor. Hata yönetimi tutarsızlaşıyor: bir metot `ArgumentException` fırlatırken, bir diğeri boolean döndürüyor, üçüncüsü log yazıp sessizce devam ediyor. Exception tabanlı kontrol akışı birikerek performans düşüşüne neden oluyor.
 
-İş süreci tarafında ise belirli bir varlığı yöneten tüm kuralları tek bir yerden görebileceğiniz bir nokta yok. Düzenlemeler değiştiğinde, güncellenmesi gereken her noktayı bulabilmek umuduyla kod tabanında grep yapıyorsunuz. Kural bağımlılıkları örtük ve kırılgan hale geliyor. Yeni ekip üyeleri geri dönüp başvuracak bir dokümantasyon bulamıyor çünkü kurallar ancak tam bağlam ile anlam kazanan zorunlu kodun içine gömülmüş durumda.
+İş süreci tarafında ise belirli bir varlığı yöneten tüm kuralları tek bir yerden görebileceğiniz bir nokta yok. Düzenlemeler değiştiğinde, güncellenmesi gereken her noktayı bulabilmek umuduyla kod tabanında grep yapıyorsunuz. Kural bağımlılıkları örtük ve kırılgan hale geliyor. Yeni ekip üyeleri geri dönüp başvuracak bir dokümantasyon bulamıyor çünkü kurallar ancak tam bağlam ile anlam kazanan imperative kodun içine gömülmüş durumda.
 
 Rule Engine Pattern, her kurala tutarlı bir arayüze sahip, ayrılmış ve test edilebilir bir birim vererek tüm bu sorunları çözüyor. Kurallar merkezileşiyor, modüler hale geliyor ve bağımsız olarak doğrulanabilir oluyor. Result Pattern ise exception tabanlı hata yönetimini açık, tip güvenli dönüş değerleriyle değiştiriyor: performans cezası yok, görünmez hata modları yok, tutarsız mesajlar yok.
 
@@ -57,7 +57,7 @@ public readonly record struct UserRule : IRule<User> { }
 
 Rule Engine, farklı doğrulama senaryoları için özelleşmiş arayüzler sunuyor ve doğru olanı seçmek önemli.
 
-**Basit kurallar** tek bir doğrulama gerçekleştirir. Yapı taşlarıdır: bir kural, bir kontrol, bir sonuç:
+**Basit kurallar** tek bir doğrulama gerçekleştirir. Yapı taşlarıdır. Bir kural, bir kontrol, bir sonuç:
 
 ```csharp
 IRule<TContext>
@@ -92,7 +92,7 @@ internal readonly record struct EmailFormatRule : ILinearRule<string>{
 }
 ```
 
-**Mantıksal kurallar** birden fazla kuralı AND/OR semantiğiyle birleştirir. AND kuralları hepsinin geçmesini gerektirir; OR kuralları en az birinin geçmesini gerektirir. Birleştirme gücünün gerçekten parladığı yer burasıdır: basit, test edilebilir parçalardan karmaşık doğrulama ağaçları oluşturabilirsiniz:
+**Mantıksal kurallar** birden fazla kuralı AND/OR semantiğiyle birleştirir. AND kuralları hepsinin geçmesini gerektirir. OR kuralları en az birinin geçmesini gerektirir. Birleştirme gücü asıl burada ortaya çıkar. Basit, test edilebilir parçalardan karmaşık doğrulama ağaçları oluşturabilirsiniz:
 
 ```csharp
 IAndRule<TContext>
@@ -115,7 +115,7 @@ internal readonly record struct PaymentMethodRule : IOrRule<Payment>{
 }
 ```
 
-**Koşullu kurallar** bir değerlendirmenin sonucuna göre dallanır. Koşul geçerse bir kural çalışır; geçmezse başka bir kural çalışır. Bunu kural birleştirme seviyesinde bir if/else olarak düşünebilirsiniz:
+**Koşullu kurallar** bir değerlendirmenin sonucuna göre dallanır. Koşul geçerse bir kural çalışır, geçmezse başka bir kural çalışır. Bunu kural birleştirme seviyesinde bir if/else olarak düşünebilirsiniz:
 
 ```csharp
 IConditionalRule<TContext>
@@ -236,7 +236,7 @@ Bu yaklaşım hata kodlarını ve mesajlarını merkezileştirir, tekrarı önle
 
 **Zengin metadata.** Sadece "yetersiz gelir" demeyin. Metadata'ya gereken minimum tutarı ve gerçek tutarı ekleyin. Bu, hata ayıklamayı, log'lamayı ve istemci tarafında hata gösterimini çok daha kolay hale getirir.
 
-**Test edilebilirlik.** Her kural tasarım gereği bağımsız olarak test edilebilir. Başarı, başarısızlık ve sınır koşulları için ayrı test senaryoları yazın. Metadata değerlerini assert etmeyi unutmayın, bunlar sözleşmenin bir parçası.
+**Test edilebilirlik.** Her kural tasarım gereği bağımsız olarak test edilebilir. Başarı, başarısızlık ve sınır koşulları için ayrı test senaryoları yazın. Metadata değerlerini assert etmeyi unutmayın çünkü bunlar sözleşmenin bir parçası.
 
 **Performans.** Heap allocation'ı en aza indirmek için `record struct` kullanın. Nesne oluşturmayı azaltmak için statik hata tanımları kullanın. Hata mesajlarında string birleştirmeden kaçının, bunun yerine önceden oluşturulmuş hata nesneleri kullanın.
 
@@ -244,7 +244,7 @@ Bu yaklaşım hata kodlarını ve mesajlarını merkezileştirir, tekrarı önle
 
 ## Fonksiyonel stil kullanımı
 
-Rule Engine ayrıca ayrı kural sınıfları tanımlamak istemediğiniz durumlar için fonksiyonel bir API de destekliyor. Bu API özellikle anlık doğrulamalarda veya tam bir sınıfı gereksiz kılacak kadar basit kurallarda işe yarar.
+Rule Engine, ayrı kural sınıfları tanımlamak istemediğiniz durumlar için fonksiyonel bir API de destekliyor. Bu API özellikle anlık doğrulamalarda veya tam bir sınıfı gereksiz kılacak kadar basit kurallarda işe yarar.
 
 **AND kuralları** hepsinin geçmesini gerektirir:
 
@@ -284,7 +284,7 @@ Result result = RuleEngine.Or(
 
 ```
 
-**Lineer kurallar** ilk başarısızlıkta duran sıralı doğrulamadır:
+**Lineer kurallar** sırayla çalışır ve ilk başarısızlıkta durur:
 
 ```csharp
 Result result = RuleEngine.Linear(

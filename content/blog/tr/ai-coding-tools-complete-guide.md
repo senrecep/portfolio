@@ -89,7 +89,7 @@ Proje kökünüzde AI'a bağlam sağlayan bir markdown dosyası. **Hem Claude Co
 2. **WHAT / WHY / HOW yapısı**: Net organizasyon
 3. **NEDEN'i açıklayın**: AI bağlamla daha iyi kararlar alır
 4. **NOT TO DO ekleyin**: Bilinen AI eğilimlerini önleyin
-5. **Ayrıntılı dokümanlara bağlantı verin**: Kademeli açıklama
+5. **Ayrıntılı dokümanlara bağlantı verin**: Bilgiyi kademeli sunar
 
 ### Örnek CLAUDE.md
 
@@ -496,7 +496,7 @@ Asla kullanmayın:
 
 ### Hooklar ve Sürekli Öğrenme
 
-Claude Code, hooklar aracılığıyla olay tabanlı otomasyonu destekler:
+Claude Code, hook'lar aracılığıyla olay tabanlı otomasyonu destekler:
 
 | Hook               | Ne Zaman Çalışır              |
 | ------------------ | ----------------------------- |
@@ -535,7 +535,7 @@ Claude Code, hooklar aracılığıyla olay tabanlı otomasyonu destekler:
 | Event hook'ları     | Evet (5 hook tipi)       | Hayır                      |
 | Sürekli öğrenme     | Evet (Claudeception)     | Yalnızca manuel            |
 | Otomatik lint       | Evet (PostToolUse)       | Harici araçlar             |
-| Oturum belleği      | Evet (Hooklar + Skills) | Yalnızca Skills (durumsuz) |
+| Oturum belleği      | Evet (hook'lar + Skills) | Yalnızca Skills (durumsuz) |
 
 **OpenCode için geçici çözüm:** Harici otomasyon (shell script'ler, make hedefleri) kullanın veya topluluk plugin'lerini bekleyin.
 

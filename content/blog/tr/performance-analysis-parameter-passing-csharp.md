@@ -12,10 +12,10 @@ category: "Technology"
 faq:
   - q: "Yüksek performanslı senaryolarda C# parametre geçirme için hangi tür en hızlıdır?"
     a: "660 test senaryosuna dayanan BenchmarkDotNet ölçümlerine göre, readonly record struct ve ref struct türleri class ve record referans türlerini tutarlı biçimde geride bırakıyor. Value type'lar heap allocation'ı tamamen ortadan kaldırdığından GC baskısı oluşmuyor ve yoğun çağrı yapılan yollarda ortalama yürütme süresi belirgin şekilde düşüyor."
-  - q: "C#'ta metod parametreleri için struct mı, class mı kullanmalıyım?"
+  - q: "C#'ta metot parametreleri için struct mı, class mı kullanmalıyım?"
     a: "Veri küçükse (genellikle 16 byte'ın altında), değişmezse ve performans kritik kodda sık sık geçiriliyorsa struct türlerini (özellikle readonly struct veya readonly record struct) tercih edin. Nesne büyükse, paylaşımlıysa veya değiştiriliyorsa class ya da record referans türleri daha uygun; büyük bir struct'ı kopyalamak referans geçirmekten daha pahalıya gelebilir."
   - q: "BenchmarkDotNet, C# parametre geçirme performansını nasıl ölçüyor?"
-    a: "BenchmarkDotNet her test senaryosunu birden fazla kez çalıştırır (bu çalışmada senaryolu başına ortalama 11 iterasyon) ve ortalama yürütme süresi, standart sapma, medyan ve heap allocation'ı (Gen0 collection sayısı ve ayrılan byte miktarı) raporlar. Bu istatistiksel yaklaşım gürültüyü filtreler ve farklı tür kombinasyonları arasında güvenilir performans karşılaştırmaları sunar."
+    a: "BenchmarkDotNet her test senaryosunu birden fazla kez çalıştırır (bu çalışmada senaryo başına ortalama 11 iterasyon) ve ortalama yürütme süresi, standart sapma, medyan ve heap allocation'ı (Gen0 collection sayısı ve ayrılan byte miktarı) raporlar. Bu istatistiksel yaklaşım gürültüyü filtreler ve farklı tür kombinasyonları arasında güvenilir performans karşılaştırmaları sunar."
 ---
 
 Bir süre önce saniyede yüz binlerce istek işleyen yüksek verimli bir servisi profilliyordum. CPU profilleri makul görünüyordu, bellek tahsisleri de gayet iyiydi, ta ki sıcak yoldaki birkaç metodun sürekli Gen0 garbage collection tetiklediğini fark edene kadar. Sorunun kaynağı, üzerine hiç düşünmediğim bir şeydi: parametreleri nasıl geçirdiğim.
@@ -129,11 +129,11 @@ Sonuçlara geçmeden önce neyi ve nasıl ölçtüğümü açıklayayım.
 
 Bu benchmark'ların öne çıkan sonucu, 5 ve üzeri parametre sayısında struct tabanlı türlerin referans türlerini ne denli dramatik biçimde geride bırakması. Aradaki fark küçük bir marj değil, nanosaniyenin altında yürütme süresi ile ~4 ns arasındaki uçurum ve her çağrıda sıfır heap allocation yerine 32–48 byte tahsis edilmesi.
 
-**`struct` ve `readonly struct`**, tüm senaryolarda, özellikle küçük veri yapıları için mükemmel performans sergiledi. 3–4 parametrede 0,6–0,7 ns civarındasınız. 5 ve üzerine çıkıldığında JIT bir şeyler öğrenmiş gibi davranıyor; süreler 0,01–0,03 ns'ye düşüyor. Bir struct'a `readonly` eklemek ortalamada yüzde 5–10'luk ek kazanım sağlıyor, çünkü derleyici, değeri potansiyel olarak mutasyona uğratabilecek metodlara geçirildiğinde savunma amaçlı kopyalamayı atlayabiliyor.
+**`struct` ve `readonly struct`**, tüm senaryolarda, özellikle küçük veri yapıları için mükemmel performans sergiledi. 3–4 parametrede 0,6–0,7 ns civarındasınız. 5 ve üzerine çıkıldığında JIT akıllıca bir şey yapmaya başlıyor ve süreler 0,01–0,03 ns'ye düşüyor. Bir struct'a `readonly` eklemek ortalamada yüzde 5–10'luk ek kazanım sağlıyor, çünkü derleyici, değeri potansiyel olarak mutasyona uğratabilecek metotlara geçirildiğinde savunma amaçlı kopyalamayı atlayabiliyor.
 
 **`ref struct` ve `readonly ref struct`**, ref olmayan kardeşleriyle yaklaşık aynı performans bandında seyrediyor, üstelik heap'e kaçamama kısıtlamasını da beraberinde getiriyor. Parser ya da span tabanlı bir işlem hattı geliştiriyorsanız çoğu zaman tam olarak aradığınız şey bu: derleyici stack-only ömrü zorluyor ve buna uygun performans elde ediyorsunuz.
 
-**`record struct` ve `readonly record struct`**, 3–4 parametre aralığında (~0,57 ns) tutarlı biçimde en iyi performansı gösteren türler oldu, düz struct varyantlarını bile geride bıraktılar. Value semantics'in tüm avantajlarını taşıyorlar (sıfır allocation, stack depolama) ve üstüne değer tabanlı eşitlik ile değişmezliği bedava sunuyorlar. Küçük, değişmez bir parametre paketi gereken modern C# kodunun büyük bölümü için `readonly record struct` doğru yanıt.
+**`record struct` ve `readonly record struct`**, 3–4 parametre aralığında (~0,57 ns) tutarlı biçimde en iyi performansı gösteren türler oldu ve düz struct varyantlarını bile geride bıraktı. Value semantics'in tüm avantajlarını taşıyorlar (sıfır allocation, stack depolama) ve üstüne değer tabanlı eşitlik ile değişmezliği bedava sunuyorlar. Küçük, değişmez bir parametre paketi gereken modern C# kodunun büyük bölümü için `readonly record struct` doğru yanıt.
 
 ## Referans Türler
 
@@ -145,13 +145,13 @@ Referans türlerin hikâyesi performans açısından daha sade ve daha az heyeca
 
 ## Doğrudan Parametre Geçirme
 
-Üzerinde durmaya değer bir istisna var: sarmalayıcı tür kullanmadan parametreleri doğrudan geçirmek. Düşük parametre sayısında sıfır allocation ile 0,015–0,037 ns'ye ulaştı; genel olarak en hızlı seçenek. Bedeli ergonomi. 4–5 parametrenin ötesine geçince çıplak bir metot imzası okumayı zorlaştırıyor, yeniden düzenlemeyi güçleştiriyor ve hata yapmayı kolaylaştırıyor. Struct varyantları aradaki farkı o kadar hızlı kapatıyor ki `readonly record struct` içinde gruplandırmak neredeyse her zaman daha iyi bir tercih.
+Üzerinde durmaya değer bir istisna var: sarmalayıcı tür kullanmadan parametreleri doğrudan geçirmek. Düşük parametre sayısında sıfır allocation ile 0,015–0,037 ns'ye ulaştı ve genel olarak en hızlı seçenek oldu. Bedeli ergonomi. 4–5 parametrenin ötesine geçince çıplak bir metot imzası okumayı zorlaştırıyor, yeniden düzenlemeyi güçleştiriyor ve hata yapmayı kolaylaştırıyor. Struct varyantları aradaki farkı o kadar hızlı kapatıyor ki `readonly record struct` içinde gruplandırmak neredeyse her zaman daha iyi bir tercih.
 
 ## Pratik Öneriler
 
 Yukarıdaki sayılar, artık benim de uyguladığım birkaç somut kurala dönüşüyor:
 
-**Sıcak yolda 3–4 parametre için** `readonly record struct` türüne uzanın. ~0,57 ns yürütme süresi, sıfır allocation, yerleşik eşitlik ve temiz bir constructor syntax elde edersiniz. Ergonomi düz struct'tan daha iyi, performans ise karşılaştırılabilir düzeyde.
+**Sıcak yolda 3–4 parametre için** `readonly record struct` türünü tercih edin. ~0,57 ns yürütme süresi, sıfır allocation, yerleşik eşitlik ve temiz bir constructor syntax elde edersiniz. Ergonomi düz struct'tan daha iyi, performans ise karşılaştırılabilir düzeyde.
 
 **5 ve üzeri parametre için** tüm struct varyantları ~0,01–0,03 ns'de birleşiyor, bu artık ölçüm tabanı gürültüsü sayılabilecek bir aralık. Kısıtlamalarınıza uyan struct türünü seçin: geniş bir API'de değer olarak geçirmeniz gerekiyorsa `readonly struct`, stack-only ömrü garantilemek istiyorsanız `ref struct`.
 
@@ -163,6 +163,6 @@ Yukarıdaki sayılar, artık benim de uyguladığım birkaç somut kurala dönü
 
 C#'ta struct tabanlı ve referans türü parametre geçirme arasındaki uçurum, çoğu geliştiricinin beklediğinden çok daha büyük: 5 ve üzeri parametrede yürütme süresinde yaklaşık 200 kat, allocation yükünde ise yüzde 100'lük bir fark var. Bu fark tipik uygulama kodunda çoğunlukla görünmez, ama yüksek frekanslı yollarda çabucak yüzeye çıkıyor: parser'lar, serializer'lar, hesaplama yoğun döngüler ya da saniyede milyonlarca kez çağrılan her metot.
 
-İyi haber şu ki modern C# tür sistemi bunu yönetmek için tam anlamıyla hassas araçlar sunuyor. `readonly record struct`, vakaların büyük çoğunluğunda performans, değişmezlik ve geliştirici ergonomisinin buluşma noktası. Her varyanta ne zaman uzanacağınızı içselleştirdiğinizde, allocation-free sıcak yollar yazmak bir fedakârlık gibi değil, doğal varsayılan gibi hissettirecek.
+İyi haber şu ki modern C# tür sistemi bunu yönetmek için tam anlamıyla hassas araçlar sunuyor. `readonly record struct`, vakaların büyük çoğunluğunda performans, değişmezlik ve geliştirici ergonomisinin buluşma noktası. Hangi varyantı ne zaman kullanacağınızı içselleştirdiğinizde, allocation-free sıcak yollar yazmak bir fedakârlık gibi değil, doğal varsayılan gibi hissettirecek.
 
 Benchmark kaynak kodunun tamamına [.NET Fiddle](https://dotnetfiddle.net/cyCLlv) üzerinden ulaşabilirsiniz.

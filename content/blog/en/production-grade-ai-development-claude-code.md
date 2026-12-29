@@ -61,12 +61,12 @@ Claude will automatically configure everything based on your project. Come back 
 
 ### The Role of CLAUDE.md
 
-`CLAUDE.md` is the project instructions file that Claude Code reads at the start of every conversation. Claude starts fresh each session, but this file helps it "know" your project, understanding architectural decisions, code style, and common pitfalls to avoid.
+`CLAUDE.md` is the project instructions file that Claude Code reads at the start of every conversation. Claude starts fresh each session, but this file helps it "know" your project and understand its architectural decisions, code style, and common pitfalls to avoid.
 
 ### Common Mistakes and Solutions
 
-**Mistake #1: Writing Everything  
-**My first approach was a massive 160+ line CLAUDE.md file. The result? Claude constantly missed important information.
+**Mistake #1: Writing Everything**  
+My first approach was a massive 160+ line CLAUDE.md file. The result? Claude constantly missed important information.
 
 ```text
 Why this is wrong:
@@ -84,10 +84,10 @@ Why this is wrong:
 - Variable names should be camelCase
 ```
 
-ESLint,Biome and Prettier already handle this. Using Claude as a linter just fills up context unnecessarily.
+ESLint, Biome, and Prettier already handle this. Using Claude as a linter just fills up context unnecessarily.
 
-**The Right Approach: WHAT / WHY / HOW + Progressive Disclosure  
-**I use progressive disclosure for an effective CLAUDE.md structure:
+**The Right Approach: WHAT / WHY / HOW + Progressive Disclosure**  
+I use progressive disclosure for an effective CLAUDE.md structure:
 
 ```text
 CLAUDE.md (70-100 lines)            → Always read
@@ -102,7 +102,8 @@ CLAUDE.md (70-100 lines)            → Always read
 ```text
 # CLAUDE.md
 > **New to this project?** Run `./scripts/setup-claude.sh`
-## WHAT - Project Overview.NET 9.0 microservices ecosystem. Clean Architecture + CQRS.
+## WHAT - Project Overview
+.NET 9.0 microservices ecosystem. Clean Architecture + CQRS.
 ### Layer Structure (each service)
 Core/Domain/       → Entities, Enums (NO EF dependencies - keeps domain pure)
 Core/Application/  → CQRS handlers, DTOs (business logic lives here)
@@ -146,7 +147,11 @@ and easier testing.
 ### The Power of WHY Explanations
 
 ```text
-# Rule (without WHY)- No console.log# Rule (with WHY)- No console.log — *because it causes performance issues in production  and leaks sensitive data*
+# Rule (without WHY)
+- No console.log
+# Rule (with WHY)
+- No console.log — *because it causes performance issues in production
+and leaks sensitive data*
 ```
 
 When Claude knows “why,” it makes better decisions even in edge cases. If you say “don’t use console.log,” it won’t use it even during debugging. But if you say “it causes performance issues in production,” it understands that temporary use during development is acceptable.
@@ -171,11 +176,12 @@ When working with JSON files:
 
 **Why a global CLAUDE.md?** Instead of defining the same tools repeatedly in every project, I define them once in the global file and use them across all projects. Claude knows which tools it can use when working with JSON files and selects the appropriate one.
 
-**Pro Tip: Subagent Control  
-**Claude Code sometimes spawns Sonnet or Haiku subagents even for knowledge tasks. For higher quality output, add this line to your global CLAUDE.md:
+**Pro Tip: Subagent Control**  
+Claude Code sometimes spawns Sonnet or Haiku subagents even for knowledge tasks. For higher quality output, add this line to your global CLAUDE.md:
 
 ```text
-## Subagent PreferencesAlways launch opus subagents for knowledge-intensive tasks.
+## Subagent Preferences
+Always launch opus subagents for knowledge-intensive tasks.
 ```
 
 On large projects, the **Orchestrator + Subagents** combination works far more effectively than vanilla Claude Code.
@@ -215,7 +221,7 @@ Through trial and error, I noticed that well-functioning CLAUDE.md files share a
 
 **The most important thing I learned:** Instead of writing three paragraphs _describing_ your style, include one code snippet _showing_ it. Claude learns far better from examples. Also, put commands at the top of your file: Claude references them frequently.
 
-**How do we fit all this in 100 lines?** Write the _summary_ of each area in CLAUDE.md: detailed patterns, lengthy code examples, and comprehensive explanations live in separate files under `docs/claude/`. For example:
+**How do we fit all this in 100 lines?** Write the _summary_ of each area in CLAUDE.md. Detailed patterns, lengthy code examples, and comprehensive explanations live in separate files under `docs/claude/`. For example:
 
 -   CLAUDE.md: “Code style: `_camelCase` for private fields, `sealed` on public classes"
 -   `docs/claude/code-style.md`: 20+ lines of detailed examples, edge cases, anti-patterns
@@ -262,7 +268,11 @@ When context bloats:
 4.  Paste and continue
 
 ```text
-"We're working on the auth system.- LoginScreen completed- authSlice exists in Redux store- Now we'll do error handlingLet's continue."
+"We're working on the auth system.
+- LoginScreen completed
+- authSlice exists in Redux store
+- Now we'll do error handling
+Let's continue."
 ```
 
 ### Red Flags: When to Clear?
@@ -284,13 +294,17 @@ A `SCRATCHPAD.md` file at the project root:
 
 ```text
 # Scratchpad - External Memory
-## Current Task[Currently active task]
+## Current Task
+[Currently active task]
 ## Key Decisions Made
 | Decision | Why | Date |
 |----------|-----|------|
 | JWT (not session) | Mobile-first, offline support | 2024-01-15 |
-## Files Modified- file1.cs - Added X- file2.cs - Refactored Y
-## Notes for Next Session[Important notes for the next session]
+## Files Modified
+- file1.cs - Added X
+- file2.cs - Refactored Y
+## Notes for Next Session
+[Important notes for the next session]
 ```
 
 **Workflow:**
@@ -309,8 +323,10 @@ A `SCRATCHPAD.md` file at the project root:
 - [x] User service - CRUD endpoints
 ## Current
 - [ ] Payment integration - Stripe setup
-## Decisions- Used repository pattern for data access (testability)
-## Next Session Notes- Stripe webhook signature verification pending
+## Decisions
+- Used repository pattern for data access (testability)
+## Next Session Notes
+- Stripe webhook signature verification pending
 ```
 
 This pattern is especially powerful when combined with `git commit`: progress.txt is updated and committed at the end of each iteration. Future iterations have full context through the git history + progress.txt combination.
@@ -320,7 +336,10 @@ This pattern is especially powerful when combined with `git commit`: progress.tx
 OpenContext enables you to share knowledge across multiple projects.
 
 ```bash
-npm install -g @aicontextlab/cli/opencontext-context  /opencontext-search   /opencontext-create   
+npm install -g @aicontextlab/cli
+/opencontext-context
+/opencontext-search
+/opencontext-create
 ```
 
 My global MCP configuration (`~/.claude/mcp.json`):
@@ -345,18 +364,18 @@ Claude Code Indexer is a multi-language code indexing tool that works with a **g
 **Smart File Management:**
 
 -   Automatically ignores `node_modules/` and `.git/` directories
--   Respects `.gitignore` rules, doesn't index unnecessary files
+-   Respects `.gitignore` rules and doesn't index unnecessary files
 -   This enables fast and efficient operation even on large projects
 
 **Core Capabilities:**
 
 -   **Multi-keyword Search**: Search with multiple keywords
 -   **Semantic Indexing**: Understands code relationships through graph structure
--   **LLM Memory**: Stores Claude’s previous analyses, no need to re-analyze the same file
+-   **LLM Memory**: Stores Claude’s previous analyses, so there is no need to re-analyze the same file
 -   **Coding Patterns & Best Practices**: Stores patterns and best practices you’ve established for the project
 -   **Critical Components**: Identifies and prioritizes critical components in the project
 
-**MCP Integration:** Works as a native MCP server with Claude Desktop. Installation is automated. No manual configuration needed.
+**MCP Integration:** Works as a native MCP server with Claude Desktop. Installation is automated, with no manual configuration needed.
 
 **Why I use it:** Claude doesn’t need to rediscover the codebase every session. Analyses from previous sessions, established patterns, and architectural insights are preserved. This saves significant time, especially on large projects.
 
@@ -382,7 +401,7 @@ The real power of Claude Code lies in plugins. Here’s the distribution of plug
 | `kotlin-lsp`     | Kotlin     | Android native development           |
 | `lua-lsp`        | Lua        | Neovim config, game scripting        |
 
-**Without LSP** Claude sees code as just text. **With LSP** it detects type errors, missing imports, unused variables, everything.
+**Without LSP** Claude sees code as just text. **With LSP** it detects everything: type errors, missing imports, unused variables.
 
 ### Development Workflow Plugins
 
@@ -448,7 +467,7 @@ An agent is a Claude instance specialized for a specific task. It’s defined by
 
 **3\. Tool Restrictions**: Security layers like preventing a debugger agent from having file deletion permissions.
 
-**4\. Focused Context**: The agent’s system prompt focuses only on its own domain, context doesn’t fill with unnecessary information.
+**4\. Focused Context**: The agent’s system prompt focuses only on its own domain, so context doesn’t fill with unnecessary information.
 
 ### Agent Categories in Backend Project
 
@@ -492,15 +511,19 @@ An agent is a Claude instance specialized for a specific task. It’s defined by
 ### Agent File Structure
 
 ```text
----name: c-sharp-prodescription: Write idiomatic C
-# code with modern language features.tools: Read, Write, Edit, Bashmodel: sonnet---You are a C
-# and .NET expert specializing in modern, performant enterprise applications.
-## Focus Areas- Modern C
-# features (C
-# 12/13) - primary constructors, collection expressions- Async/await patterns, Task Parallel Library- Clean Architecture, CQRS, Mediator patterns
+---
+name: c-sharp-pro
+description: Write idiomatic C# code with modern language features.
+tools: Read, Write, Edit, Bash
+model: sonnet
+---
+You are a C# and .NET expert specializing in modern, performant enterprise applications.
+## Focus Areas
+- Modern C# features (C# 12/13) - primary constructors, collection expressions
+- Async/await patterns, Task Parallel Library
+- Clean Architecture, CQRS, Mediator patterns
 ## Approach
-1. Leverage C
-# language features for concise, expressive code
+1. Leverage C# language features for concise, expressive code
 2. Apply SOLID principles and Domain-Driven Design
 3. Use async/await properly - avoid blocking calls
 ```
@@ -522,7 +545,7 @@ The advantage of this approach:
 
 -   **“Always do”** shows the agent where it can act confidently
 -   **“Ask first”** defines gray areas: risky but sometimes necessary operations
--   **“Never do”** draws hard lines: critical for destructive actions
+-   **“Never do”** draws hard lines, which is critical for destructive actions
 
 For example, here’s how I define boundaries for my `test-agent`:
 
@@ -545,10 +568,15 @@ tools: Read, Write, Edit, Bash
 model: sonnet
 ---
 You are an expert [role] for this project.
-## Your Role- You specialize in [specific domain]- You understand [relevant patterns/technologies]- Your output: [what you produce]
+## Your Role
+- You specialize in [specific domain]
+- You understand [relevant patterns/technologies]
+- Your output: [what you produce]
 ## Project Knowledge
 - **Tech Stack:** [technologies with versions]
-- **Key Directories:**  - `src/` – [what's here]  - `tests/` – [what's here]
+- **Key Directories:**
+  - `src/` – [what's here]
+  - `tests/` – [what's here]
 ## Commands You Can Use
 - **Build:** `npm run build`
 - **Test:** `npm test`
@@ -602,7 +630,7 @@ npx ctx7 skills install [skill]
 **Development Best Practices:**
 
 -   `vercel-react-best-practices`: React and Next.js performance optimization patterns. Provides guidance on memoization, lazy loading, and bundle optimization.
--   `react-native-best-practices` (Callstack): Production-tested optimization skills for React Native and Expo. Years of experience from the Callstack team: startup time, re-renders, list performance, memory management. Why I use this skill pack: Mobile performance issues typically fall into the same patterns: FlatList virtualization, memoization strategies, Hermes optimizations. Instead of doing the same research every time, I can quickly apply proven solutions.
+-   `react-native-best-practices` (Callstack): Production-tested optimization skills for React Native and Expo. Years of experience from the Callstack team: startup time, re-renders, list performance, memory management. I use this skill pack because mobile performance issues typically fall into the same patterns: FlatList virtualization, memoization strategies, Hermes optimizations. Instead of doing the same research every time, I can quickly apply proven solutions.
 
 **UI/UX:**
 
@@ -634,7 +662,7 @@ The main reason I use Claudeception: **Claude starts fresh every session**. A no
 
 ### What is MCP?
 
-Model Context Protocol: A protocol that adds external tools to Claude.
+Model Context Protocol is a protocol that adds external tools to Claude.
 
 ### Project-Local MCP
 
@@ -805,7 +833,7 @@ When coding AFK (Away From Keyboard), especially in autonomous loops like Ralph,
 docker sandbox run claude
 ```
 
-This command runs Claude Code inside a container: your project files are mounted but access to home directory, SSH keys, and system files is blocked. Optional for HITL (Human-in-the-loop) coding, but a critical security layer for autonomous loops running overnight.
+This command runs Claude Code inside a container. Your project files are mounted, but access to home directory, SSH keys, and system files is blocked. Optional for HITL (Human-in-the-loop) coding, but a critical security layer for autonomous loops running overnight.
 
 ## Section 10: Speckit (Structured Feature Development)
 
@@ -821,17 +849,19 @@ A 5-step workflow for complex features:
 
 ### Constitution
 
-A file that defines project principles: non-negotiable rules:
+A file that defines project principles, that is, non-negotiable rules:
 
 ```text
 # .specify/memory/constitution.md
 ## Non-Negotiable Principles
-### I. Clean Architecture & Layer SeparationEvery service MUST follow the four-layer structure with strict dependency rules:
+### I. Clean Architecture & Layer Separation
+Every service MUST follow the four-layer structure with strict dependency rules:
 - **Domain Layer**: Entities, Enums. MUST NOT reference EF Core.
 - **Application Layer**: CQRS handlers, DTOs. MUST only depend on Domain.
 - **Infrastructure Layer**: EF Core, Repositories.
 - **Presentation Layer**: WebApi, Controllers. Thin layer.
-### II. CQRS Pattern EnforcementAll data operations MUST follow Command-Query Responsibility Segregation.
+### II. CQRS Pattern Enforcement
+All data operations MUST follow Command-Query Responsibility Segregation.
 ### III. Build-Test-Commit Workflow (NON-NEGOTIABLE)
 No code changes may be committed without passing verification:
 1. **Build**: `dotnet build` MUST succeed with zero errors
@@ -843,8 +873,11 @@ No code changes may be committed without passing verification:
 - File-scoped namespaces
 - Explicit types (avoid `var`)
 - Public classes: `sealed` unless designed for inheritance
-### V. Simplicity & YAGNI- Only make changes directly requested- Do not add features beyond scope- Three similar lines 
-> premature abstraction- Delete unused code completely
+### V. Simplicity & YAGNI
+- Only make changes directly requested
+- Do not add features beyond scope
+- Three similar lines > premature abstraction
+- Delete unused code completely
 ```
 
 ### When to Use Speckit?
@@ -863,7 +896,8 @@ Define frequently used workflows as commands.
 **/git-pr: Commit, Push, PR**
 
 ```text
-# .claude/commands/git-pr.mdCommit staged changes, push to remote, and create a pull request.
+# .claude/commands/git-pr.md
+Commit staged changes, push to remote, and create a pull request.
 ## Steps
 1. Run `git status` to see changes
 2. Run `git diff --staged` to review staged changes
@@ -871,13 +905,19 @@ Define frequently used workflows as commands.
 4. Create commit with semantic message
 5. Push to remote with `-u` flag
 6. Create PR using `gh pr create`
-## Commit Formattype(scope): descriptionCo-Authored-By: Claude <noreply@anthropic.com>
+## Commit Format
+type(scope): description
+Co-Authored-By: Claude <noreply@anthropic.com>
 ```
 
 **/git-fix-issue: Fetch and Fix Issue**
 
 ```text
-# .claude/commands/git-fix-issue.md---args: issue_number---Fetch GitHub issue and implement the fix.
+# .claude/commands/git-fix-issue.md
+---
+args: issue_number
+---
+Fetch GitHub issue and implement the fix.
 ## Steps
 1. Fetch issue: `gh issue view $ARGUMENTS`
 2. Create branch: `git checkout -b fix/issue-{number}`
@@ -936,7 +976,7 @@ For a new developer:
 
 ## Section 13: Advanced Tools That Extend the Ecosystem
 
-So far we’ve covered the basic configuration of Claude Code. In this section, I’m introducing community tools that take the ecosystem to the next level: for autonomous coding, persistent memory, and visual workflow design:
+So far we’ve covered the basic configuration of Claude Code. In this section, I’m introducing community tools that take the ecosystem to the next level with autonomous coding, persistent memory, and visual workflow design:
 
 ### Auto-Claude: Autonomous Multi-Agent Framework
 
@@ -1025,7 +1065,7 @@ One of the biggest productivity gains comes from using community resources. Two 
 | **Skills**    | Reusable knowledge modules                                |
 | **Templates** | Complete project setups (React, Next.js, .NET, etc.)      |
 
-**Why it matters:** Instead of writing every agent and command from scratch, start with battle-tested templates. The platform includes 30+ company stacks (OpenAI, Stripe, AWS, GitHub), configurations proven in production.
+**Why it matters:** Instead of writing every agent and command from scratch, start with battle-tested templates. The platform includes 30+ company stacks (OpenAI, Stripe, AWS, GitHub) with configurations proven in production.
 
 **Additional tools:**
 
@@ -1123,7 +1163,7 @@ Claude will ask discovery questions:
 -   Which language/framework?
 -   What’s the MVP scope?
 
-Then it creates everything: constitution, CLAUDE.md, agents, commands, and helps you start your first feature with Speckit.
+Then it creates everything (constitution, CLAUDE.md, agents, commands) and helps you start your first feature with Speckit.
 
 **For Existing Projects:**
 
@@ -1171,7 +1211,7 @@ When properly configured, Claude Code can radically transform your software deve
 
 **Key takeaways:**
 
-1.  **CLAUDE.md should be short and concise**: supported with WHY
+1.  **CLAUDE.md should be short and concise**, supported with WHY
 2.  **Context management is critical**: quality starts degrading at 20–40%
 3.  **External memory is essential**: use SCRATCHPAD and OpenContext
 4.  **The plugin ecosystem is powerful**: LSP + workflow + integration
@@ -1180,7 +1220,7 @@ When properly configured, Claude Code can radically transform your software deve
 7.  **Browser automation is necessary for testing**: Dev-browser, agent-browser
 8.  **Speckit for complex features**: structured development
 
-Adapt this configuration to your own projects. Every project is different: the important thing is to understand the patterns and customize them to your needs.
+Adapt this configuration to your own projects. Every project is different. The important thing is to understand the patterns and customize them to your needs.
 
 ## Resources
 

@@ -21,9 +21,9 @@ faq:
 
 Every .NET developer eventually hits the same wall: you have API keys, database connection strings, and passwords scattered across `appsettings.json` files, environment variables, and maybe even hardcoded somewhere you would rather not admit. You know it is not sustainable. You know it is not secure. But wiring up a proper secrets management solution always feels like it should be simpler than it actually is.
 
-I hit that wall while working on a microservice architecture running on Google Cloud. Google's own Secret Manager client library works fine on its own, but getting it to play nicely with .NET's `IConfiguration` system -- the thing your entire application already depends on for configuration -- was more friction than I wanted. Especially when you multiply that friction across multiple services, multiple environments, and multiple regions.
+I hit that wall while working on a microservice architecture running on Google Cloud. Google's own Secret Manager client library works fine on its own, but getting it to play nicely with .NET's `IConfiguration` system, the thing your entire application already depends on for configuration, was more friction than I wanted. Especially when you multiply that friction across multiple services, multiple environments, and multiple regions.
 
-So I built a library to fix it. CSharpEssentials.GcpSecretManager bridges Google Cloud Secret Manager and .NET's configuration system so that secrets show up exactly like values from `appsettings.json`. No special access patterns, no custom service registrations -- just the standard `IConfiguration` interface your code already uses.
+So I built a library to fix it. CSharpEssentials.GcpSecretManager bridges Google Cloud Secret Manager and .NET's configuration system so that secrets show up exactly like values from `appsettings.json`. No special access patterns, no custom service registrations, just the standard `IConfiguration` interface your code already uses.
 
 ## What the Library Offers
 
@@ -172,11 +172,11 @@ There are a few levers you can pull to keep startup times low. Increase `BatchSi
 
 ## Security Tips
 
-On the security side, use service accounts with minimal permissions -- `secretmanager.secretAccessor` is usually all you need. Create separate service accounts per environment so a compromised dev credential cannot read production secrets. Organize your secret names with environment-based prefixes (`prod_`, `staging_`, `dev_`) and service-based prefixes (`auth_`, `payment_`, `email_`) to keep things manageable as your secret count grows.
+On the security side, use service accounts with minimal permissions. `secretmanager.secretAccessor` is usually all you need. Create separate service accounts per environment so a compromised dev credential cannot read production secrets. Organize your secret names with environment-based prefixes (`prod_`, `staging_`, `dev_`) and service-based prefixes (`auth_`, `payment_`, `email_`) to keep things manageable as your secret count grows.
 
 ## Wrapping Up
 
-CSharpEssentials.GcpSecretManager takes the friction out of using Google Cloud Secret Manager in .NET applications. Whether you are running a single web app or orchestrating dozens of microservices across regions, the configuration options scale with your architecture. The library is open source and actively maintained -- contributions and issue reports are welcome.
+CSharpEssentials.GcpSecretManager takes the friction out of using Google Cloud Secret Manager in .NET applications. Whether you are running a single web app or orchestrating dozens of microservices across regions, the configuration options scale with your architecture. The library is open source and actively maintained. Contributions and issue reports are welcome.
 
 ## Links
 

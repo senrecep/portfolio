@@ -343,7 +343,7 @@ Don't try to build a whole hook ecosystem at once. These three are enough to beg
 
 ### Advanced: Architecture Guard
 
-In my backend project this is the hook I'd keep if I could keep only one. On every file change it checks for Clean Architecture layer violations. An EF Core import in the Domain layer or an Infrastructure reference in the Application layer gets caught and blocked.
+In my backend project this is the hook I'd keep if I could keep only one. On every file change it checks for Clean Architecture layer violations. An EF Core import in the Domain layer or an Infrastructure reference in the Application layer gets caught and blocked. Domain-specific hooks like this protect the project's architecture from the AI's mistakes.
 
 ## Section 7: Custom Agents: Specialists You Define Once
 
@@ -481,7 +481,7 @@ When I started orchestrating AI, nobody warned me that generating code would sto
 
 Attention doesn't scale the way agents do. Once review costs more than generation, you start skimming, and skimming slides into trusting. Sooner or later something broken reaches production and it turns out "done" was never verified.
 
-Seen this way, the earlier sections are all about verification. Hooks (Section 6) are verification that runs automatically. Tests are verification that runs while your attention is elsewhere. The Plan-Execute-Verify loop from Section 5 works because the Verify step is a routine, so nobody has to rescue it with heroics. Generation stopped being my limit a while ago; what limits me now is how much I can verify before I burn out.
+Seen this way, the earlier sections are all about verification. Hooks (Section 6) are verification that runs automatically. Tests are verification that runs while your attention is elsewhere. The Plan-Execute-Verify loop from Section 5 works because the Verify step is a routine, so nobody has to rescue it with heroics. Generation stopped being the limit a while ago; what limits you now is how much you can verify before you burn out.
 
 ### The Question to Ask First: Where Is My Oracle?
 
@@ -526,7 +526,7 @@ You pay once: the first fix and about ten minutes to make it permanent. After th
 
 Skip this step and you keep paying. A model working in your codebase every day has dozens of recurring failure modes. If each one resurfaces even occasionally, your day goes to fixing mistakes you've already fixed, and it never gets better, because none of those fixes were saved anywhere.
 
-The model doesn't learn between sessions. Your hooks, tests and CLAUDE.md do: they pile up and get sharper, and six months in the setup is barely recognizable. In practice that's what people mean by a self-learning system.
+The model doesn't learn between sessions. Your hooks, tests and CLAUDE.md do: they pile up and get sharper, and six months in the setup is barely recognizable. In practice that's what people mean by a self-learning system: it's the harness that gets smarter.
 
 All that accumulation needs a counterweight, because prompt rules go stale. A CLAUDE.md line written to stop a mistake two model versions ago may now be noise, or a constraint the current model follows too literally. Every few months, read through your rules and ask of each one whether it still prevents something you've seen recently. If it doesn't, delete it and watch whether the mistake comes back. Hooks and tests can stay, since they cost nothing when they don't fire; prompt rules cost attention on every message.
 
@@ -552,13 +552,13 @@ This changes two things in practice.
 - **Keep a run log.** Have the agent maintain a file: what's done, what remains, what went wrong and how it was handled. If the run is interrupted, a fresh agent can pick it up from this file instead of starting over.
 - **Set budgets up front.** Time, tokens, scope. An instruction like "if tests still fail after three attempts on the same issue, stop and write down what you know" is far better than letting the agent grind all night on a dead end.
 
-Plan long tasks on the assumption that something will go wrong halfway through.
+Plan long tasks on the assumption that something will go wrong halfway through, so the run can survive it when it does.
 
 ## Section 14: Parallelism Done Right
 
 ### Agent Count Is Not a Multiplier
 
-It's tempting to think 10 agents = 10x speed. Point 10 agents at the same part of a codebase and something else happens. Each agent needs a coherent picture of the code to make a correct change, and while it's building that picture another agent is changing the code underneath it. They overwrite each other's work and break each other's assumptions, and you spend the evening untangling it. Ten agents, and you're slower than with one.
+It's tempting to think 10 agents = 10x speed. Point 10 agents at the same part of a codebase and something else happens. Each agent needs a coherent picture of the code to make a correct change, and while it's building that picture another agent is changing the code underneath it. They overwrite each other's work and break each other's assumptions, and you spend the evening untangling it. Ten agents, zero speedup.
 
 Parallelism works when it follows the dependency graph of the work:
 
@@ -569,7 +569,7 @@ Parallelism works when it follows the dependency graph of the work:
 
 Reading has no side effects, so research is the one place you can parallelize without any ceremony. I keep coming back to one pattern: give the same question to two or three agents separately, then have another agent compare their reports.
 
-Most of what I learn comes from that comparison. If the reports disagree, something there is probably ambiguous or broken, and I go look myself. If they agree, I count it as moderate evidence, not proof, because models trained on similar data share blind spots and can be confidently wrong in the same way.
+Most of what I learn comes from that comparison. If the reports disagree, that's a strong signal that something there is ambiguous or broken, and I go look myself. If they agree, I count it as moderate evidence, not proof, because models trained on similar data share blind spots and can be confidently wrong in the same way.
 
 Also, don't parallelize until the single-agent loop works. If the direction is wrong, more agents only get you to the wrong place sooner. Get the system right first (context, verification, checkpoints), and then parallelism multiplies something that already works.
 
@@ -636,7 +636,7 @@ Most of it comes back to the idea from Section 1, thinking like a CTO: you plan,
 
 None of this is settled methodology. Nobody in the industry knows yet how software should be built this way. What you've read is the set of practices that survived months of my daily use, and some of it will look naive within a year. Oddly, I find that encouraging. Twenty years of experience buys a smaller head start here than it ever has, because everyone is learning this way of working from roughly the same starting line.
 
-You could fairly ask whether smarter models will make all this setup unnecessary. I don't think so. Smarter models raise the ceiling on what you can delegate, and everything in this article (verification, context discipline, checkpoints) is what lets you actually delegate it. So I expect the gap between people who build systems and people who only type prompts to keep growing.
+You could fairly ask whether smarter models will make all this setup unnecessary. I'd bet on the opposite. Smarter models raise the ceiling on what you can delegate, and everything in this article (verification, context discipline, checkpoints) is what lets you actually delegate it. So I expect the gap between people who build systems and people who only type prompts to keep growing.
 
 The system does change shape as models improve, though. Smarter models need less instruction: fewer rules, shorter prompts, more room on creative work. They need just as much verification, because more delegation means more output nobody has checked yet. If I had to sum up how my own setup has moved since I first wrote this: the prompt layer shrinks, and the verification layer grows.
 
