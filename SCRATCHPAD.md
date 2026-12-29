@@ -84,3 +84,11 @@
 - GA panel (property `senrecep.com` 476713141) set on 2026-12-23: event data retention 14 months, key events `cv_download` + `contact_click`, event-scoped dimension "Event label" (`event_label`), Search Console link to the `senrecep.com` domain property. Clarity-GA integration was already connected.
 - The duplicate Clarity tag was removed from GTM (version 4, live). The container is now empty; the site loads Clarity itself. Version 3 has the old tag if it is ever needed.
 - Search Console reports already show in the GA menu.
+
+## 2026-12-29 · Blog pass, cards, skills, SEO/GEO
+- All EN/TR posts edited with yontu / yontu-english and compared with their older versions; drift repaired mainly in `stop-writing-code…` and `production-grade…`. Lost line breaks in the code blocks of `production-grade…` restored.
+- Cards in 13 locales: playreel, Samyeli, two gists (safer skill installs, cloudflare-product-picker), GeaStack counts, yontu text.
+- Skills in `profile.json` follow the CV: 5 groups, plain string items. FAQ answer, `llms.txt`, `llms-full.txt` and `knowsAbout` are generated from them.
+- `/resume` and `/privacy` had a canonical like `/tr-TR` (does not exist); fixed with the `path` option of `buildMetadataWithAbsoluteUrls`.
+- `public/files/cv.pdf` is the 2026-12-07 CV.
+- OG banners: open `/og-preview`, screenshot `#og-banner` per language, `cwebp -q 90`. Redo them when title or `about` changes.
