@@ -5,13 +5,17 @@ export const dynamic = "force-static";
 
 export function GET() {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  const { personalInfo, projects, blogPosts, socialLinks } = profile;
+  const { personalInfo, skills, projects, blogPosts, socialLinks } = profile;
 
   const projectLines = projects
     .map(
       (p) =>
         `- ${p.projectUrl ? `[${p.title}](${p.projectUrl})` : p.title}: ${p.description}`,
     )
+    .join("\n");
+
+  const skillLines = skills
+    .map((c) => `- ${c.name}: ${c.items.join(", ")}`)
     .join("\n");
 
   const localPosts = getAllBlogPosts("en");
@@ -55,6 +59,10 @@ RSS Feed: ${siteUrl}/feed.xml
 - [Portfolio](${siteUrl}/en): Homepage with skills, projects, and blog posts
 - [Resume](${siteUrl}/en/resume): Full CV and work experience
 - [CV PDF](${siteUrl}${personalInfo.cv.url}): Downloadable resume
+
+## Skills
+
+${skillLines}
 
 ## Projects
 

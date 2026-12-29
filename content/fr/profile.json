@@ -16,159 +16,64 @@
   },
   "skills": [
     {
-      "name": "IA, agents et automatisation",
-      "icon": "brain",
-      "items": [
-        {
-          "name": "Frameworks d'IA agentique (ex. AutoGen)",
-          "level": "Avancé",
-          "levelType": "proficient",
-          "icon": "bot"
-        },
-        {
-          "name": "Intégration et fine-tuning de LLM",
-          "level": "Expert",
-          "levelType": "expert",
-          "icon": "sparkles"
-        },
-        {
-          "name": "Vector DB et systèmes de cache sémantique",
-          "level": "Avancé",
-          "levelType": "proficient",
-          "icon": "search"
-        },
-        {
-          "name": "Workflows IA et automatisation",
-          "level": "Expert",
-          "levelType": "expert",
-          "icon": "workflow"
-        },
-        {
-          "name": "Stratégies d'optimisation automatisée des coûts",
-          "level": "Avancé",
-          "levelType": "proficient",
-          "icon": "trending-down"
-        }
-      ]
-    },
-    {
-      "name": "Architecture et backend",
+      "name": "Langages et frontend",
       "icon": "code",
       "items": [
-        {
-          "name": ".NET & C#",
-          "level": "Expert",
-          "levelType": "expert",
-          "icon": "code-2"
-        },
-        {
-          "name": "Microservices et Domain-Driven Design (DDD)",
-          "level": "Expert",
-          "levelType": "expert",
-          "icon": "blocks"
-        },
-        {
-          "name": "Node.js et Nest.js",
-          "level": "Avancé",
-          "levelType": "proficient",
-          "icon": "server"
-        },
-        {
-          "name": "Go (Golang)",
-          "level": "Notions",
-          "levelType": "familiar",
-          "icon": "code-2"
-        }
+        "C#",
+        "SQL",
+        "TypeScript",
+        "Go",
+        "React",
+        "React Native",
+        "Next.js"
       ]
     },
     {
-      "name": "Données et messagerie",
-      "icon": "database",
+      "name": "Backend",
+      "icon": "server",
       "items": [
-        {
-          "name": "PostgreSQL",
-          "level": "Expert",
-          "levelType": "expert",
-          "icon": "database"
-        },
-        {
-          "name": "Redis",
-          "level": "Expert",
-          "levelType": "expert",
-          "icon": "zap"
-        },
-        {
-          "name": "RabbitMQ",
-          "level": "Expert",
-          "levelType": "expert",
-          "icon": "message-square"
-        },
-        {
-          "name": "MongoDB",
-          "level": "Avancé",
-          "levelType": "proficient",
-          "icon": "leaf"
-        },
-        {
-          "name": "Elasticsearch",
-          "level": "Avancé",
-          "levelType": "proficient",
-          "icon": "search"
-        }
+        ".NET",
+        "ASP.NET Core",
+        ".NET Aspire",
+        "Entity Framework Core",
+        "REST API",
+        "Webhooks",
+        "RabbitMQ",
+        "YARP",
+        "OpenTelemetry",
+        "Microservices",
+        "SOLID",
+        "DDD",
+        "CQRS",
+        "Clean Architecture",
+        "TDD"
       ]
     },
     {
-      "name": "Cloud Native & DevOps",
+      "name": "Données",
+      "icon": "database",
+      "items": ["PostgreSQL (pgvector)", "Redis", "Elasticsearch", "MongoDB"]
+    },
+    {
+      "name": "Cloud et DevOps",
       "icon": "cloud",
       "items": [
-        {
-          "name": "Google Cloud Platform (GCP)",
-          "level": "Avancé",
-          "levelType": "proficient",
-          "icon": "cloud"
-        },
-        {
-          "name": "Docker et conteneurisation",
-          "level": "Avancé",
-          "levelType": "proficient",
-          "icon": "container"
-        },
-        {
-          "name": "Architecture de pipelines CI/CD",
-          "level": "Avancé",
-          "levelType": "proficient",
-          "icon": "git-branch"
-        },
-        {
-          "name": "Kubernetes (K8s)",
-          "level": "Avancé",
-          "levelType": "proficient",
-          "icon": "ship"
-        }
+        "Docker",
+        "Cloud Run",
+        "Kubernetes (GKE, Helm)",
+        "OpenTofu",
+        "GitHub Actions",
+        "CircleCI",
+        "Fastlane"
       ]
     },
     {
-      "name": "Frontend et couche API",
-      "icon": "monitor",
+      "name": "IA et agents",
+      "icon": "brain",
       "items": [
-        {
-          "name": "TypeScript",
-          "level": "Expert",
-          "levelType": "expert",
-          "icon": "code"
-        },
-        {
-          "name": "Next.js",
-          "level": "Avancé",
-          "levelType": "proficient",
-          "icon": "triangle"
-        },
-        {
-          "name": "Conception d'API",
-          "level": "Expert",
-          "levelType": "expert",
-          "icon": "share-2"
-        }
+        "Claude Code (hooks, subagents)",
+        "Intégration de LLM (OpenAI, Gemini)",
+        "Recherche vectorielle (pgvector)"
       ]
     }
   ],
@@ -207,7 +112,7 @@
     {
       "title": "Easyapp",
       "year": "2022",
-      "description": "Une plateforme no-code propulsée par l'IA pour créer et monétiser des mini apps mobiles, accessibles par un simple lien, sans téléchargement. L'utilisateur décrit son activité et l'IA génère en moins d'une minute une app prête pour la production, avec notifications push, programmes de fidélité, paiements in-app, prise de rendez-vous et plus de 20 autres services intégrés. La plateforme dispose de son propre app store, réparti en 16 catégories. J'ai dirigé l'architecture et le développement de l'infrastructure microservices, qui sert plus de 250 000 utilisateurs.",
+      "description": "Une plateforme no-code propulsée par l'IA pour créer et monétiser des mini apps mobiles, accessibles par un simple lien, sans téléchargement. L'utilisateur décrit son activité et l'IA génère en une minute environ une app prête pour la production, avec notifications push, programmes de fidélité, paiements in-app, prise de rendez-vous et plus de 20 autres services intégrés. La plateforme dispose de son propre app store, réparti en 16 catégories. J'ai dirigé l'architecture et le développement de l'infrastructure microservices, qui sert plus de 250 000 utilisateurs.",
       "projectUrl": "https://easyapp.ai",
       "flagship": true,
       "tags": ["AI", "Mobile", "No-Code"],
@@ -333,7 +238,7 @@
     {
       "title": "yontu",
       "year": "2026",
-      "description": "Un humaniseur de textes turcs, un linter d'orthographe et de ponctuation selon la TDK et un guide de style pour agents IA. Il repère les tournures typiques de l'IA et de la traduction dans les textes turcs, les vérifie selon les règles de la TDK et adapte la formulation à l'un des 28 genres. Il est livré sous forme d'agent skill, de CLI Python hors ligne sans dépendances et de serveur MCP écrit à la main, en stdio ou en HTTP. Un contrôle de fidélité rejette toute réécriture qui ajoute un nombre, une date, un nom ou une URL. Des plugins couvrent Claude Code, Codex, Copilot et d'autres, et une variante, yontu-english, traite la prose anglaise. Un corpus associé de textes écrits par des humains et par des modèles, yontu-derlem, sert à calibrer le linter.",
+      "description": "Un humaniseur de textes turcs, un linter d'orthographe et de ponctuation selon la TDK et un guide de style pour agents IA. Il repère les tournures typiques de l'IA et de la traduction dans les textes turcs, les vérifie selon les règles de la TDK et adapte la formulation à l'un des 28 genres. Il est livré sous forme d'agent skill, de CLI Python hors ligne sans dépendances et de serveur MCP écrit à la main, en stdio ou en HTTP. Un contrôle de fidélité rejette toute réécriture qui ajoute un nombre, une date, un nom ou une URL. Il avertit aussi quand une réécriture supprime l'un de ces éléments, intervertit deux valeurs ou modifie une négation. Des plugins couvrent Claude Code, Codex, Copilot et d'autres, et une variante, yontu-english, traite la prose anglaise. Un corpus associé de textes écrits par des humains et par des modèles, yontu-derlem, sert à calibrer le linter.",
       "projectUrl": "https://github.com/senrecep/yontu",
       "tags": ["Python", "MCP", "Linter", "Agent Skills", "NLP", "Turkish"],
       "imageUrl": "/images/projects/yontu.svg",
@@ -372,6 +277,30 @@
       "tags": ["Go", "CLI", "Claude Code", "Developer Tools"],
       "imageUrl": "/images/projects/ccpulse.webp",
       "layer": "ai"
+    },
+    {
+      "title": "playreel",
+      "year": "2026",
+      "description": "Un plugin Claude Code gratuit pour les jeux dans le navigateur. Vous dites ce qui ne va pas avec des mots simples, comme « on dirait du plastique » ou « c'est lent ». Claude trouve la technique, l'ajoute, joue au jeu à l'aide d'un script et vous montre des images avant et après. Ces solutions sont écrites pour three.js. Le plugin peut aussi démarrer un nouveau jeu avec three.js, Phaser ou Godot, créer des vidéos à partir de code et réunir des assets gratuits en notant leurs licences. Licence MIT.",
+      "projectUrl": "https://github.com/senrecep/playreel",
+      "tags": [
+        "Claude Code",
+        "Plugin",
+        "Three.js",
+        "Game Development",
+        "Open Source"
+      ],
+      "imageUrl": "/images/projects/playreel.svg",
+      "layer": "ai"
+    },
+    {
+      "title": "Samyeli",
+      "year": "2026",
+      "description": "Un voyage dans le désert en 3D, jouable dans le navigateur, en turc et en anglais. Vous traversez à pied un vaste désert, surveillez votre eau, votre nourriture, votre sommeil et votre température corporelle, attendez la fin des tempêtes de sable et explorez un cargo enfoui dans le sable ainsi qu'un temple avec des salles souterraines et une énigme de lumière. Le rendu utilise three.js sur WebGPU, avec WebGL 2 en solution de repli. Le sable et le tissu sont écrits en C et s'exécutent en WebAssembly. Le jeu se joue au clavier, au tactile ou à la manette.",
+      "projectUrl": "https://samyeli.senrecep.com/",
+      "tags": ["Three.js", "WebGPU", "WebAssembly", "TypeScript", "Game"],
+      "imageUrl": "/images/projects/samyeli.webp",
+      "layer": "products"
     },
     {
       "title": "Geolyt",
@@ -435,7 +364,7 @@
     {
       "title": "GeaStack geatsc (contributions open source)",
       "year": "2026",
-      "description": "Contributions à geatsc, le compilateur de GeaStack qui compile TypeScript en C++ en amont (AOT), sans moteur JavaScript dans le résultat, pour du firmware ESP32 et RP2350, des applications de bureau et mobiles, et des serveurs. Six pull requests sont fusionnées et cinq autres sont ouvertes. Le travail fusionné porte surtout sur les performances à l'exécution : croissance géométrique pour les ajouts répétés à une chaîne, recherche dans les tableaux denses sans copie, vidage des Map et Set par le début et sortie des longueurs de vues typées hors des boucles. Les pull requests ouvertes concernent la conformité du langage, comme la comparaison de chaînes en UTF-16, la gestion de toJSON et des erreurs claires pour les décorateurs non pris en charge.",
+      "description": "Contributions à geatsc, le compilateur de GeaStack qui compile TypeScript en C++ en amont (AOT), sans moteur JavaScript dans le résultat, pour du firmware ESP32 et RP2350, des applications de bureau et mobiles, et des serveurs. Sept pull requests sont fusionnées et quatre autres sont ouvertes. Le travail fusionné porte surtout sur les performances à l'exécution : croissance géométrique pour les ajouts répétés à une chaîne, recherche dans les tableaux denses sans copie, vidage des Map et Set par le début et sortie des longueurs de vues typées hors des boucles. Les pull requests ouvertes concernent la conformité du langage, comme la comparaison de chaînes en UTF-16, la gestion de toJSON et des erreurs claires pour les décorateurs non pris en charge.",
       "projectUrl": "https://github.com/geastack/compiler/pulls?q=author:senrecep",
       "tags": ["TypeScript", "C++", "Compiler", "Performance", "Open Source"],
       "imageUrl": "/images/projects/geastack-compiler-contrib.png",
@@ -458,11 +387,48 @@
       "year": "2026"
     },
     {
-      "title": "La skill claude-model-advisor",
-      "description": "Une skill Claude Code qui choisit le modèle et le niveau d'effort les moins chers capables de mener à bien chaque tâche de subagent, en comptant le coût par tâche terminée plutôt que par appel. Elle s'adapte à l'offre : sur Pro, opus est le plafond, et sur Max ou via l'API, un agent consultant sous fable donne un second avis. Le gist contient la skill, les agents consultant et Explore, un fichier de règles de routage, un guide d'installation et un changelog versionné. Le gist de configuration de Claude Code l'installe comme skill de routage.",
-      "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
-      "tags": ["Claude Code", "Skill", "Subagents", "Model routing"],
-      "imageUrl": "/images/gists/claude-model-advisor.webp",
+      "title": "Serveur mail auto-hébergé avec Mailu",
+      "description": "Un runbook pour Mailu 2024.06 sur un seul serveur avec Docker Compose seul. Les ports mail sont ouverts sur internet, et l'interface web se trouve derrière un Cloudflare Tunnel avec Access. Il couvre les règles de pare-feu DOCKER-USER, la fermeture d'un relais ouvert via la passerelle Docker, un correctif du résolveur DNSSEC, le renouvellement Let's Encrypt en DNS-01 avec un deploy hook, les enregistrements DNS, des sauvegardes restic nocturnes vers R2 et des scripts pour ajouter domaines et utilisateurs. Un script d'installation demande chaque valeur propre au serveur.",
+      "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
+      "tags": [
+        "Mailu",
+        "Docker Compose",
+        "Email",
+        "Self-hosting",
+        "Cloudflare Tunnel",
+        "Security"
+      ],
+      "imageUrl": "/images/gists/mailu-self-hosted.webp",
+      "year": "2026"
+    },
+    {
+      "title": "Installer des agent skills plus sûrement",
+      "description": "Un runbook pour installer des agent skills plus sûrement, écrit après que la campagne LeaderboardCoup a rempli les classements de skills.sh d'environ 10 000 skills malveillantes en décembre 2026. Votre agent de code cherche des traces de la campagne dans vos dossiers de skills, ajoute une règle contre la confiance dans les classements et remplace la skill find-skills par une version qui vérifie l'éditeur, lit le code et demande votre accord avant d'installer. Il vous montre chaque modification au préalable et conserve des sauvegardes.",
+      "projectUrl": "https://gist.github.com/senrecep/f455a2ea0be7763e2788b6213249bba4",
+      "tags": ["Agent Skills", "Security", "Supply chain", "Claude Code"],
+      "year": "2026"
+    },
+    {
+      "title": "UUIDv7 en Go, de trois façons",
+      "description": "Trois façons de générer un UUIDv7 conforme à la RFC 9562 en Go, dans un seul fichier exécutable : sans état, monotone avec mutex, et lock-free. Les tests de concurrence tournent sous le race detector, et des benchmarks sont fournis. Ils montrent que la mise en pool des octets aléatoires apporte le plus gros gain, et que la version lock-free est plus lente que le mutex en cas de contention.",
+      "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
+      "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
+      "imageUrl": "/images/gists/uuidv7-go.webp",
+      "year": "2026"
+    },
+    {
+      "title": "Télémétrie de Claude Code dans Aspire Dashboard",
+      "description": "Un script qui envoie les logs, métriques et traces OpenTelemetry de Claude Code vers un Aspire Dashboard local, pour voir, session par session, la latence de chaque message, le temps jusqu'au premier token, le nombre de tokens et le coût. Il démarre un seul conteneur accessible uniquement en localhost, fusionne les réglages dans le fichier de paramètres utilisateur et peut annuler ces deux opérations. Vous pouvez aussi donner le lien du gist à Claude Code, qui lancera l'installation lui-même.",
+      "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
+      "tags": [
+        "OpenTelemetry",
+        "Observability",
+        "Aspire",
+        "Docker",
+        "Claude Code",
+        "Bash"
+      ],
+      "imageUrl": "/images/gists/claude-otel-aspire.webp",
       "year": "2026"
     },
     {
@@ -480,26 +446,18 @@
       "year": "2026"
     },
     {
-      "title": "Serveur mail auto-hébergé avec Mailu",
-      "description": "Un runbook pour Mailu 2024.06 sur un seul serveur avec Docker Compose seul. Les ports mail sont ouverts sur internet, et l'interface web se trouve derrière un Cloudflare Tunnel avec Access. Il couvre les règles de pare-feu DOCKER-USER, la fermeture d'un relais ouvert via la passerelle Docker, un correctif du résolveur DNSSEC, le renouvellement Let's Encrypt en DNS-01 avec un deploy hook, les enregistrements DNS, des sauvegardes restic nocturnes vers R2 et des scripts pour ajouter domaines et utilisateurs. Un script d'installation demande chaque valeur propre au serveur.",
-      "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
-      "tags": [
-        "Mailu",
-        "Docker Compose",
-        "Email",
-        "Self-hosting",
-        "Cloudflare Tunnel",
-        "Security"
-      ],
-      "imageUrl": "/images/gists/mailu-self-hosted.webp",
+      "title": "Skill cloudflare-product-picker",
+      "description": "Une agent skill qui choisit le bon produit Cloudflare pour une tâche et explique pourquoi. Elle couvre le calcul, le stockage, l'IA, les médias, l'e-mail, la sécurité, le Zero Trust et le réseau, et distingue les produits faciles à confondre, comme Queues et Workflows, ou KV, D1 et Durable Objects. Elle demande à l'agent de confirmer son choix dans la documentation à jour et de le dire quand Cloudflare n'est pas le bon outil. La carte des produits date du 23 décembre 2026.",
+      "projectUrl": "https://gist.github.com/senrecep/1d4a6131104d3018f747c791d6471b9f",
+      "tags": ["Cloudflare", "Skill", "Architecture"],
       "year": "2026"
     },
     {
-      "title": "UUIDv7 en Go, de trois façons",
-      "description": "Trois façons de générer un UUIDv7 conforme à la RFC 9562 en Go, dans un seul fichier exécutable : sans état, monotone avec mutex, et lock-free. Les tests de concurrence tournent sous le race detector, et des benchmarks sont fournis. Ils montrent que la mise en pool des octets aléatoires apporte le plus gros gain, et que la version lock-free est plus lente que le mutex en cas de contention.",
-      "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
-      "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
-      "imageUrl": "/images/gists/uuidv7-go.webp",
+      "title": "La skill claude-model-advisor",
+      "description": "Une skill Claude Code qui choisit le modèle et le niveau d'effort les moins chers capables de mener à bien chaque tâche de subagent, en comptant le coût par tâche terminée plutôt que par appel. Elle s'adapte à l'offre : sur Pro, opus est le plafond, et sur Max ou via l'API, un agent consultant sous fable donne un second avis. Le gist contient la skill, les agents consultant et Explore, un fichier de règles de routage, un guide d'installation et un changelog versionné. Le gist de configuration de Claude Code l'installe comme skill de routage.",
+      "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
+      "tags": ["Claude Code", "Skill", "Subagents", "Model routing"],
+      "imageUrl": "/images/gists/claude-model-advisor.webp",
       "year": "2026"
     },
     {
@@ -528,21 +486,6 @@
         "Cost Analysis"
       ],
       "imageUrl": "/images/gists/web-scraping-comparison.webp",
-      "year": "2026"
-    },
-    {
-      "title": "Télémétrie de Claude Code dans Aspire Dashboard",
-      "description": "Un script qui envoie les logs, métriques et traces OpenTelemetry de Claude Code vers un Aspire Dashboard local, pour voir, session par session, la latence de chaque message, le temps jusqu'au premier token, le nombre de tokens et le coût. Il démarre un seul conteneur accessible uniquement en localhost, fusionne les réglages dans le fichier de paramètres utilisateur et peut annuler ces deux opérations. Vous pouvez aussi donner le lien du gist à Claude Code, qui lancera l'installation lui-même.",
-      "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
-      "tags": [
-        "OpenTelemetry",
-        "Observability",
-        "Aspire",
-        "Docker",
-        "Claude Code",
-        "Bash"
-      ],
-      "imageUrl": "/images/gists/claude-otel-aspire.webp",
       "year": "2026"
     },
     {

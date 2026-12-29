@@ -16,159 +16,64 @@
   },
   "skills": [
     {
-      "name": "AI・エージェント・自動化",
-      "icon": "brain",
-      "items": [
-        {
-          "name": "エージェント型AIフレームワーク（AutoGenなど）",
-          "level": "熟練",
-          "levelType": "proficient",
-          "icon": "bot"
-        },
-        {
-          "name": "LLM統合とファインチューニング",
-          "level": "エキスパート",
-          "levelType": "expert",
-          "icon": "sparkles"
-        },
-        {
-          "name": "ベクトルDBとセマンティックキャッシュ",
-          "level": "熟練",
-          "levelType": "proficient",
-          "icon": "search"
-        },
-        {
-          "name": "AIワークフローと自動化",
-          "level": "エキスパート",
-          "levelType": "expert",
-          "icon": "workflow"
-        },
-        {
-          "name": "自動コスト最適化戦略",
-          "level": "熟練",
-          "levelType": "proficient",
-          "icon": "trending-down"
-        }
-      ]
-    },
-    {
-      "name": "コアアーキテクチャとバックエンド",
+      "name": "言語とフロントエンド",
       "icon": "code",
       "items": [
-        {
-          "name": ".NET & C#",
-          "level": "エキスパート",
-          "levelType": "expert",
-          "icon": "code-2"
-        },
-        {
-          "name": "マイクロサービスとドメイン駆動設計（DDD）",
-          "level": "エキスパート",
-          "levelType": "expert",
-          "icon": "blocks"
-        },
-        {
-          "name": "Node.js & Nest.js",
-          "level": "熟練",
-          "levelType": "proficient",
-          "icon": "server"
-        },
-        {
-          "name": "Go (Golang)",
-          "level": "基礎知識",
-          "levelType": "familiar",
-          "icon": "code-2"
-        }
+        "C#",
+        "SQL",
+        "TypeScript",
+        "Go",
+        "React",
+        "React Native",
+        "Next.js"
       ]
     },
     {
-      "name": "データとメッセージング",
-      "icon": "database",
+      "name": "バックエンド",
+      "icon": "server",
       "items": [
-        {
-          "name": "PostgreSQL",
-          "level": "エキスパート",
-          "levelType": "expert",
-          "icon": "database"
-        },
-        {
-          "name": "Redis",
-          "level": "エキスパート",
-          "levelType": "expert",
-          "icon": "zap"
-        },
-        {
-          "name": "RabbitMQ",
-          "level": "エキスパート",
-          "levelType": "expert",
-          "icon": "message-square"
-        },
-        {
-          "name": "MongoDB",
-          "level": "熟練",
-          "levelType": "proficient",
-          "icon": "leaf"
-        },
-        {
-          "name": "Elasticsearch",
-          "level": "熟練",
-          "levelType": "proficient",
-          "icon": "search"
-        }
+        ".NET",
+        "ASP.NET Core",
+        ".NET Aspire",
+        "Entity Framework Core",
+        "REST API",
+        "Webhook",
+        "RabbitMQ",
+        "YARP",
+        "OpenTelemetry",
+        "マイクロサービス",
+        "SOLID",
+        "DDD",
+        "CQRS",
+        "Clean Architecture",
+        "TDD"
       ]
     },
     {
-      "name": "クラウドネイティブとDevOps",
+      "name": "データ",
+      "icon": "database",
+      "items": ["PostgreSQL (pgvector)", "Redis", "Elasticsearch", "MongoDB"]
+    },
+    {
+      "name": "クラウドとDevOps",
       "icon": "cloud",
       "items": [
-        {
-          "name": "Google Cloud Platform (GCP)",
-          "level": "熟練",
-          "levelType": "proficient",
-          "icon": "cloud"
-        },
-        {
-          "name": "Dockerとコンテナ化",
-          "level": "熟練",
-          "levelType": "proficient",
-          "icon": "container"
-        },
-        {
-          "name": "CI/CDパイプライン設計",
-          "level": "熟練",
-          "levelType": "proficient",
-          "icon": "git-branch"
-        },
-        {
-          "name": "Kubernetes (K8s)",
-          "level": "熟練",
-          "levelType": "proficient",
-          "icon": "ship"
-        }
+        "Docker",
+        "Cloud Run",
+        "Kubernetes (GKE, Helm)",
+        "OpenTofu",
+        "GitHub Actions",
+        "CircleCI",
+        "Fastlane"
       ]
     },
     {
-      "name": "フロントエンドとAPIレイヤー",
-      "icon": "monitor",
+      "name": "AIとエージェント",
+      "icon": "brain",
       "items": [
-        {
-          "name": "TypeScript",
-          "level": "エキスパート",
-          "levelType": "expert",
-          "icon": "code"
-        },
-        {
-          "name": "Next.js",
-          "level": "熟練",
-          "levelType": "proficient",
-          "icon": "triangle"
-        },
-        {
-          "name": "API設計",
-          "level": "エキスパート",
-          "levelType": "expert",
-          "icon": "share-2"
-        }
+        "Claude Code (hooks, subagents)",
+        "LLM統合（OpenAI, Gemini）",
+        "ベクトル検索（pgvector）"
       ]
     }
   ],
@@ -207,7 +112,7 @@
     {
       "title": "Easyapp",
       "year": "2022",
-      "description": "リンクからすぐに使え、ダウンロード不要のモバイルミニアプリを作成・収益化できる、AI搭載のノーコードプラットフォーム。ユーザーがビジネスを説明すると、AIが1分以内に本番運用可能なアプリを生成します。プッシュ通知、ロイヤルティプログラム、アプリ内決済、予約管理をはじめ、20以上のサービスを標準搭載。16カテゴリにわたる独自のアプリストアも備えています。250,000人以上のユーザーを支えるマイクロサービス基盤のアーキテクチャと開発を主導しました。",
+      "description": "リンクからすぐに使え、ダウンロード不要のモバイルミニアプリを作成・収益化できる、AI搭載のノーコードプラットフォーム。ユーザーがビジネスを説明すると、AIが約1分で本番運用可能なアプリを生成します。プッシュ通知、ロイヤルティプログラム、アプリ内決済、予約管理をはじめ、20以上のサービスを標準搭載。16カテゴリにわたる独自のアプリストアも備えています。250,000人以上のユーザーを支えるマイクロサービス基盤のアーキテクチャと開発を主導しました。",
       "projectUrl": "https://easyapp.ai",
       "flagship": true,
       "tags": ["AI", "Mobile", "No-Code"],
@@ -333,7 +238,7 @@
     {
       "title": "yontu",
       "year": "2026",
-      "description": "AIエージェント向けのトルコ語ヒューマナイザー、TDKの綴り・句読点リンター、スタイルガイド。トルコ語の文章に含まれるAIらしさや翻訳調のパターンを検出し、TDKの規則と照合したうえで、28のジャンルのいずれかに合わせて言い回しを整えます。エージェントスキル、依存関係のないオフラインPython CLI、stdioまたはHTTPで動く手書きのMCPサーバーとして提供。忠実性ゲートが、数値、日付、名前、URLを追加する書き換えをすべて拒否します。プラグインはClaude Code、Codex、Copilotなどに対応し、英語の文章はyontu-englishが扱います。人間とモデルが書いたテキストのコーパスyontu-derlemで、リンターを調整しています。",
+      "description": "AIエージェント向けのトルコ語ヒューマナイザー、TDKの綴り・句読点リンター、スタイルガイド。トルコ語の文章に含まれるAIらしさや翻訳調のパターンを検出し、TDKの規則と照合したうえで、28のジャンルのいずれかに合わせて言い回しを整えます。エージェントスキル、依存関係のないオフラインPython CLI、stdioまたはHTTPで動く手書きのMCPサーバーとして提供。忠実性ゲートが、数値、日付、名前、URLを追加する書き換えをすべて拒否します。これらの情報が抜け落ちた場合や、2つの値が入れ替わった場合、否定表現が変わった場合にも警告します。プラグインはClaude Code、Codex、Copilotなどに対応し、英語の文章はyontu-englishが扱います。人間とモデルが書いたテキストのコーパスyontu-derlemで、リンターを調整しています。",
       "projectUrl": "https://github.com/senrecep/yontu",
       "tags": ["Python", "MCP", "Linter", "Agent Skills", "NLP", "Turkish"],
       "imageUrl": "/images/projects/yontu.svg",
@@ -372,6 +277,30 @@
       "tags": ["Go", "CLI", "Claude Code", "Developer Tools"],
       "imageUrl": "/images/projects/ccpulse.webp",
       "layer": "ai"
+    },
+    {
+      "title": "playreel",
+      "year": "2026",
+      "description": "ブラウザゲーム向けの無料のClaude Codeプラグイン。「プラスチックみたいに見える」「遅い」のように、気になる点を普段の言葉で伝えると、Claudeが適切な手法を見つけて追加し、スクリプトでゲームをプレイして、変更前と変更後の画像を見せます。これらの改善手法はthree.js向けに書かれています。three.js、Phaser、Godotで新しいゲームを始めたり、コードから動画を作ったり、ライセンスを記録しながら無料アセットを集めたりすることもできます。MITライセンス。",
+      "projectUrl": "https://github.com/senrecep/playreel",
+      "tags": [
+        "Claude Code",
+        "Plugin",
+        "Three.js",
+        "Game Development",
+        "Open Source"
+      ],
+      "imageUrl": "/images/projects/playreel.svg",
+      "layer": "ai"
+    },
+    {
+      "title": "Samyeli",
+      "year": "2026",
+      "description": "ブラウザで動く3Dの砂漠の旅。トルコ語と英語に対応しています。広大な砂漠を歩いて渡り、水、食料、睡眠、体温に気を配り、砂嵐が過ぎるのを待ちながら、砂に埋もれた貨物船や、地下室と光のパズルがある神殿を探索します。描画はWebGPU上のthree.jsで行い、使えない環境ではWebGL 2に切り替わります。砂と布の処理はCで書かれ、WebAssemblyとして動作します。キーボード、タッチ、ゲームパッドで遊べます。",
+      "projectUrl": "https://samyeli.senrecep.com/",
+      "tags": ["Three.js", "WebGPU", "WebAssembly", "TypeScript", "Game"],
+      "imageUrl": "/images/projects/samyeli.webp",
+      "layer": "products"
     },
     {
       "title": "Geolyt",
@@ -435,7 +364,7 @@
     {
       "title": "GeaStack geatsc（オープンソースへの貢献）",
       "year": "2026",
-      "description": "geatscへの貢献。geatscはGeaStackのコンパイラで、TypeScriptを事前にC++へコンパイルし、出力にJavaScriptエンジンを含みません。ESP32とRP2350のファームウェア、デスクトップアプリとモバイルアプリ、サーバーを対象としています。6件のプルリクエストがマージ済みで、さらに5件がオープン中です。マージ済みの変更は主にランタイム性能の改善で、文字列の連続追加における幾何級数的な拡張、密な配列のコピーなし検索、MapとSetの先頭からの取り出し、型付きビューの長さのループ外への巻き上げなどです。オープン中のプルリクエストは、UTF-16文字列の比較、toJSONの扱い、未対応デコレーターに対する明確なエラーなど、言語仕様の正しさを扱っています。",
+      "description": "geatscへの貢献。geatscはGeaStackのコンパイラで、TypeScriptを事前にC++へコンパイルし、出力にJavaScriptエンジンを含みません。ESP32とRP2350のファームウェア、デスクトップアプリとモバイルアプリ、サーバーを対象としています。7件のプルリクエストがマージ済みで、さらに4件がオープン中です。マージ済みの変更は主にランタイム性能の改善で、文字列の連続追加における幾何級数的な拡張、密な配列のコピーなし検索、MapとSetの先頭からの取り出し、型付きビューの長さのループ外への巻き上げなどです。オープン中のプルリクエストは、UTF-16文字列の比較、toJSONの扱い、未対応デコレーターに対する明確なエラーなど、言語仕様の正しさを扱っています。",
       "projectUrl": "https://github.com/geastack/compiler/pulls?q=author:senrecep",
       "tags": ["TypeScript", "C++", "Compiler", "Performance", "Open Source"],
       "imageUrl": "/images/projects/geastack-compiler-contrib.png",
@@ -458,11 +387,48 @@
       "year": "2026"
     },
     {
-      "title": "claude-model-advisorスキル",
-      "description": "サブエージェントの各タスクを完了できる、最も安いモデルとeffortレベルを選ぶClaude Codeスキル。コストは呼び出し単位ではなく、完了したタスク単位で数えます。プランに応じて動作が変わり、Proではopusが上限、MaxやAPIではfableのコンサルタントエージェントがセカンドオピニオンを出します。gistには、スキル本体、コンサルタントとExploreのエージェント、ルーティングルールのファイル、インストールガイド、バージョン付きの変更履歴が含まれます。Claude Codeセットアップのgistは、これをルーティングスキルとしてインストールします。",
-      "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
-      "tags": ["Claude Code", "Skill", "Subagents", "Model routing"],
-      "imageUrl": "/images/gists/claude-model-advisor.webp",
+      "title": "Mailuでセルフホストのメール",
+      "description": "素のDocker Composeで1台のサーバーにMailu 2024.06を構築するランブック。メールポートはインターネットに公開し、Web UIはAccess付きのCloudflare Tunnelの背後に置きます。DOCKER-USERのファイアウォールルール、Dockerゲートウェイ経由のオープンリレーの塞ぎ方、DNSSECリゾルバーの修正、デプロイフック付きのLet's Encrypt DNS-01更新、DNSレコード、R2への毎晩のresticバックアップ、ドメインとユーザーを追加するスクリプトを扱います。セットアップスクリプトが、サーバー固有の値をすべて尋ねます。",
+      "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
+      "tags": [
+        "Mailu",
+        "Docker Compose",
+        "Email",
+        "Self-hosting",
+        "Cloudflare Tunnel",
+        "Security"
+      ],
+      "imageUrl": "/images/gists/mailu-self-hosted.webp",
+      "year": "2026"
+    },
+    {
+      "title": "エージェントスキルをより安全にインストールする",
+      "description": "エージェントスキルをより安全にインストールするためのランブック。2026年12月、LeaderboardCoupという攻撃キャンペーンがskills.shのランキングを約10,000件の悪意あるスキルで埋め尽くしたことを受けて書きました。コーディングエージェントがスキルフォルダーに攻撃の痕跡がないか調べ、ランキングを信用しないルールを追加し、find-skillsスキルを、公開者の確認、コードの確認、インストール前の承認を行う版に置き換えます。変更は必ず事前に提示し、バックアップも残します。",
+      "projectUrl": "https://gist.github.com/senrecep/f455a2ea0be7763e2788b6213249bba4",
+      "tags": ["Agent Skills", "Security", "Supply chain", "Claude Code"],
+      "year": "2026"
+    },
+    {
+      "title": "GoでUUIDv7、3つの実装",
+      "description": "RFC 9562のUUIDv7をGoで生成する3つの方法を、実行可能な1つのファイルにまとめました。ステートレス、ミューテックスによる単調増加、ロックフリーの3種類です。並行性テストはレースディテクター下で実行し、ベンチマークも付属しています。乱数バイトのプールが最大の効果を生み、競合時にはロックフリー版がミューテックス版より遅いことがわかります。",
+      "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
+      "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
+      "imageUrl": "/images/gists/uuidv7-go.webp",
+      "year": "2026"
+    },
+    {
+      "title": "Aspire DashboardでClaude Codeのテレメトリを見る",
+      "description": "Claude CodeのOpenTelemetryのログ、メトリクス、トレースをローカルのAspire Dashboardに送るスクリプト。セッションごとに、メッセージ単位のレイテンシ、最初のトークンまでの時間、トークン数、コストを確認できます。localhost限定のコンテナを1つ起動し、設定をユーザー設定ファイルにマージし、どちらも元に戻せます。gistのリンクをClaude Codeに渡せば、セットアップを自動で実行することもできます。",
+      "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
+      "tags": [
+        "OpenTelemetry",
+        "Observability",
+        "Aspire",
+        "Docker",
+        "Claude Code",
+        "Bash"
+      ],
+      "imageUrl": "/images/gists/claude-otel-aspire.webp",
       "year": "2026"
     },
     {
@@ -480,26 +446,18 @@
       "year": "2026"
     },
     {
-      "title": "Mailuでセルフホストのメール",
-      "description": "素のDocker Composeで1台のサーバーにMailu 2024.06を構築するランブック。メールポートはインターネットに公開し、Web UIはAccess付きのCloudflare Tunnelの背後に置きます。DOCKER-USERのファイアウォールルール、Dockerゲートウェイ経由のオープンリレーの塞ぎ方、DNSSECリゾルバーの修正、デプロイフック付きのLet's Encrypt DNS-01更新、DNSレコード、R2への毎晩のresticバックアップ、ドメインとユーザーを追加するスクリプトを扱います。セットアップスクリプトが、サーバー固有の値をすべて尋ねます。",
-      "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
-      "tags": [
-        "Mailu",
-        "Docker Compose",
-        "Email",
-        "Self-hosting",
-        "Cloudflare Tunnel",
-        "Security"
-      ],
-      "imageUrl": "/images/gists/mailu-self-hosted.webp",
+      "title": "cloudflare-product-pickerスキル",
+      "description": "用途に合ったCloudflare製品を選び、その理由を説明するエージェントスキル。コンピューティング、ストレージ、AI、メディア、メール、セキュリティ、Zero Trust、ネットワークを扱い、QueuesとWorkflows、あるいはKV、D1、Durable Objectsのように混同しやすい製品の違いを整理しています。選んだ製品を最新のドキュメントで確認し、Cloudflareが適さない場合はそう伝えるようエージェントに指示します。製品マップは2026年12月23日時点のものです。",
+      "projectUrl": "https://gist.github.com/senrecep/1d4a6131104d3018f747c791d6471b9f",
+      "tags": ["Cloudflare", "Skill", "Architecture"],
       "year": "2026"
     },
     {
-      "title": "GoでUUIDv7、3つの実装",
-      "description": "RFC 9562のUUIDv7をGoで生成する3つの方法を、実行可能な1つのファイルにまとめました。ステートレス、ミューテックスによる単調増加、ロックフリーの3種類です。並行性テストはレースディテクター下で実行し、ベンチマークも付属しています。乱数バイトのプールが最大の効果を生み、競合時にはロックフリー版がミューテックス版より遅いことがわかります。",
-      "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
-      "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
-      "imageUrl": "/images/gists/uuidv7-go.webp",
+      "title": "claude-model-advisorスキル",
+      "description": "サブエージェントの各タスクを完了できる、最も安いモデルとeffortレベルを選ぶClaude Codeスキル。コストは呼び出し単位ではなく、完了したタスク単位で数えます。プランに応じて動作が変わり、Proではopusが上限、MaxやAPIではfableのコンサルタントエージェントがセカンドオピニオンを出します。gistには、スキル本体、コンサルタントとExploreのエージェント、ルーティングルールのファイル、インストールガイド、バージョン付きの変更履歴が含まれます。Claude Codeセットアップのgistは、これをルーティングスキルとしてインストールします。",
+      "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
+      "tags": ["Claude Code", "Skill", "Subagents", "Model routing"],
+      "imageUrl": "/images/gists/claude-model-advisor.webp",
       "year": "2026"
     },
     {
@@ -528,21 +486,6 @@
         "Cost Analysis"
       ],
       "imageUrl": "/images/gists/web-scraping-comparison.webp",
-      "year": "2026"
-    },
-    {
-      "title": "Aspire DashboardでClaude Codeのテレメトリを見る",
-      "description": "Claude CodeのOpenTelemetryのログ、メトリクス、トレースをローカルのAspire Dashboardに送るスクリプト。セッションごとに、メッセージ単位のレイテンシ、最初のトークンまでの時間、トークン数、コストを確認できます。localhost限定のコンテナを1つ起動し、設定をユーザー設定ファイルにマージし、どちらも元に戻せます。gistのリンクをClaude Codeに渡せば、セットアップを自動で実行することもできます。",
-      "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
-      "tags": [
-        "OpenTelemetry",
-        "Observability",
-        "Aspire",
-        "Docker",
-        "Claude Code",
-        "Bash"
-      ],
-      "imageUrl": "/images/gists/claude-otel-aspire.webp",
       "year": "2026"
     },
     {

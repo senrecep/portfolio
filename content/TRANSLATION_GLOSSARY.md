@@ -70,14 +70,6 @@ This document contains terms that should NOT be translated and must remain in th
 | No-Code | Industry standard |
 | Open Source | Industry standard |
 
-## Skill Levels (Translate These)
-
-| English | Description |
-|---------|-------------|
-| Expert | Highest proficiency |
-| Proficient | High proficiency |
-| Familiar | Basic knowledge |
-
 ## Translation Notes
 
 1. **Tone**: Professional but approachable

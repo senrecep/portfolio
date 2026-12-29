@@ -16,159 +16,64 @@
   },
   "skills": [
     {
-      "name": "AI、智能体与自动化",
-      "icon": "brain",
-      "items": [
-        {
-          "name": "智能体 AI 框架（如 AutoGen）",
-          "level": "熟练",
-          "levelType": "proficient",
-          "icon": "bot"
-        },
-        {
-          "name": "LLM 集成与微调",
-          "level": "专家",
-          "levelType": "expert",
-          "icon": "sparkles"
-        },
-        {
-          "name": "Vector DB 与语义缓存系统",
-          "level": "熟练",
-          "levelType": "proficient",
-          "icon": "search"
-        },
-        {
-          "name": "AI 工作流与自动化",
-          "level": "专家",
-          "levelType": "expert",
-          "icon": "workflow"
-        },
-        {
-          "name": "自动化成本优化策略",
-          "level": "熟练",
-          "levelType": "proficient",
-          "icon": "trending-down"
-        }
-      ]
-    },
-    {
-      "name": "核心架构与后端",
+      "name": "编程语言与前端",
       "icon": "code",
       "items": [
-        {
-          "name": ".NET & C#",
-          "level": "专家",
-          "levelType": "expert",
-          "icon": "code-2"
-        },
-        {
-          "name": "Microservices 与领域驱动设计（DDD）",
-          "level": "专家",
-          "levelType": "expert",
-          "icon": "blocks"
-        },
-        {
-          "name": "Node.js & Nest.js",
-          "level": "熟练",
-          "levelType": "proficient",
-          "icon": "server"
-        },
-        {
-          "name": "Go (Golang)",
-          "level": "了解",
-          "levelType": "familiar",
-          "icon": "code-2"
-        }
+        "C#",
+        "SQL",
+        "TypeScript",
+        "Go",
+        "React",
+        "React Native",
+        "Next.js"
       ]
     },
     {
-      "name": "数据与消息",
-      "icon": "database",
+      "name": "后端",
+      "icon": "server",
       "items": [
-        {
-          "name": "PostgreSQL",
-          "level": "专家",
-          "levelType": "expert",
-          "icon": "database"
-        },
-        {
-          "name": "Redis",
-          "level": "专家",
-          "levelType": "expert",
-          "icon": "zap"
-        },
-        {
-          "name": "RabbitMQ",
-          "level": "专家",
-          "levelType": "expert",
-          "icon": "message-square"
-        },
-        {
-          "name": "MongoDB",
-          "level": "熟练",
-          "levelType": "proficient",
-          "icon": "leaf"
-        },
-        {
-          "name": "Elasticsearch",
-          "level": "熟练",
-          "levelType": "proficient",
-          "icon": "search"
-        }
+        ".NET",
+        "ASP.NET Core",
+        ".NET Aspire",
+        "Entity Framework Core",
+        "REST API",
+        "Webhook",
+        "RabbitMQ",
+        "YARP",
+        "OpenTelemetry",
+        "微服务",
+        "SOLID",
+        "DDD",
+        "CQRS",
+        "Clean Architecture",
+        "TDD"
       ]
     },
     {
-      "name": "云原生与 DevOps",
+      "name": "数据",
+      "icon": "database",
+      "items": ["PostgreSQL (pgvector)", "Redis", "Elasticsearch", "MongoDB"]
+    },
+    {
+      "name": "云与 DevOps",
       "icon": "cloud",
       "items": [
-        {
-          "name": "Google Cloud Platform (GCP)",
-          "level": "熟练",
-          "levelType": "proficient",
-          "icon": "cloud"
-        },
-        {
-          "name": "Docker 与容器化",
-          "level": "熟练",
-          "levelType": "proficient",
-          "icon": "container"
-        },
-        {
-          "name": "CI/CD 流水线架构",
-          "level": "熟练",
-          "levelType": "proficient",
-          "icon": "git-branch"
-        },
-        {
-          "name": "Kubernetes (K8s)",
-          "level": "熟练",
-          "levelType": "proficient",
-          "icon": "ship"
-        }
+        "Docker",
+        "Cloud Run",
+        "Kubernetes (GKE, Helm)",
+        "OpenTofu",
+        "GitHub Actions",
+        "CircleCI",
+        "Fastlane"
       ]
     },
     {
-      "name": "前端与 API 层",
-      "icon": "monitor",
+      "name": "AI 与智能体",
+      "icon": "brain",
       "items": [
-        {
-          "name": "TypeScript",
-          "level": "专家",
-          "levelType": "expert",
-          "icon": "code"
-        },
-        {
-          "name": "Next.js",
-          "level": "熟练",
-          "levelType": "proficient",
-          "icon": "triangle"
-        },
-        {
-          "name": "API 设计",
-          "level": "专家",
-          "levelType": "expert",
-          "icon": "share-2"
-        }
+        "Claude Code (hooks, subagents)",
+        "LLM 集成（OpenAI, Gemini）",
+        "向量搜索（pgvector）"
       ]
     }
   ],
@@ -207,7 +112,7 @@
     {
       "title": "Easyapp",
       "year": "2022",
-      "description": "一个 AI 驱动的无代码平台，用于创建移动小程序并实现变现，通过链接即可访问，无需下载。用户只需描述自己的业务，AI 便能在一分钟内生成一个可直接上线的应用，自带推送通知、会员积分计划、应用内支付、预约功能以及 20 多项其他内置服务。平台拥有自己的应用商店，涵盖 16 个类别。我主导了为 250,000+ 用户提供服务的微服务基础设施的架构与开发。",
+      "description": "一个 AI 驱动的无代码平台，用于创建移动小程序并实现变现，通过链接即可访问，无需下载。用户只需描述自己的业务，AI 便能在一分钟左右生成一个可直接上线的应用，自带推送通知、会员积分计划、应用内支付、预约功能以及 20 多项其他内置服务。平台拥有自己的应用商店，涵盖 16 个类别。我主导了为 250,000+ 用户提供服务的微服务基础设施的架构与开发。",
       "projectUrl": "https://easyapp.ai",
       "flagship": true,
       "tags": ["AI", "Mobile", "No-Code"],
@@ -333,7 +238,7 @@
     {
       "title": "yontu",
       "year": "2026",
-      "description": "一个面向 AI 智能体的土耳其语人性化改写工具、TDK 拼写与标点检查器和风格指南。它能标出土耳其语文本中的 AI 写作和翻译腔痕迹，依据 TDK 规则进行检查，并让措辞贴合 28 种文体之一。它以三种形式提供：智能体技能、无依赖的离线 Python CLI，以及通过 stdio 或 HTTP 运行的手写 MCP 服务器。忠实度检查会拒绝任何新增数字、日期、名称或 URL 的改写。插件覆盖 Claude Code、Codex、Copilot 等工具，yontu-english 变体则用于处理英文文本。配套语料库 yontu-derlem 收录了人类和模型撰写的文本，用于校准检查器。",
+      "description": "一个面向 AI 智能体的土耳其语人性化改写工具、TDK 拼写与标点检查器和风格指南。它能标出土耳其语文本中的 AI 写作和翻译腔痕迹，依据 TDK 规则进行检查，并让措辞贴合 28 种文体之一。它以三种形式提供：智能体技能、无依赖的离线 Python CLI，以及通过 stdio 或 HTTP 运行的手写 MCP 服务器。忠实度检查会拒绝任何新增数字、日期、名称或 URL 的改写。如果改写遗漏了其中某项、调换了两个数值或改变了否定表达，它也会发出警告。插件覆盖 Claude Code、Codex、Copilot 等工具，yontu-english 变体则用于处理英文文本。配套语料库 yontu-derlem 收录了人类和模型撰写的文本，用于校准检查器。",
       "projectUrl": "https://github.com/senrecep/yontu",
       "tags": ["Python", "MCP", "Linter", "Agent Skills", "NLP", "Turkish"],
       "imageUrl": "/images/projects/yontu.svg",
@@ -372,6 +277,30 @@
       "tags": ["Go", "CLI", "Claude Code", "Developer Tools"],
       "imageUrl": "/images/projects/ccpulse.webp",
       "layer": "ai"
+    },
+    {
+      "title": "playreel",
+      "year": "2026",
+      "description": "一款面向浏览器游戏的免费 Claude Code 插件。你用日常语言说出问题，比如“看起来像塑料”或“太慢了”，Claude 就会找到合适的技术并加入游戏，用脚本试玩，再给你看前后对比图。这些解决方案是为 three.js 编写的。它还可以用 three.js、Phaser 或 Godot 新建游戏，用代码制作视频，并收集免费素材、记录其许可证。采用 MIT 许可证。",
+      "projectUrl": "https://github.com/senrecep/playreel",
+      "tags": [
+        "Claude Code",
+        "Plugin",
+        "Three.js",
+        "Game Development",
+        "Open Source"
+      ],
+      "imageUrl": "/images/projects/playreel.svg",
+      "layer": "ai"
+    },
+    {
+      "title": "Samyeli",
+      "year": "2026",
+      "description": "一款在浏览器中运行的 3D 沙漠旅行游戏，支持土耳其语和英语。你将徒步穿越广阔的沙漠，留意饮水、食物、睡眠和体温，等待沙尘暴过去，并探索一艘埋在沙中的货船，以及一座设有地下房间和光线谜题的神庙。画面由 three.js 基于 WebGPU 绘制，并以 WebGL 2 作为后备方案；沙子和布料用 C 编写，以 WebAssembly 运行。支持键盘、触屏和手柄操作。",
+      "projectUrl": "https://samyeli.senrecep.com/",
+      "tags": ["Three.js", "WebGPU", "WebAssembly", "TypeScript", "Game"],
+      "imageUrl": "/images/projects/samyeli.webp",
+      "layer": "products"
     },
     {
       "title": "Geolyt",
@@ -435,7 +364,7 @@
     {
       "title": "GeaStack geatsc（开源贡献）",
       "year": "2026",
-      "description": "为 geatsc 所做的贡献。geatsc 是 GeaStack 的编译器，能将 TypeScript 预先编译为 C++，输出中不含任何 JavaScript 引擎，目标平台包括 ESP32 和 RP2350 固件、桌面与移动应用以及服务器。已有六个拉取请求被合并，另有五个仍在审核中。已合并的工作主要集中在运行时性能：重复追加字符串时的几何级扩容、无需复制即可搜索稠密数组、从头部清空 Map 和 Set，以及将类型化视图的长度计算提到循环之外。待合并的拉取请求则涉及语言正确性，例如 UTF-16 字符串比较、toJSON 处理，以及对不支持的装饰器给出清晰的错误提示。",
+      "description": "为 geatsc 所做的贡献。geatsc 是 GeaStack 的编译器，能将 TypeScript 预先编译为 C++，输出中不含任何 JavaScript 引擎，目标平台包括 ESP32 和 RP2350 固件、桌面与移动应用以及服务器。已有七个拉取请求被合并，另有四个仍在审核中。已合并的工作主要集中在运行时性能：重复追加字符串时的几何级扩容、无需复制即可搜索稠密数组、从头部清空 Map 和 Set，以及将类型化视图的长度计算提到循环之外。待合并的拉取请求则涉及语言正确性，例如 UTF-16 字符串比较、toJSON 处理，以及对不支持的装饰器给出清晰的错误提示。",
       "projectUrl": "https://github.com/geastack/compiler/pulls?q=author:senrecep",
       "tags": ["TypeScript", "C++", "Compiler", "Performance", "Open Source"],
       "imageUrl": "/images/projects/geastack-compiler-contrib.png",
@@ -458,11 +387,48 @@
       "year": "2026"
     },
     {
-      "title": "claude-model-advisor 技能",
-      "description": "一个 Claude Code 技能，为每个子智能体任务挑选能完成任务的最便宜模型和推理强度，按每个完成的任务而非每次调用来计算成本。它会根据套餐调整：Pro 套餐以 opus 为上限，Max 或 API 套餐则由 fable 顾问智能体提供第二意见。该 gist 包含技能本身、顾问和 Explore 智能体、路由规则文件、安装指南以及带版本号的更新日志。Claude Code 配置 gist 会将它安装为路由技能。",
-      "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
-      "tags": ["Claude Code", "Skill", "Subagents", "Model routing"],
-      "imageUrl": "/images/gists/claude-model-advisor.webp",
+      "title": "用 Mailu 自建邮件服务",
+      "description": "一份在单台服务器上用纯 Docker Compose 部署 Mailu 2024.06 的操作手册。邮件端口对互联网开放，Web 界面则位于带 Access 的 Cloudflare Tunnel 之后。内容涵盖 DOCKER-USER 防火墙规则、关闭经由 Docker 网关形成的开放中继、DNSSEC 解析器修复、借助部署 hook 的 Let's Encrypt DNS-01 续期、DNS 记录、每晚通过 restic 备份到 R2，以及添加域名和用户的脚本。安装脚本会逐一询问每个与服务器相关的配置值。",
+      "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
+      "tags": [
+        "Mailu",
+        "Docker Compose",
+        "Email",
+        "Self-hosting",
+        "Cloudflare Tunnel",
+        "Security"
+      ],
+      "imageUrl": "/images/gists/mailu-self-hosted.webp",
+      "year": "2026"
+    },
+    {
+      "title": "更安全地安装智能体技能",
+      "description": "一份帮助你更安全地安装智能体技能的操作手册。2026 年 12 月，LeaderboardCoup 攻击活动用约 10,000 个恶意技能占据了 skills.sh 的排行榜，这份手册由此而来。你的编程智能体会检查技能文件夹中是否有该攻击的痕迹，添加一条不信任排行榜的规则，并把 find-skills 技能替换为会核实发布者、阅读代码并在安装前征求同意的版本。每项更改都会先展示给你，并保留备份。",
+      "projectUrl": "https://gist.github.com/senrecep/f455a2ea0be7763e2788b6213249bba4",
+      "tags": ["Agent Skills", "Security", "Supply chain", "Claude Code"],
+      "year": "2026"
+    },
+    {
+      "title": "在 Go 中实现 UUIDv7 的三种方式",
+      "description": "在一个可运行的文件中用三种方式在 Go 里生成 RFC 9562 UUIDv7：无状态、互斥锁单调递增和无锁。并发测试在竞态检测器下运行，并附带基准测试。结果表明，对随机字节进行池化带来了最大收益，而在高争用下无锁版本反而比互斥锁版本更慢。",
+      "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
+      "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
+      "imageUrl": "/images/gists/uuidv7-go.webp",
+      "year": "2026"
+    },
+    {
+      "title": "在 Aspire Dashboard 中查看 Claude Code 遥测数据",
+      "description": "一个将 Claude Code 的 OpenTelemetry 日志、指标和追踪数据发送到本地 Aspire Dashboard 的脚本，让你能看到每个会话中每条消息的延迟、首个 token 耗时、token 数量和成本。它启动一个仅监听 localhost 的容器，把设置合并到用户设置文件中，并且两者都可以撤销。你也可以直接把 gist 链接交给 Claude Code，让它自行完成配置。",
+      "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
+      "tags": [
+        "OpenTelemetry",
+        "Observability",
+        "Aspire",
+        "Docker",
+        "Claude Code",
+        "Bash"
+      ],
+      "imageUrl": "/images/gists/claude-otel-aspire.webp",
       "year": "2026"
     },
     {
@@ -480,26 +446,18 @@
       "year": "2026"
     },
     {
-      "title": "用 Mailu 自建邮件服务",
-      "description": "一份在单台服务器上用纯 Docker Compose 部署 Mailu 2024.06 的操作手册。邮件端口对互联网开放，Web 界面则位于带 Access 的 Cloudflare Tunnel 之后。内容涵盖 DOCKER-USER 防火墙规则、关闭经由 Docker 网关形成的开放中继、DNSSEC 解析器修复、借助部署 hook 的 Let's Encrypt DNS-01 续期、DNS 记录、每晚通过 restic 备份到 R2，以及添加域名和用户的脚本。安装脚本会逐一询问每个与服务器相关的配置值。",
-      "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
-      "tags": [
-        "Mailu",
-        "Docker Compose",
-        "Email",
-        "Self-hosting",
-        "Cloudflare Tunnel",
-        "Security"
-      ],
-      "imageUrl": "/images/gists/mailu-self-hosted.webp",
+      "title": "cloudflare-product-picker 技能",
+      "description": "一个为具体任务挑选合适的 Cloudflare 产品并说明理由的智能体技能。它涵盖计算、存储、AI、媒体、邮件、安全、Zero Trust 和网络，并厘清容易混淆的产品，例如 Queues 与 Workflows，或 KV、D1 与 Durable Objects。它要求智能体在最新文档中核实选择，并在 Cloudflare 不适合时如实说明。产品地图为 2026 年 12 月 23 日的快照。",
+      "projectUrl": "https://gist.github.com/senrecep/1d4a6131104d3018f747c791d6471b9f",
+      "tags": ["Cloudflare", "Skill", "Architecture"],
       "year": "2026"
     },
     {
-      "title": "在 Go 中实现 UUIDv7 的三种方式",
-      "description": "在一个可运行的文件中用三种方式在 Go 里生成 RFC 9562 UUIDv7：无状态、互斥锁单调递增和无锁。并发测试在竞态检测器下运行，并附带基准测试。结果表明，对随机字节进行池化带来了最大收益，而在高争用下无锁版本反而比互斥锁版本更慢。",
-      "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
-      "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
-      "imageUrl": "/images/gists/uuidv7-go.webp",
+      "title": "claude-model-advisor 技能",
+      "description": "一个 Claude Code 技能，为每个子智能体任务挑选能完成任务的最便宜模型和推理强度，按每个完成的任务而非每次调用来计算成本。它会根据套餐调整：Pro 套餐以 opus 为上限，Max 或 API 套餐则由 fable 顾问智能体提供第二意见。该 gist 包含技能本身、顾问和 Explore 智能体、路由规则文件、安装指南以及带版本号的更新日志。Claude Code 配置 gist 会将它安装为路由技能。",
+      "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
+      "tags": ["Claude Code", "Skill", "Subagents", "Model routing"],
+      "imageUrl": "/images/gists/claude-model-advisor.webp",
       "year": "2026"
     },
     {
@@ -528,21 +486,6 @@
         "Cost Analysis"
       ],
       "imageUrl": "/images/gists/web-scraping-comparison.webp",
-      "year": "2026"
-    },
-    {
-      "title": "在 Aspire Dashboard 中查看 Claude Code 遥测数据",
-      "description": "一个将 Claude Code 的 OpenTelemetry 日志、指标和追踪数据发送到本地 Aspire Dashboard 的脚本，让你能看到每个会话中每条消息的延迟、首个 token 耗时、token 数量和成本。它启动一个仅监听 localhost 的容器，把设置合并到用户设置文件中，并且两者都可以撤销。你也可以直接把 gist 链接交给 Claude Code，让它自行完成配置。",
-      "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
-      "tags": [
-        "OpenTelemetry",
-        "Observability",
-        "Aspire",
-        "Docker",
-        "Claude Code",
-        "Bash"
-      ],
-      "imageUrl": "/images/gists/claude-otel-aspire.webp",
       "year": "2026"
     },
     {

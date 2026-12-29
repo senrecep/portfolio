@@ -74,15 +74,8 @@ Edit `content/en/profile.json`:
   "skills": [
     {
       "name": "Frontend Development",
-      "icon": "monitor",
-      "items": [
-        {
-          "name": "React",
-          "level": "Expert",
-          "levelType": "expert",
-          "icon": "code"
-        }
-      ]
+      "icon": "code",
+      "items": ["React", "TypeScript"]
     }
   ],
   "certificates": [],

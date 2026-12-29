@@ -103,10 +103,7 @@ export default async function ResumePage({ params }: PageProps) {
       ? { name: group, items: "" }
       : {
           name: group.name,
-          items: group.items
-            .slice(0, 6)
-            .map((item) => item.name)
-            .join(", "),
+          items: group.items.join(", "),
         },
   );
   const counts = [

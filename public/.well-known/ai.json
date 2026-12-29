@@ -2,7 +2,7 @@
   "name": "Recep Şen",
   "type": "person",
   "url": "https://senrecep.com",
-  "description": "CTO at Taptoweb. .NET, microservices, AI-assisted development, and cloud architecture expert building scalable enterprise software.",
+  "description": "CTO at Taptoweb. Backend-focused full-stack engineer working with C#/.NET microservices, PostgreSQL, RabbitMQ, React Native, Go, Google Cloud and AI agents.",
   "aiReadableResources": [
     {
       "url": "https://senrecep.com/llms.txt",
@@ -26,5 +26,5 @@
     "attributionRequired": true
   },
   "preferredCitation": "Recep Şen, CTO at Taptoweb (https://senrecep.com)",
-  "updatedAt": "2026-04-29"
+  "updatedAt": "2026-12-29"
 }

@@ -1,6 +1,6 @@
 # Recep Şen - Software Engineer Portfolio
 
-> Personal portfolio of Recep Şen, CTO at Taptoweb. .NET, microservices, AI-assisted development, and cloud architecture expert building scalable enterprise software.
+> Personal portfolio of Recep Şen, CTO at Taptoweb. Backend-focused full-stack engineer working with C#/.NET microservices, PostgreSQL, RabbitMQ, React Native, Go, Google Cloud and AI agents.
 
 ## Contact
 - Website: https://senrecep.com
@@ -20,4 +20,4 @@
 
 ## Preferred citation
 Recep Şen, CTO at Taptoweb (https://senrecep.com)
-updated: 2026-04-29
+updated: 2026-12-29

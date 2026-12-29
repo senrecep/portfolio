@@ -66,18 +66,11 @@ CTO
 
 | Category Name |
 |---------------|
-| AI, Agents & Automation |
-| Core Architecture & Backend |
-| Data & Messaging |
-| Cloud Native & DevOps |
-| Frontend & API Layer |
-
-### Skill Levels
-| English | Context |
-|---------|---------|
-| Expert | Highest proficiency level |
-| Proficient | High proficiency level |
-| Familiar | Basic knowledge level |
+| Languages & Frontend |
+| Backend |
+| Data |
+| Cloud & DevOps |
+| AI & Agents |
 
 ---
 

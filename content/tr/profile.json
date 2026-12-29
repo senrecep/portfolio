@@ -16,166 +16,71 @@
   },
   "skills": [
     {
-      "name": "AI, Ajanlar ve Otomasyon",
-      "icon": "brain",
-      "items": [
-        {
-          "name": "Ajanlı AI Çerçeveleri (örn. AutoGen)",
-          "level": "Yetkin",
-          "levelType": "proficient",
-          "icon": "bot"
-        },
-        {
-          "name": "LLM Entegrasyonu ve İnce Ayar",
-          "level": "Uzman",
-          "levelType": "expert",
-          "icon": "sparkles"
-        },
-        {
-          "name": "Vektör Veritabanları ve Semantik Önbellekleme Sistemleri",
-          "level": "Yetkin",
-          "levelType": "proficient",
-          "icon": "search"
-        },
-        {
-          "name": "AI İş Akışları ve Otomasyon",
-          "level": "Uzman",
-          "levelType": "expert",
-          "icon": "workflow"
-        },
-        {
-          "name": "Otomatik Maliyet Optimizasyon Stratejileri",
-          "level": "Yetkin",
-          "levelType": "proficient",
-          "icon": "trending-down"
-        }
-      ]
-    },
-    {
-      "name": "Temel Mimari ve Backend",
+      "name": "Diller ve Frontend",
       "icon": "code",
       "items": [
-        {
-          "name": ".NET ve C#",
-          "level": "Uzman",
-          "levelType": "expert",
-          "icon": "code-2"
-        },
-        {
-          "name": "Mikroservisler ve Domain-Driven Design (DDD)",
-          "level": "Uzman",
-          "levelType": "expert",
-          "icon": "blocks"
-        },
-        {
-          "name": "Node.js ve Nest.js",
-          "level": "Yetkin",
-          "levelType": "proficient",
-          "icon": "server"
-        },
-        {
-          "name": "Go (Golang)",
-          "level": "Aşina",
-          "levelType": "familiar",
-          "icon": "code-2"
-        }
+        "C#",
+        "SQL",
+        "TypeScript",
+        "Go",
+        "React",
+        "React Native",
+        "Next.js"
       ]
     },
     {
-      "name": "Veri ve Mesajlaşma",
-      "icon": "database",
+      "name": "Backend",
+      "icon": "server",
       "items": [
-        {
-          "name": "PostgreSQL",
-          "level": "Uzman",
-          "levelType": "expert",
-          "icon": "database"
-        },
-        {
-          "name": "Redis",
-          "level": "Uzman",
-          "levelType": "expert",
-          "icon": "zap"
-        },
-        {
-          "name": "RabbitMQ",
-          "level": "Uzman",
-          "levelType": "expert",
-          "icon": "message-square"
-        },
-        {
-          "name": "MongoDB",
-          "level": "Yetkin",
-          "levelType": "proficient",
-          "icon": "leaf"
-        },
-        {
-          "name": "Elasticsearch",
-          "level": "Yetkin",
-          "levelType": "proficient",
-          "icon": "search"
-        }
+        ".NET",
+        "ASP.NET Core",
+        ".NET Aspire",
+        "Entity Framework Core",
+        "REST API",
+        "Webhook",
+        "RabbitMQ",
+        "YARP",
+        "OpenTelemetry",
+        "Mikroservis",
+        "SOLID",
+        "DDD",
+        "CQRS",
+        "Clean Architecture",
+        "TDD"
       ]
     },
     {
-      "name": "Cloud Native ve DevOps",
+      "name": "Veri",
+      "icon": "database",
+      "items": ["PostgreSQL (pgvector)", "Redis", "Elasticsearch", "MongoDB"]
+    },
+    {
+      "name": "Bulut ve DevOps",
       "icon": "cloud",
       "items": [
-        {
-          "name": "Google Cloud Platform (GCP)",
-          "level": "Yetkin",
-          "levelType": "proficient",
-          "icon": "cloud"
-        },
-        {
-          "name": "Docker ve Konteynerizasyon",
-          "level": "Yetkin",
-          "levelType": "proficient",
-          "icon": "container"
-        },
-        {
-          "name": "CI/CD Pipeline Mimarisi",
-          "level": "Yetkin",
-          "levelType": "proficient",
-          "icon": "git-branch"
-        },
-        {
-          "name": "Kubernetes (K8s)",
-          "level": "Yetkin",
-          "levelType": "proficient",
-          "icon": "ship"
-        }
+        "Docker",
+        "Cloud Run",
+        "Kubernetes (GKE, Helm)",
+        "OpenTofu",
+        "GitHub Actions",
+        "CircleCI",
+        "Fastlane"
       ]
     },
     {
-      "name": "Frontend ve API Katmanı",
-      "icon": "monitor",
+      "name": "Yapay Zekâ ve Ajanlar",
+      "icon": "brain",
       "items": [
-        {
-          "name": "TypeScript",
-          "level": "Uzman",
-          "levelType": "expert",
-          "icon": "code"
-        },
-        {
-          "name": "Next.js",
-          "level": "Yetkin",
-          "levelType": "proficient",
-          "icon": "triangle"
-        },
-        {
-          "name": "API Tasarımı",
-          "level": "Uzman",
-          "levelType": "expert",
-          "icon": "share-2"
-        }
+        "Claude Code (hook, subagent)",
+        "LLM entegrasyonu (OpenAI, Gemini)",
+        "Vektör arama (pgvector)"
       ]
     }
   ],
   "projects": [
     {
       "title": "Easyapp",
-      "description": "Mobil mini uygulamalar oluşturmak ve para kazanmak için yapay zekâ destekli bir kodsuz platform, link ile erişilebilir, indirme gerekmez. Kullanıcılar işletmelerini tanımlar ve yapay zekâ bir dakikadan kısa sürede anlık bildirimler, sadakat programları, uygulama içi ödeme, randevu rezervasyonu ve 20'den fazla yerleşik hizmet içeren üretime hazır bir uygulama oluşturur. 16 kategoride kendi uygulama mağazasına sahip. 250.000'den fazla kullanıcıya hizmet veren mikroservis altyapısının mimarisi ve geliştirilmesini yönettim.",
+      "description": "Mobil mini uygulamalar oluşturmak ve para kazanmak için yapay zekâ destekli bir kodsuz platform, link ile erişilebilir, indirme gerekmez. Kullanıcılar işletmelerini tanımlar ve yapay zekâ yaklaşık bir dakikada anlık bildirimler, sadakat programları, uygulama içi ödeme, randevu rezervasyonu ve 20'den fazla yerleşik hizmet içeren üretime hazır bir uygulama oluşturur. 16 kategoride kendi uygulama mağazasına sahip. 250.000'den fazla kullanıcıya hizmet veren mikroservis altyapısının mimarisi ve geliştirilmesini yönettim.",
       "projectUrl": "https://easyapp.ai",
       "flagship": true,
       "tags": ["Yapay Zeka", "Mobil", "Kodsuz"],
@@ -302,7 +207,7 @@
     {
       "title": "yontu",
       "year": "2026",
-      "description": "Yapay zekâ ajanları için Türkçe humanizer, TDK yazım ve noktalama linter'ı ve üslup rehberi. Türkçe metindeki yapay zekâ ve çeviri izlerini bulur, metni TDK kurallarına göre denetler ve üslubu 28 türden birine uyarlar. Ajan skill'i, bağımlılıksız çevrim dışı bir Python CLI'ı ve stdio ya da HTTP üzerinden çalışan, elle yazılmış bir MCP sunucusu olarak gelir. Doğruluk kapısı, sayı, tarih, isim ya da URL ekleyen her yeniden yazımı reddeder. Claude Code, Codex, Copilot ve diğer araçlar için eklentileri vardır. yontu-english varyantı İngilizce metinleri kapsar. İnsan ve model metinlerinden oluşan yontu-derlem derlemi linter'ı kalibre eder.",
+      "description": "Yapay zekâ ajanları için Türkçe humanizer, TDK yazım ve noktalama linter'ı ve üslup rehberi. Türkçe metindeki yapay zekâ ve çeviri izlerini bulur, metni TDK kurallarına göre denetler ve üslubu 28 türden birine uyarlar. Ajan skill'i, bağımlılıksız çevrim dışı bir Python CLI'ı ve stdio ya da HTTP üzerinden çalışan, elle yazılmış bir MCP sunucusu olarak gelir. Doğruluk kapısı, sayı, tarih, isim ya da URL ekleyen her yeniden yazımı reddeder. Bunlardan biri eksildiğinde, iki değer yer değiştirdiğinde ya da bir olumsuzluk değiştiğinde de uyarır. Claude Code, Codex, Copilot ve diğer araçlar için eklentileri vardır. yontu-english varyantı İngilizce metinleri kapsar. İnsan ve model metinlerinden oluşan yontu-derlem derlemi linter'ı kalibre eder.",
       "projectUrl": "https://github.com/senrecep/yontu",
       "tags": ["Python", "MCP", "Linter", "Agent Skills", "NLP", "Turkish"],
       "imageUrl": "/images/projects/yontu.svg",
@@ -341,6 +246,30 @@
       "tags": ["Go", "CLI", "Claude Code", "Developer Tools"],
       "imageUrl": "/images/projects/ccpulse.webp",
       "layer": "ai"
+    },
+    {
+      "title": "playreel",
+      "year": "2026",
+      "description": "Tarayıcı oyunları için ücretsiz bir Claude Code eklentisi. Sorunu gündelik sözlerle söylersin: \"plastik gibi duruyor\" ya da \"yavaş\". Claude uygun tekniği bulup ekler, oyunu script ile oynar ve önceki hâlini sonrakiyle yan yana gösterir. Bu çözümler three.js için yazıldı. Eklenti three.js, Phaser ya da Godot ile sıfırdan oyun da başlatır, koddan video üretir ve ücretsiz asset'leri lisanslarını kaydederek toplar. MIT lisanslı.",
+      "projectUrl": "https://github.com/senrecep/playreel",
+      "tags": [
+        "Claude Code",
+        "Plugin",
+        "Three.js",
+        "Game Development",
+        "Open Source"
+      ],
+      "imageUrl": "/images/projects/playreel.svg",
+      "layer": "ai"
+    },
+    {
+      "title": "Samyeli",
+      "year": "2026",
+      "description": "Tarayıcıda çalışan, Türkçe ve İngilizce oynanabilen üç boyutlu bir çöl yolculuğu. Geniş bir çölü yürüyerek geçer, suyunu, yemeğini, uykunu ve ısını kollar, kum fırtınalarının dinmesini beklersin. Yolda kuma gömülü bir yük gemisini, yer altı odaları ve ışık bulmacası olan bir tapınağı keşfedersin. Görüntü three.js ile WebGPU üzerinde çizilir, WebGPU yoksa WebGL 2 devreye girer. Kum ve kumaş C ile yazıldı, WebAssembly olarak çalışır. Klavye, dokunma ya da oyun koluyla oynanır.",
+      "projectUrl": "https://samyeli.senrecep.com/",
+      "tags": ["Three.js", "WebGPU", "WebAssembly", "TypeScript", "Game"],
+      "imageUrl": "/images/projects/samyeli.webp",
+      "layer": "products"
     },
     {
       "title": "Geolyt",
@@ -404,7 +333,7 @@
     {
       "title": "GeaStack geatsc (açık kaynak katkıları)",
       "year": "2026",
-      "description": "TypeScript'i önceden C++'a derleyen ve çıktısında JavaScript motoru bulunmayan GeaStack derleyicisi geatsc'ye katkılar. Derleyici ESP32 ve RP2350 yazılımlarını, masaüstü ve mobil uygulamaları ve sunucuları hedefler. Altı pull request birleştirildi, beş tanesi daha açık. Birleştirilen işlerin çoğu çalışma zamanı performansıyla ilgili: tekrarlanan string eklemelerinde geometrik büyüme, yoğun dizilerde kopyalamadan arama, Map ve Set yapılarını baştan boşaltma ve tipli view uzunluklarını döngü dışına taşıma. Açık pull request'ler UTF-16 string karşılaştırması, toJSON işleme ve desteklenmeyen decorator'lar için anlaşılır hata verme gibi dil doğruluğu konularını kapsar.",
+      "description": "TypeScript'i önceden C++'a derleyen ve çıktısında JavaScript motoru bulunmayan GeaStack derleyicisi geatsc'ye katkılar. Derleyici ESP32 ve RP2350 yazılımlarını, masaüstü ve mobil uygulamaları ve sunucuları hedefler. Yedi pull request birleştirildi, dört tanesi daha açık. Birleştirilen işlerin çoğu çalışma zamanı performansıyla ilgili: tekrarlanan string eklemelerinde geometrik büyüme, yoğun dizilerde kopyalamadan arama, Map ve Set yapılarını baştan boşaltma ve tipli view uzunluklarını döngü dışına taşıma. Açık pull request'ler UTF-16 string karşılaştırması, toJSON işleme ve desteklenmeyen decorator'lar için anlaşılır hata verme gibi dil doğruluğu konularını kapsar.",
       "projectUrl": "https://github.com/geastack/compiler/pulls?q=author:senrecep",
       "tags": ["TypeScript", "C++", "Compiler", "Performance", "Open Source"],
       "imageUrl": "/images/projects/geastack-compiler-contrib.png",
@@ -427,11 +356,48 @@
       "year": "2026"
     },
     {
-      "title": "claude-model-advisor skill",
-      "description": "Her subagent görevini bitirebilecek en ucuz model ve effort seviyesini seçen bir Claude Code skill'i. Maliyeti çağrı başına değil, tamamlanan görev başına hesaplar. Plana göre uyum sağlar: Pro'da tavan opus'tur, Max veya API'de ise fable ile çalışan bir danışman agent ikinci görüş verir. Gist'te skill, danışman ve Explore agent'ları, yönlendirme kuralları dosyası, kurulum rehberi ve sürümlü bir değişiklik günlüğü var. Claude Code kurulum gist'i bunu yönlendirme skill'i olarak kurar.",
-      "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
-      "tags": ["Claude Code", "Skill", "Subagents", "Model routing"],
-      "imageUrl": "/images/gists/claude-model-advisor.webp",
+      "title": "Mailu ile kendi mail sunucun",
+      "description": "Mailu 2024.06'yı tek sunucuda sade Docker Compose ile çalıştırmak için bir runbook. Mail portları internete açıktır, web arayüzü ise Access'li bir Cloudflare Tunnel arkasındadır. DOCKER-USER firewall kurallarını, Docker gateway üzerinden oluşan açık relay'in kapatılmasını, bir DNSSEC resolver düzeltmesini, deploy hook'lu Let's Encrypt DNS-01 yenilemesini, DNS kayıtlarını, R2'ye gecelik restic yedeklerini ve domain ile kullanıcı ekleme script'lerini kapsar. Bir kurulum script'i sunucuya özgü her değeri sorar.",
+      "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
+      "tags": [
+        "Mailu",
+        "Docker Compose",
+        "Email",
+        "Self-hosting",
+        "Cloudflare Tunnel",
+        "Security"
+      ],
+      "imageUrl": "/images/gists/mailu-self-hosted.webp",
+      "year": "2026"
+    },
+    {
+      "title": "Agent skill'lerini daha güvenli kurmak",
+      "description": "Agent skill'lerini daha güvenli kurmak için bir runbook. Aralık 2026'da LeaderboardCoup saldırısı skills.sh sıralamalarını yaklaşık 10.000 zararlı skill ile doldurunca yazıldı. Kodlama ajanın skill klasörlerinde saldırının izlerini arar, sıralamalara güvenmeyi yasaklayan bir kural ekler ve find-skills skill'ini yayıncıyı kontrol eden, kodu okuyan ve kurmadan önce soran bir sürümle değiştirir. Her değişikliği önce sana gösterir ve yedek alır.",
+      "projectUrl": "https://gist.github.com/senrecep/f455a2ea0be7763e2788b6213249bba4",
+      "tags": ["Agent Skills", "Security", "Supply chain", "Claude Code"],
+      "year": "2026"
+    },
+    {
+      "title": "UUIDv7 in Go, three ways",
+      "description": "Go'da RFC 9562 UUIDv7 üretmenin üç yolu, tek bir çalıştırılabilir dosyada: stateless, mutex ile monoton ve lock-free. Eş zamanlılık testleri race detector altında çalışır, benchmark'lar da dâhildir. Sonuçlar, en büyük kazancın rastgele byte'ları havuzlamaktan geldiğini ve yoğun çekişmede lock-free sürümün mutex'ten yavaş kaldığını gösterir.",
+      "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
+      "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
+      "imageUrl": "/images/gists/uuidv7-go.webp",
+      "year": "2026"
+    },
+    {
+      "title": "Claude Code telemetry in Aspire Dashboard",
+      "description": "Claude Code'un OpenTelemetry log, metrik ve trace'lerini yerel bir Aspire Dashboard'a gönderen bir script. Böylece her oturum için mesaj başına gecikmeyi, ilk token süresini, token sayılarını ve maliyeti görebilirsiniz. Yalnızca localhost'a açık tek bir container başlatır, ayarları kullanıcı ayar dosyasına birleştirir ve ikisini de geri alabilir. Gist linkini Claude Code'a verirseniz kurulumu kendisi de yapar.",
+      "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
+      "tags": [
+        "OpenTelemetry",
+        "Observability",
+        "Aspire",
+        "Docker",
+        "Claude Code",
+        "Bash"
+      ],
+      "imageUrl": "/images/gists/claude-otel-aspire.webp",
       "year": "2026"
     },
     {
@@ -449,26 +415,18 @@
       "year": "2026"
     },
     {
-      "title": "Mailu ile kendi mail sunucun",
-      "description": "Mailu 2024.06'yı tek sunucuda sade Docker Compose ile çalıştırmak için bir runbook. Mail portları internete açıktır, web arayüzü ise Access'li bir Cloudflare Tunnel arkasındadır. DOCKER-USER firewall kurallarını, Docker gateway üzerinden oluşan açık relay'in kapatılmasını, bir DNSSEC resolver düzeltmesini, deploy hook'lu Let's Encrypt DNS-01 yenilemesini, DNS kayıtlarını, R2'ye gecelik restic yedeklerini ve domain ile kullanıcı ekleme script'lerini kapsar. Bir kurulum script'i sunucuya özgü her değeri sorar.",
-      "projectUrl": "https://gist.github.com/senrecep/f23017f88751f3a3e6a8b334a2c1db21",
-      "tags": [
-        "Mailu",
-        "Docker Compose",
-        "Email",
-        "Self-hosting",
-        "Cloudflare Tunnel",
-        "Security"
-      ],
-      "imageUrl": "/images/gists/mailu-self-hosted.webp",
+      "title": "cloudflare-product-picker skill",
+      "description": "Bir iş için doğru Cloudflare ürününü seçen ve nedenini açıklayan bir agent skill'i. İşlem gücü, depolama, yapay zekâ, medya, e-posta, güvenlik, Zero Trust ve ağ ürünlerini kapsar. Queues ile Workflows ya da KV, D1 ve Durable Objects gibi kolay karıştırılan ürünleri birbirinden ayırır. Ajandan seçimini güncel dokümanlardan doğrulamasını, Cloudflare uygun değilse bunu söylemesini ister. Ürün haritası 23 Aralık 2026 tarihlidir.",
+      "projectUrl": "https://gist.github.com/senrecep/1d4a6131104d3018f747c791d6471b9f",
+      "tags": ["Cloudflare", "Skill", "Architecture"],
       "year": "2026"
     },
     {
-      "title": "UUIDv7 in Go, three ways",
-      "description": "Go'da RFC 9562 UUIDv7 üretmenin üç yolu, tek bir çalıştırılabilir dosyada: stateless, mutex ile monoton ve lock-free. Eş zamanlılık testleri race detector altında çalışır, benchmark'lar da dâhildir. Sonuçlar, en büyük kazancın rastgele byte'ları havuzlamaktan geldiğini ve yoğun çekişmede lock-free sürümün mutex'ten yavaş kaldığını gösterir.",
-      "projectUrl": "https://gist.github.com/senrecep/606365468ff9fce4c9684ceae61d5351",
-      "tags": ["Go", "UUIDv7", "Concurrency", "Benchmarks"],
-      "imageUrl": "/images/gists/uuidv7-go.webp",
+      "title": "claude-model-advisor skill",
+      "description": "Her subagent görevini bitirebilecek en ucuz model ve effort seviyesini seçen bir Claude Code skill'i. Maliyeti çağrı başına değil, tamamlanan görev başına hesaplar. Plana göre uyum sağlar: Pro'da tavan opus'tur, Max veya API'de ise fable ile çalışan bir danışman agent ikinci görüş verir. Gist'te skill, danışman ve Explore agent'ları, yönlendirme kuralları dosyası, kurulum rehberi ve sürümlü bir değişiklik günlüğü var. Claude Code kurulum gist'i bunu yönlendirme skill'i olarak kurar.",
+      "projectUrl": "https://gist.github.com/senrecep/5e5c2c311f2b131d61ca18184168359c",
+      "tags": ["Claude Code", "Skill", "Subagents", "Model routing"],
+      "imageUrl": "/images/gists/claude-model-advisor.webp",
       "year": "2026"
     },
     {
@@ -497,21 +455,6 @@
         "Cost Analysis"
       ],
       "imageUrl": "/images/gists/web-scraping-comparison.webp",
-      "year": "2026"
-    },
-    {
-      "title": "Claude Code telemetry in Aspire Dashboard",
-      "description": "Claude Code'un OpenTelemetry log, metrik ve trace'lerini yerel bir Aspire Dashboard'a gönderen bir script. Böylece her oturum için mesaj başına gecikmeyi, ilk token süresini, token sayılarını ve maliyeti görebilirsiniz. Yalnızca localhost'a açık tek bir container başlatır, ayarları kullanıcı ayar dosyasına birleştirir ve ikisini de geri alabilir. Gist linkini Claude Code'a verirseniz kurulumu kendisi de yapar.",
-      "projectUrl": "https://gist.github.com/senrecep/f738db9fd43d766e928b49ccc2fb0dd2",
-      "tags": [
-        "OpenTelemetry",
-        "Observability",
-        "Aspire",
-        "Docker",
-        "Claude Code",
-        "Bash"
-      ],
-      "imageUrl": "/images/gists/claude-otel-aspire.webp",
       "year": "2026"
     },
     {

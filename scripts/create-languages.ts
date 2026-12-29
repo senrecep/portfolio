@@ -727,33 +727,13 @@ function getProfileTemplate(lang: string): object {
     skills: [
       {
         name: "Frontend Development",
-        icon: "monitor",
-        items: [
-          {
-            name: "React / Next.js",
-            level: "Expert",
-            levelType: "expert",
-            icon: "code",
-          },
-          {
-            name: "TypeScript",
-            level: "Proficient",
-            levelType: "proficient",
-            icon: "code-2",
-          },
-        ],
+        icon: "code",
+        items: ["React / Next.js", "TypeScript"],
       },
       {
         name: "Backend Development",
         icon: "server",
-        items: [
-          {
-            name: "Node.js",
-            level: "Proficient",
-            levelType: "proficient",
-            icon: "server",
-          },
-        ],
+        items: ["Node.js"],
       },
     ],
     certificates: [],

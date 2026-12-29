@@ -1,6 +1,8 @@
 import { projectAnchor } from "@/components/system-map/layers";
+import enProfile from "@/content/en/profile.json";
 import { getAllBlogSlugs } from "@/lib/blog";
 import type { Profile } from "@/lib/i18n/content-loader";
+import { extractSkillTerms } from "@/lib/i18n/metadata-utils";
 import { translations } from "@/lib/i18n/translations";
 
 interface JsonLdProps {
@@ -9,6 +11,11 @@ interface JsonLdProps {
   siteName: string;
   lang: string;
 }
+
+// The FAQ is English on every locale, so its skill list comes from the English profile.
+const skillsAnswer = enProfile.skills
+  .map((category) => `${category.name}: ${category.items.join(", ")}.`)
+  .join(" ");
 
 // Safe: All data comes from static JSON profile files at build time, not user input.
 // JSON.stringify also escapes any special characters, preventing injection.
@@ -27,19 +34,7 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
   const personId = `${siteUrl}/#person`;
   const websiteId = `${siteUrl}/#website`;
 
-  // Extract skill names for knowsAbout
-  const skillNames: string[] = [];
-  if (Array.isArray(skills)) {
-    for (const category of skills) {
-      if (typeof category === "object" && "items" in category) {
-        for (const item of category.items) {
-          skillNames.push(item.name);
-        }
-      } else if (typeof category === "string") {
-        skillNames.push(category);
-      }
-    }
-  }
+  const skillNames = extractSkillTerms(skills);
 
   const sameAs = socialLinks?.map((link) => link.url) || [];
 
@@ -80,11 +75,11 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
     email: personalInfo.email || undefined,
     sameAs: sameAs.length > 0 ? sameAs : undefined,
     knowsAbout: skillNames.length > 0 ? skillNames : undefined,
-    hasCredential,
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: [".hero-title", ".hero-description"],
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Manisa Celal Bayar University",
     },
+    hasCredential,
   };
 
   const profilePageSchema = {
@@ -96,6 +91,10 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
     dateCreated: "2025-01-01",
     dateModified: new Date().toISOString().split("T")[0],
     mainEntity: { "@id": personId },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".hero-title", ".hero-description"],
+    },
   };
 
   const websiteSchema = {
@@ -117,7 +116,7 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
         name: "What technologies does Recep Şen specialize in?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Recep Şen specializes in .NET/C# for backend systems, with deep expertise in microservices architecture and Domain-Driven Design (DDD). On the data layer, he works with PostgreSQL, Redis, RabbitMQ, MongoDB, and Elasticsearch. For cloud infrastructure, he uses Google Cloud Platform, Docker, and Kubernetes. On the frontend, he works with TypeScript, Next.js, and React. He also works extensively with agentic AI systems, LLM integration, vector databases, and AI workflow automation.",
+          text: `Recep Şen is a backend-focused full-stack engineer who works mainly with C#/.NET microservices, PostgreSQL, RabbitMQ, React Native, Go and Google Cloud. ${skillsAnswer}`,
         },
       },
       {
@@ -125,7 +124,7 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
         name: "What is the scale of the Easyapp platform that Recep Şen built?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Recep Şen led the full architecture and development of Easyapp.ai from inception, a no-code mobile app builder that reached 250,000+ users. He designed the microservices platform that processes millions of app-building requests. The platform uses AI-driven cost optimization to run capital-efficiently using on-demand infrastructure, significantly reducing operating costs compared to always-on architectures. He is CTO at Taptoweb, the company behind Easyapp, and oversees the full technology organization and system architecture.",
+          text: "Easyapp.ai is a no-code app builder that has reached 250,000+ users: small businesses and creators use AI to make iOS, Android and web apps. Recep Şen joined as its first engineer in 2022 and designed and built the whole platform: 25 event-driven .NET microservices on Google Cloud Run, 3 Go services and 5 Cloud Functions, with PostgreSQL on Cloud SQL, a RabbitMQ cluster, and MongoDB, Redis and Elasticsearch on GKE. The AI app builder turns a business description into a ready app in a median of 16 seconds (simple) to 60 seconds (full).",
         },
       },
       {
@@ -133,7 +132,7 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
         name: "What open-source projects has Recep Şen built?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Recep Şen has built several notable open-source projects available on GitHub. CSharpEssentials is a C# library implementing the Result Pattern, Any Pattern, and Maybe Pattern, with over 59,000 NuGet package downloads across 16 packages. He also created an Aspire Microservice Starter Template that provides a production-ready foundation for .NET microservices using the .NET Aspire orchestration framework. Additionally, he maintains an open-source Next.js portfolio template (MIT licensed) used by developers worldwide.",
+          text: "CSharpEssentials is a set of 27+ .NET NuGet packages with over 200,000 total downloads, covering the Result, Any and Maybe patterns. tsentials is a TypeScript library with Result and Maybe types and Domain-Driven Design building blocks. Recep Şen also maintains an Aspire Microservice Starter Template for .NET and an MIT-licensed Next.js portfolio template. The code is on GitHub at github.com/senrecep.",
         },
       },
       {
@@ -141,7 +140,7 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
         name: "Where does Recep Şen work?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Recep Şen is CTO at Taptoweb, a technology company building no-code mobile app solutions. In this role, he leads all technical decisions, system architecture, and engineering team direction. He has been with Taptoweb since 2022, growing the platform from early-stage to 250,000+ users. His work spans backend systems, cloud infrastructure, mobile platforms, and agentic AI integrations.",
+          text: "Recep Şen is CTO at Taptoweb, the company behind the no-code app builder Easyapp.ai. He joined in June 2022 as a Software Engineer, became Technical Lead in October 2024 and CTO in February 2026. He leads the engineering team: roadmap and sprint planning, code review, mentoring and coding standards.",
         },
       },
       {
@@ -149,7 +148,7 @@ export function JsonLd({ profile, siteUrl, siteName, lang }: JsonLdProps) {
         name: "What is Recep Şen's background in AI development?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Recep Şen works with agentic AI frameworks, having published comprehensive guides on Claude Code, OpenCode, and multi-agent orchestration systems. He has hands-on experience with LLM integration and fine-tuning, vector databases, semantic caching systems, and AI workflow automation. His practical AI work includes building AI-driven cost optimization systems for large-scale infrastructure and developing production AI workflows across multiple enterprise projects. He has written extensively on AI-powered development, with articles on Claude Code ecosystems, multi-agent systems, and AI development best practices.",
+          text: "Recep Şen built the AI app builder in Easyapp.ai, which turns a business description into a ready app with pages, content and images. It runs as queued jobs and reuses 85% of images by matching requests to past ones with pgvector. He integrates LLMs from OpenAI and Gemini, uses Claude Code with hooks and subagents for development, and writes about AI-assisted development on his blog.",
         },
       },
     ],

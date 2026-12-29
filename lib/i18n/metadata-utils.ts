@@ -2,6 +2,22 @@ import type { Metadata } from "next";
 import { defaultLanguage, languageCodes } from "./config";
 import type { Profile, SEOMetadata, SkillCategory } from "./content-loader";
 
+// "Kubernetes (GKE, Helm)" becomes "Kubernetes", "GKE", "Helm": commas inside
+// one entry would break the keywords meta tag, and schema.org wants one topic each.
+export function extractSkillTerms(
+  skills: (string | SkillCategory)[] = [],
+): string[] {
+  const terms = skills
+    .flatMap((skill) => (typeof skill === "string" ? skill : skill.items))
+    // "hooks" and "subagents" mean nothing without "Claude Code" next to them.
+    .flatMap((item) =>
+      item.startsWith("Claude Code") ? "Claude Code" : item.split(/[(),（）]/),
+    )
+    .map((term) => term.trim())
+    .filter(Boolean);
+  return [...new Set(terms)];
+}
+
 export function extractKeywordsFromProfile(profile: Profile): string[] {
   const keywords = new Set<string>();
 
@@ -23,21 +39,7 @@ export function extractKeywordsFromProfile(profile: Profile): string[] {
   }
 
   // Skills
-  if (profile.skills) {
-    for (const skill of profile.skills) {
-      if (typeof skill === "string") {
-        keywords.add(skill);
-      } else {
-        // SkillCategory
-        const category = skill as SkillCategory;
-        if (category.items) {
-          for (const item of category.items) {
-            keywords.add(item.name);
-          }
-        }
-      }
-    }
-  }
+  for (const term of extractSkillTerms(profile.skills)) keywords.add(term);
 
   // Blog Posts
   if (profile.blogPosts) {

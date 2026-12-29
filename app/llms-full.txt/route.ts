@@ -21,9 +21,7 @@ export function GET() {
         "name" in category &&
         "items" in category
       ) {
-        const items = category.items
-          .map((item) => `  - ${item.name} (${item.level})`)
-          .join("\n");
+        const items = category.items.map((item) => `  - ${item}`).join("\n");
         return `### ${category.name}\n${items}`;
       }
       return "";
@@ -87,24 +85,34 @@ export function GET() {
 
 ${personalInfo.about}
 
-Recep Şen is CTO at Taptoweb, the company behind Easyapp.ai, a no-code mobile app builder with
-250,000+ users. He joined in 2022 and designed the microservices platform that powers the product,
-which handles millions of app-building requests on on-demand infrastructure with AI-driven cost
-optimization.
+Recep Şen is a backend-focused full-stack software engineer and CTO at Taptoweb, the company behind
+Easyapp.ai, a no-code app builder with 250,000+ users. He joined in 2022 as the first engineer,
+designed and built the platform, and grew to CTO while mentoring the team.
 
 He maintains several open-source projects, including the CSharpEssentials library, whose packages
-have passed 59,000 downloads on NuGet. He writes about AI-assisted development, including guides
-on Claude Code, OpenCode, and multi-agent orchestration.
+have passed 200,000 downloads on NuGet. He writes about AI-assisted development, including guides
+on Claude Code.
 
 ## Work History
 
-### CTO - Taptoweb (2022 - Present)
-- Led architecture and development of Easyapp.ai, a no-code mobile app builder serving 250,000+ users
-- Designed the microservices platform processing millions of app-building requests
-- Implemented AI-driven cost optimization with on-demand infrastructure to reduce operating costs
-- Oversaw full technology organization: system architecture, engineering direction, and technical strategy
-- Built and integrated agentic AI workflows and LLM-powered automation into production systems
-- Stack: .NET/C#, PostgreSQL, Redis, RabbitMQ, Google Cloud Platform, Docker, Kubernetes, TypeScript
+### Taptoweb (Easyapp.ai), June 2022 - Present
+CTO (February 2026 - Present), Technical Lead (October 2024 - February 2026), Software Engineer (June 2022 - October 2024)
+- Designed and built the whole platform: 25 event-driven .NET microservices (ASP.NET Core, DDD, CQRS) on Google Cloud Run, 3 Go services and 5 Cloud Functions
+- Set up the data layer: PostgreSQL on Cloud SQL with a database per service, a RabbitMQ cluster, and MongoDB, Redis and Elasticsearch on GKE
+- Shipped the AI app builder: a business description becomes a ready app in a median of 16 s (simple) to 60 s (full)
+- Reused 85% of images instead of generating new ones by matching requests to past images with pgvector
+- Cut the slowest app editor queries in PostgreSQL and Entity Framework Core from 5.5 s to under 100 ms
+- Developed the React Native and TypeScript white-label app: one codebase runs all customer apps on iOS, Android and web
+- Integrated subscriptions (RevenueCat, Adapty) and payments (Stripe, iyzico, PayTR)
+- Automated one-click publishing of customer apps with CircleCI and Fastlane
+- Led the engineering team: roadmap and sprint planning, code review, mentoring and coding standards
+
+### Petroteks, December 2019 - April 2021
+- Software Engineer (contract, part-time while studying): .NET Core web applications
+
+## Education
+
+- Bachelor of Science in Software Engineering, Manisa Celal Bayar University (2019 - 2023)
 
 ## Skills Inventory
 
@@ -113,8 +121,8 @@ ${skillsSection}
 ## NuGet Packages
 
 - **CSharpEssentials**: C# library implementing the Result Pattern, Any Pattern, and Maybe Pattern
-  - 59,809+ total downloads across 16 NuGet packages
-  - URL: https://www.nuget.org/profiles/senrecep
+  - 200,000+ total downloads across 27+ NuGet packages
+  - URL: https://www.nuget.org/profiles/recepsen
 - **Aspire Microservice Starter Template**: Production-ready .NET Aspire orchestration starter
   - URL: https://github.com/senrecep/Aspire
 

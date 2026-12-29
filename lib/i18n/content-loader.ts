@@ -42,23 +42,10 @@ export interface Certificate {
   credentialUrl?: string;
 }
 
-export enum SkillLevel {
-  EXPERT = "expert",
-  PROFICIENT = "proficient",
-  FAMILIAR = "familiar",
-}
-
-export interface SkillItem {
-  name: string;
-  level: string;
-  levelType: SkillLevel;
-  icon?: string;
-}
-
 export interface SkillCategory {
   name: string;
   icon?: string;
-  items: SkillItem[];
+  items: string[];
 }
 
 export interface Profile {
