@@ -77,7 +77,7 @@ Exception fırlatmak ucuz değil. Stack trace oluşturmak, call stack'i geri sar
 
 Bu dört sorun bir araya geldiğinde, "hata yönetimi" kavramı aslında "hata umudu yönetimi" haline geliyor. *Umarım bu fonksiyon hata fırlatmaz. Umarım bu `catch` bloğu yeterli olur. Umarım async hataları unutmamışımdır.*
 
-swyx'in güzel ifadesiyle: "İronik bir terslik var — aslında *istisnai* olan hatalar, rutin olan ise *istisna fırlatmalarımız*."
+[swyx'in ifadesiyle](https://www.swyx.io/errors-not-exceptions): "Buradaki ironik tersliği fark etmişsinizdir: 'istisnai' olan *error'lar*, rutin olan ise *exception'lar*."
 
 ## Çözüm yaklaşımı: Railway Oriented Programming
 

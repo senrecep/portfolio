@@ -77,7 +77,7 @@ Throwing exceptions is not cheap. Creating a stack trace, unwinding the call sta
 
 When these four problems come together, "error handling" effectively becomes "error hope management." *I hope this function doesn't throw an error. I hope this `catch` block is enough. I hope I haven't forgotten about async errors.*
 
-As swyx put it eloquently: "There's an ironic inversion — the things that are actually *exceptional* are routine, and what's routine is our *exception throwing*."
+As [swyx put it](https://www.swyx.io/errors-not-exceptions): "You might notice the ironic inversion - it is *errors* that are 'exceptional', while *exceptions* are routine."
 
 ## The solution approach: Railway Oriented Programming
 
