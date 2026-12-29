@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { getLocaleByLanguage, languageCodes } from "@/lib/i18n/config";
-import { getProfile } from "@/lib/i18n/server-content-loader";
+import { buildMetadataWithAbsoluteUrls } from "@/lib/i18n/metadata-utils";
+import { getProfile, getSEOMetadata } from "@/lib/i18n/server-content-loader";
 import { translations } from "@/lib/i18n/translations";
 
 // Safe: all data from static build-time JSON files, escaped via JSON.stringify
@@ -58,9 +59,22 @@ export async function generateMetadata({
   const { lang } = await params;
   const profile = await getProfile(lang);
 
+  const metadata = await getSEOMetadata(lang);
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const title = `Privacy Policy - ${profile.personalInfo.name}`;
+  const description = `Privacy policy for ${profile.personalInfo.name}'s personal portfolio website.`;
+
   return {
-    title: `Privacy Policy - ${profile.personalInfo.name}`,
-    description: `Privacy policy for ${profile.personalInfo.name}'s personal portfolio website.`,
+    ...buildMetadataWithAbsoluteUrls(
+      {
+        ...metadata,
+        title,
+        description,
+        openGraph: { ...metadata.openGraph, title, description },
+      },
+      siteUrl,
+      { url: `${siteUrl}/${lang}/privacy`, locale: lang, path: "/privacy" },
+    ),
     robots: { index: true, follow: true },
   };
 }

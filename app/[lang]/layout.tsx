@@ -3,7 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/layout/Header";
 import { ContactMenuWrapper } from "@/components/shared/ContactMenuWrapper";
 import { CookieBanner } from "@/components/shared/CookieBanner";
-import { defaultLanguage, getLanguageByCode } from "@/lib/i18n/config";
+import { defaultLanguage } from "@/lib/i18n/config";
 import {
   buildMetadataWithAbsoluteUrls,
   extractKeywordsFromProfile,
@@ -34,12 +34,11 @@ export async function generateMetadata({
   ];
   const defaultMetadata =
     lang !== defaultLanguage ? await getSEOMetadata(defaultLanguage) : metadata;
-  const language = getLanguageByCode(lang);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
   const result = buildMetadataWithAbsoluteUrls(metadata, siteUrl, {
     url: `${siteUrl}/${lang}`,
-    locale: language?.locale,
+    locale: lang,
   });
 
   if (lang !== defaultLanguage) {

@@ -3,7 +3,11 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { CVDownloadButton } from "@/components/shared/CVDownloadButton";
 import { languageCodes } from "@/lib/i18n/config";
-import { getProfile } from "@/lib/i18n/server-content-loader";
+import {
+  buildMetadataWithAbsoluteUrls,
+  extractSkillTerms,
+} from "@/lib/i18n/metadata-utils";
+import { getProfile, getSEOMetadata } from "@/lib/i18n/server-content-loader";
 import { translations } from "@/lib/i18n/translations";
 
 // Resume page JSON-LD: BreadcrumbList + DigitalDocument schemas
@@ -73,10 +77,28 @@ export async function generateMetadata({
   const t = translations[lang];
   const profile = await getProfile(lang);
 
-  return {
-    title: `${profile.personalInfo.name} - ${t.sections.about.resume}`,
-    description: `View or download ${profile.personalInfo.name}'s resume/CV.`,
-  };
+  const metadata = await getSEOMetadata(lang);
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const { name, position, company } = profile.personalInfo;
+
+  const title = `${name} - ${t.sections.about.resume}`;
+  const topSkills = (profile.skills ?? []).flatMap((category) =>
+    (typeof category === "string" ? [category] : category.items)
+      .slice(0, 2)
+      .map((item) => extractSkillTerms([item])[0]),
+  );
+  const description = `${name}, ${position}, ${company}: ${topSkills.join(", ")}`;
+
+  return buildMetadataWithAbsoluteUrls(
+    {
+      ...metadata,
+      title,
+      description,
+      openGraph: { ...metadata.openGraph, title, description },
+    },
+    siteUrl,
+    { url: `${siteUrl}/${lang}/resume`, locale: lang, path: "/resume" },
+  );
 }
 
 export default async function ResumePage({ params }: PageProps) {
