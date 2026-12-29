@@ -1,9 +1,5 @@
 import type { MetadataRoute } from "next";
-import {
-  getAllBlogSlugs,
-  getAvailableLanguagesForSlug,
-  getBlogPost,
-} from "@/lib/blog";
+import { getAllBlogPosts, getAvailableLanguagesForSlug } from "@/lib/blog";
 import { defaultLanguage, languageCodes } from "@/lib/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -77,13 +73,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: blogAlternates },
   }));
 
-  // Individual blog post routes — only for languages with actual content
-  const blogSlugs = getAllBlogSlugs();
-  const blogPostRoutes = blogSlugs.flatMap((slug) => {
-    const post = getBlogPost(slug, defaultLanguage);
-    const postLastModified = post
-      ? new Date(post.modifiedDate || post.date)
-      : lastModified;
+  // Listed blog posts only (no unlisted ones), for languages with actual content
+  const blogPostRoutes = getAllBlogPosts(defaultLanguage).flatMap((post) => {
+    const { slug } = post;
+    const postLastModified = new Date(post.modifiedDate || post.date);
 
     const availableLangs = getAvailableLanguagesForSlug(slug);
 

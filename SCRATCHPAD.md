@@ -90,5 +90,6 @@
 - Cards in 13 locales: playreel, Samyeli, two gists (safer skill installs, cloudflare-product-picker), GeaStack counts, yontu text.
 - Skills in `profile.json` follow the CV: 5 groups, plain string items. FAQ answer, `llms.txt`, `llms-full.txt` and `knowsAbout` are generated from them.
 - `/resume` and `/privacy` had a canonical like `/tr-TR` (does not exist); fixed with the `path` option of `buildMetadataWithAbsoluteUrls`.
+- `unlisted: true` posts are now left out of the sitemap too (their URLs still work).
 - `public/files/cv.pdf` is the 2026-12-07 CV.
 - OG banners: open `/og-preview`, screenshot `#og-banner` per language, `cwebp -q 90`. Redo them when title or `about` changes.
